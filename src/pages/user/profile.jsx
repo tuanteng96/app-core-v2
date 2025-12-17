@@ -326,7 +326,7 @@ export default class extends React.Component {
                   <i className="las la-angle-right"></i>
                 </div>
               </Link>
-              {!window?.GlobalConfig?.APP?.isSell && (
+              {!window?.GlobalConfig?.APP?.isSell && !window?.GlobalConfig?.Admin?.Feedbackpro && (
                 <Link
                   href="/rating/"
                   noLinkClass
