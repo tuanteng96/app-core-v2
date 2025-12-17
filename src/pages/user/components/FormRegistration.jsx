@@ -33,7 +33,9 @@ const PickerPolicy = ({ children, onAgree, accepted }) => {
   let { data, isLoading } = useQuery({
     queryKey: ["Policy"],
     queryFn: async () => {
-      let { data } = await NewsDataService.getNewsIdCate(691, true);
+      let { data } = await NewsDataService.getNewsNameCate(
+        "Điều khoản sử dụng"
+      );
       return data?.data || [];
     },
     enabled: visible,
@@ -165,7 +167,7 @@ const PickerPolicy = ({ children, onAgree, accepted }) => {
                           color: "#2d2d2d",
                           fontFamily: "Archivo Narrow",
                           fontSize: "15px",
-                          lineHeight: "19px"
+                          lineHeight: "19px",
                         }}
                       >
                         Tôi đã đọc và đồng ý với các điều khoản và điều kiện
@@ -618,17 +620,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                               open();
                             }}
                           >
-                            điều khoản
-                          </span>
-                          và
-                          <span
-                            className="text-primary px-4px fw-500"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              open();
-                            }}
-                          >
-                            điều kiện
+                            điều khoản sử dụng
                           </span>
                         </div>
                       </div>
