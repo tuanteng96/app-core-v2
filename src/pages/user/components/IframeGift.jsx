@@ -367,7 +367,7 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
         if (newDataRs[0].source?.Content) {
           rs = newDataRs[0].source?.Content
             ? {
-                ...JSON.parse(newDataRs[0].source?.Content),
+                ...JSON.parse(newDataRs[0].source?.Content?.replace(/<[^>]*>/g, "")),
                 Name: newDataRs[0]?.text.split(";")?.[2],
               }
             : null;

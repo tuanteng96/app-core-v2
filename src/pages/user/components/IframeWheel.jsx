@@ -315,9 +315,9 @@ const IframeWheel = forwardRef(({ f7, params }, ref) => {
   const winerSound = useRef(
     new Audio(toAbsoluteUrl("/brand/minigame/assets/mp3/fanfare-winner.mp3"))
   );
-
+  
   const { data, refetch, isLoading } = useQuery({
-    queryKey: ["SpinJson"],
+    queryKey: ["WheelJson"],
     queryFn: async () => {
       let rs = null;
 
@@ -335,7 +335,7 @@ const IframeWheel = forwardRef(({ f7, params }, ref) => {
         if (newDataRs[0].source?.Content) {
           rs = newDataRs[0].source?.Content
             ? {
-                ...JSON.parse(newDataRs[0].source?.Content),
+                ...JSON.parse(newDataRs[0].source?.Content?.replace(/<[^>]*>/g, "")),
                 Name: newDataRs[0]?.text.split(";")?.[2],
               }
             : null;

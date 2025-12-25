@@ -12,6 +12,7 @@ export default class extends React.Component {
   componentDidMount() {}
 
   render() {
+    
     return (
       <Page name="wheel" noToolbar>
         <Navbar>
