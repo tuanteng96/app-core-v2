@@ -353,10 +353,15 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
     queryFn: async () => {
       let rs = null;
 
-      let { data: dataRs } = await NewsDataService.getNewsIdCate(11609);
+      let { data: dataRs } = await NewsDataService.getNewsNameCate("Minigame");
 
       let newDataRs = dataRs.data
-        ? dataRs.data.filter((x) => x?.source?.IsPublic)
+        ? dataRs.data.filter(
+            (x) =>
+              x?.source?.IsPublic &&
+              (x?.source?.CateTitle === "Minigame" ||
+                x?.source?.CateTitle2 === "Minigame")
+          )
         : [];
       if (newDataRs && newDataRs.length > 0) {
         if (newDataRs[0].source?.Content) {

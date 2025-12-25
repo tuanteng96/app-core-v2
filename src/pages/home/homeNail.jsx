@@ -254,7 +254,7 @@ export default class extends React.Component {
               </div>
 
               <ServiceHot2Nail
-                BannerID="11609"
+                BannerID="Minigame"
                 f7router={this.$f7router}
                 f7={this.$f7}
                 OpenStock={this.handleStock}

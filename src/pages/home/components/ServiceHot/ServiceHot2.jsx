@@ -36,10 +36,16 @@ export default class ServiceHot2 extends React.Component {
   getServiceHot = async () => {
     let arrService = [];
 
-    let minigame = await NewsDataService.getNewsIdCate("11609");
+    let minigame = await NewsDataService.getNewsNameCate("Minigame");
+
     if (minigame && minigame?.data?.data?.length > 0) {
       let [games] = minigame?.data?.data;
-      if (games?.source?.IsPublic) {
+
+      if (
+        (games?.source?.CateTitle === "Minigame" ||
+          games?.source?.CateTitle2 === "Minigame") &&
+        games?.source?.IsPublic
+      ) {
         let split = games.text.split(";");
         arrService.push({
           ...games,
@@ -51,6 +57,7 @@ export default class ServiceHot2 extends React.Component {
     }
     let response = await NewsDataService.getBannerName(this.props.id);
     arrService = [...arrService, ...(response?.data?.data || [])];
+
     this.setState({
       arrService: arrService,
       isLoading: false,

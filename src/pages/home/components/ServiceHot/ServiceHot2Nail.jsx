@@ -34,7 +34,7 @@ export default class ServiceHot2Nail extends React.Component {
   };
 
   getServiceHot = () => {
-    NewsDataService.getNewsIdCate(this.props.BannerID)
+    NewsDataService.getNewsNameCate(this.props.BannerID)
       .then(({ data }) => {
         let lst = data?.data
           ? data?.data.map((x) => {

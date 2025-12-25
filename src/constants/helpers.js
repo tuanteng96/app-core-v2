@@ -84,18 +84,26 @@ export const checkDevices = ({ Auth, deviceId }) =>
   });
 
 export const getRandomItemByPercentage = (items, percentages) => {
-  const total = percentages.reduce((sum, value) => sum + value, 0);
+  const eligibleIndexes = percentages
+    .map((value, index) => ({ value, index }))
+    .filter((entry) => entry.value > 0);
+
+  if (eligibleIndexes.length === 0) {
+    return items.length - 1;
+  }
+
+  const total = eligibleIndexes.reduce((sum, entry) => sum + entry.value, 0);
   const randomValue = Math.random() * total;
 
   let runningSum = 0;
-  for (let i = 0; i < items.length; i++) {
-    runningSum += percentages[i];
-    if (randomValue <= runningSum) {
-      return i;
+  for (let i = 0; i < eligibleIndexes.length; i++) {
+    runningSum += eligibleIndexes[i].value;
+    if (randomValue < runningSum) {
+      return eligibleIndexes[i].index;
     }
   }
 
-  return items.length - 1;
+  return eligibleIndexes[eligibleIndexes.length - 1].index;
 };
 
 export const fixedContentDomain = (content) => {
