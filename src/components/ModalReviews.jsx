@@ -92,6 +92,7 @@ export default class ModalReviews extends React.Component {
   };
 
   getReviews = () => {
+    if (!window.GlobalConfig?.IPAD?.openRating) return;
     const member = getUser();
     if (!member) return false;
     const memberid = member.ID;
@@ -105,7 +106,7 @@ export default class ModalReviews extends React.Component {
             arrReview: arrReview,
             memberid: memberid,
           });
-          window.hasRating = true
+          window.hasRating = true;
         }
       })
       .catch((er) => console.log(er));
