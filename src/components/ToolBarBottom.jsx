@@ -608,19 +608,22 @@ export default class ToolBarCustom extends React.Component {
                           textAlign: "center",
                         }}
                       >
-                        <Link
-                          noLinkClass
-                          popoverClose
-                          href="/schedule/"
-                          style={{
-                            borderBottom: "1px solid #e8e8e8",
-                            padding: "12px 16px",
-                            color: "#000",
-                            fontSize: "15px",
-                          }}
-                        >
-                          Đặt lịch dịch vụ
-                        </Link>
+                        {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
+                          <Link
+                            noLinkClass
+                            popoverClose
+                            href="/schedule/"
+                            style={{
+                              borderBottom: "1px solid #e8e8e8",
+                              padding: "12px 16px",
+                              color: "#000",
+                              fontSize: "15px",
+                            }}
+                          >
+                            Đặt lịch dịch vụ
+                          </Link>
+                        )}
+
                         <Link
                           onClick={() => this.onBookClass()}
                           noLinkClass
@@ -836,19 +839,21 @@ export default class ToolBarCustom extends React.Component {
                           textAlign: "center",
                         }}
                       >
-                        <Link
-                          noLinkClass
-                          popoverClose
-                          href="/login/"
-                          style={{
-                            borderBottom: "1px solid #e8e8e8",
-                            padding: "12px 16px",
-                            color: "#000",
-                            fontSize: "15px",
-                          }}
-                        >
-                          Đặt lịch dịch vụ
-                        </Link>
+                        {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
+                          <Link
+                            noLinkClass
+                            popoverClose
+                            href="/schedule/"
+                            style={{
+                              borderBottom: "1px solid #e8e8e8",
+                              padding: "12px 16px",
+                              color: "#000",
+                              fontSize: "15px",
+                            }}
+                          >
+                            Đặt lịch dịch vụ
+                          </Link>
+                        )}
                         <Link
                           noLinkClass
                           popoverClose
