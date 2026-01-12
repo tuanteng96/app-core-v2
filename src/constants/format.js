@@ -297,3 +297,25 @@ export const convertGoogleEmbedToPlaceUrl = (embedUrl) => {
     return null;
   }
 };
+
+export const isTimeValid = (ListDisable, date, time) => {
+  const day = ListDisable.find((d) => d.Date === date);
+  if (!day || !day.TimeClose || day.TimeClose.length === 0) {
+    return true; // không có cấu hình disable → hợp lệ
+  }
+
+  // đổi HH:mm → phút trong ngày
+  const toMinutes = (t) => {
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + m;
+  };
+
+  const current = toMinutes(time);
+
+  return !day.TimeClose.some(({ Start, End }) => {
+    const start = toMinutes(Start);
+    const end = toMinutes(End);
+    return current >= start && current <= end;
+  });
+}
+

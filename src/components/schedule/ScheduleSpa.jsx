@@ -23,6 +23,7 @@ import "moment/locale/vi";
 import StocksProvincesFilter from "../StocksProvincesFilter";
 
 import moment from "moment";
+import { isTimeValid } from "../../constants/format";
 moment.locale("vi");
 
 window.moment = moment;
@@ -122,12 +123,10 @@ export default class ScheduleSpa extends React.Component {
     this.setState({
       width: window.innerWidth,
     });
-    //this.getListChoose();
     this.getDisableTime();
   }
 
-  componentDidUpdate(prevProps, prevState, snapshot) {
-    
+  componentDidUpdate(prevProps) {
     if (this.props.DateTimeBook.stock !== prevProps.DateTimeBook.stock) {
       if (prevProps.DateTimeBook.toDate) {
         this.getListChoose(
@@ -147,20 +146,32 @@ export default class ScheduleSpa extends React.Component {
     if (prevProps.tabCurrent === 2 && this.props.tabCurrent === 0) {
       this.getListChoose(
         this.props.DateTimeBook?.date,
-        this.props.ListDisableChoose
+        this.state.ListDisableChoose
       );
     }
   }
 
   getDisableTime = async () => {
+    this.$f7.dialog.preloader("Đang tải ...");
     ConfigServiceAPI.getConfigName("giocam")
       .then(({ data }) => {
+        this.$f7.dialog.close();
         if (data && data.data && data?.data.length > 0) {
           const result = JSON.parse(data.data[0].Value);
-          this.getListChoose("", result);
-          this.setState({
-            ListDisableChoose: result,
-          });
+
+          const dateChoose =
+            this.props.DateTimeBook?.toDate ||
+            this.props.DateTimeBook?.date ||
+            "";
+          this.props.onForbiddenTimes && this.props.onForbiddenTimes(result);
+          this.setState(
+            {
+              ListDisableChoose: result,
+            },
+            () => {
+              this.getListChoose(dateChoose, result);
+            }
+          );
         }
       })
       .catch((error) => console.log(error));
@@ -196,7 +207,7 @@ export default class ScheduleSpa extends React.Component {
 
   checkScheduled = (data) => {
     if (!data || !data?.Configs || data?.Configs.length === 0) return false;
-    let { Configs, Books, Date, Staffs, DateBook } = data;
+    let { Configs, Books, Date, DateBook } = data;
 
     if (moment(Date).format("DD/MM/YYYY") !== DateBook) return false;
 
@@ -465,43 +476,12 @@ export default class ScheduleSpa extends React.Component {
         const datetime = moment(startDate).add(minute, "minute").toDate();
         let isDayOff = false;
         if (DisableTime && DisableTime.length > 0) {
-          const indexDayOf =
-            DisableTime &&
-            DisableTime.findIndex(
-              (x) => x.Date === moment(datetime).format("DD/MM/YYYY")
-            );
-          if (indexDayOf > -1) {
-            if (
-              DisableTime[indexDayOf].TimeClose &&
-              DisableTime[indexDayOf].TimeClose.length > 0
-            ) {
-              isDayOff = DisableTime[indexDayOf].TimeClose.some((time) => {
-                const DateStartDayOf = moment(
-                  DisableTime[indexDayOf].Date + time.Start,
-                  "DD/MM/YYYY HH:mm"
-                );
-                const DateEndDayOf = moment(
-                  DisableTime[indexDayOf].Date + time.End,
-                  "DD/MM/YYYY HH:mm"
-                );
-                let isStart =
-                  moment(datetime, "HH:mm").isSameOrAfter(
-                    moment(DateStartDayOf, "HH:mm")
-                  ) ||
-                  moment(datetime).format("HH:mm") ===
-                    moment(DateStartDayOf).format("HH:mm");
-                let isEnd =
-                  moment(datetime, "HH:mm").isSameOrBefore(
-                    moment(DateEndDayOf, "HH:mm")
-                  ) ||
-                  moment(datetime).format("HH:mm") ===
-                    moment(DateEndDayOf).format("HH:mm");
-                return isStart && isEnd;
-              });
-            } else {
-              isDayOff = true;
-            }
-          }
+
+          isDayOff = !isTimeValid(
+            DisableTime,
+            moment(datetime).format("DD/MM/YYYY"),
+            moment(datetime).format("HH:mm")
+          );
         }
 
         newListTime.push({
@@ -547,7 +527,7 @@ export default class ScheduleSpa extends React.Component {
       ...this.props.DateTimeBook,
       stock: item.ID,
       nameStock: item.Title,
-      time: ""
+      time: "",
     });
     this.setState({
       visible: false,
@@ -569,7 +549,7 @@ export default class ScheduleSpa extends React.Component {
       time: "",
       toDate: datetime,
     });
-    //this.getListChoose(datetime, this.state.ListDisableChoose);
+
     this.setState({
       isOpen: false,
       isActive: 2,

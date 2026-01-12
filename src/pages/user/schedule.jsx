@@ -31,6 +31,7 @@ import { Animated } from "react-animated-css";
 import Select, { components } from "react-select";
 import staffService from "../../service/staff.service";
 import ReactStars from "react-rating-stars-component";
+import { isTimeValid } from "../../constants/format";
 
 moment.locale("vi");
 
@@ -100,6 +101,7 @@ export default class extends React.Component {
         value: 1,
       },
       prevBook: null,
+      ForbiddenTimes: [],
     };
   }
 
@@ -263,15 +265,32 @@ export default class extends React.Component {
   };
 
   nextService = () => {
-    this.setState({
-      isLoadingStep1: true,
-    });
-    setTimeout(() => {
-      this.setState({
-        isLoadingStep1: false,
-      });
-      this.nextStep();
-    }, 300);
+    let { tabCurrent, DateTimeBook, ForbiddenTimes } = this.state;
+    if (tabCurrent === 0 && ForbiddenTimes && ForbiddenTimes.length > 0) {
+      let StocksBlock = ForbiddenTimes.find(
+        (x) => Number(x.StockID) === Number(DateTimeBook.stock)
+      );
+      if (StocksBlock) {
+        if (
+          !isTimeValid(
+            StocksBlock.ListDisable,
+            DateTimeBook.date,
+            DateTimeBook.time
+          )
+        ) {
+          toast.error(
+            `Thời gian ${time} ngày ${date} không được phép đặt lịch tại cơ sở đã chọn.`,
+            {
+              position: toast.POSITION.TOP_LEFT,
+              autoClose: 3000,
+            }
+          );
+          return;
+        }
+      }
+    }
+
+    this.nextStep();
   };
 
   nextSuccessService = () => {
@@ -648,6 +667,9 @@ export default class extends React.Component {
                   tabCurrent={tabCurrent}
                   handleTime={(item) => this.handleTime(item)}
                   DateTimeBook={DateTimeBook}
+                  onForbiddenTimes={(times) =>
+                    this.setState({ ForbiddenTimes: times })
+                  }
                 />
               </Animated>
             </Tab>
