@@ -23,7 +23,6 @@ import NoProduct from "../../assets/images/no-product.png";
 import { checkSLDisabled, fixedContentDomain } from "../../constants/helpers";
 import { OPEN_LINK } from "../../constants/prom21";
 import { toAbsoluteUrl } from "../../constants/assetPath";
-import { Swiper, SwiperSlide } from "framework7-react";
 import Slider from "react-slick";
 import moment from "moment";
 
@@ -64,14 +63,14 @@ export default class extends React.Component {
       const { data: result } = await ShopDataService.getDetailFull(
         cateID,
         userId,
-        getStockIDStorage() || 0
+        getStockIDStorage() || 0,
       );
       const resultRes = result.data;
       const { images, combos } = resultRes;
       let ProdAddMax = -1;
       if (window?.GlobalConfig?.APP?.ProdAddMax && resultRes?.product) {
         let index = window.GlobalConfig.APP.ProdAddMax.findIndex(
-          (x) => x.ID === resultRes.product.ID
+          (x) => x.ID === resultRes.product.ID,
         );
 
         if (index > -1) {
@@ -97,7 +96,7 @@ export default class extends React.Component {
                   order?.data?.data?.items.length > 0
                 ) {
                   let index = order.data.data.items.findIndex(
-                    (x) => x.ProdID === ID
+                    (x) => x.ProdID === ID,
                   );
                   if (index > -1) {
                     if (order.data.data.items[index].Qty >= Qty) {
@@ -132,17 +131,37 @@ export default class extends React.Component {
         (item) =>
           item.Role === "other" ||
           item.Role === "thumb" ||
-          item.Role === "opt_thumb"
+          item.Role === "opt_thumb",
       );
 
       this.setState({
-        arrProductCurrent: resultRes.product,
-        arrProduct: resultRes.product,
+        arrProductCurrent: {
+          ...resultRes.product,
+          PriceProductVAT:
+            typeof resultRes.product?.PriceProductVAT === "undefined"
+              ? resultRes.product?.PriceProduct
+              : resultRes.product?.PriceProductVAT,
+          PriceSaleVAT:
+            typeof resultRes.product?.PriceSaleVAT === "undefined"
+              ? resultRes.product?.PriceSale
+              : resultRes.product?.PriceSaleVAT,
+        },
+        arrProduct: {
+          ...resultRes.product,
+          PriceProductVAT:
+            typeof resultRes.product?.PriceProductVAT === "undefined"
+              ? resultRes.product?.PriceProduct
+              : resultRes.product?.PriceProductVAT,
+          PriceSaleVAT:
+            typeof resultRes.product?.PriceSaleVAT === "undefined"
+              ? resultRes.product?.PriceSale
+              : resultRes.product?.PriceSaleVAT,
+        },
         arrRelProds: resultRes.product.RelProds,
         photos: ptotosNew,
         arrOptions: resultRes?.options2
           ? resultRes?.options2.sort(
-              (a, b) => (a?.JoinOrder || 0) - (b?.JoinOrder || 0)
+              (a, b) => (a?.JoinOrder || 0) - (b?.JoinOrder || 0),
             )
           : [],
         arrCombos: resultRes.combos,
@@ -177,7 +196,7 @@ export default class extends React.Component {
             onClose: () => {
               this.toastRef = null;
             },
-          }
+          },
         );
       }
       return;
@@ -500,6 +519,16 @@ export default class extends React.Component {
     return last;
   }
 
+  hasPriceExclVAT = (VAT) => {
+    let isPriceExclVAT =
+      (window.GlobalConfig && window.GlobalConfig.Admin.isPriceExclVAT) ||
+      false;
+
+    return (
+      isPriceExclVAT && VAT !== "" && VAT !== -1 && VAT !== -2 && VAT !== -3
+    );
+  };
+
   render() {
     const {
       arrProductCurrent,
@@ -621,7 +650,7 @@ export default class extends React.Component {
                   checkSale(
                     arrProductCurrent.SaleBegin,
                     arrProductCurrent.SaleEnd,
-                    arrProductCurrent.PriceSale
+                    arrProductCurrent.PriceSale,
                   ) === true
                     ? "sale"
                     : "")
@@ -644,24 +673,44 @@ export default class extends React.Component {
                           checkSale(
                             arrProductCurrent.SaleBegin,
                             arrProductCurrent.SaleEnd,
-                            arrProductCurrent.PriceSale
+                            arrProductCurrent.PriceSale,
                           ) === true
                             ? " gốc"
                             : ""}
                         </div>
-                        <div className="text">
+                        <div>
                           {arrProductCurrent.IsDisplayPrice === 1 && (
-                            <React.Fragment>
-                              {!statusLoading
-                                ? formatPriceVietnamese(
-                                    arrProductCurrent.PriceProduct
-                                  )
-                                : "..."}
-                              <b>₫</b>
-                            </React.Fragment>
+                            <>
+                              {!statusLoading ? (
+                                <div className="d--f fd--c text-right">
+                                  <div className="text">
+                                    {formatPriceVietnamese(
+                                      arrProductCurrent.PriceProduct,
+                                    )}
+                                    <b>₫</b>
+                                  </div>
+                                  {!checkSale(
+                                    arrProductCurrent.SaleBegin,
+                                    arrProductCurrent.SaleEnd,
+                                    arrProductCurrent.PriceSale,
+                                  ) &&
+                                    this.hasPriceExclVAT(
+                                      arrProductCurrent?.VAT,
+                                    ) &&
+                                    arrProductCurrent.IsDisplayPrice !== 0 && (
+                                      <div className="fw-400 mt-3px text-warning">
+                                        (Giá chưa bao gồm{" "}
+                                        {arrProductCurrent?.VAT}% VAT)
+                                      </div>
+                                    )}
+                                </div>
+                              ) : (
+                                "..."
+                              )}
+                            </>
                           )}
                           {arrProductCurrent.IsDisplayPrice !== 1 && (
-                            <React.Fragment>Liên hệ</React.Fragment>
+                            <div className="text">Liên hệ</div>
                           )}
                         </div>
                       </li>
@@ -669,17 +718,20 @@ export default class extends React.Component {
                         <li className="product-sale">
                           <div className="title">
                             <span>Giảm</span>
-                            {/* <div className="badges badges-danger">
-                          {percentagesSale(
-                            arrProductCurrent.PriceProduct,
-                            arrProductCurrent.PriceSale
-                          )}
-                          %
-                        </div> */}
                           </div>
-                          <div className="text">
-                            {formatPriceVietnamese(arrProduct.PriceSale)}
-                            <b>₫</b>
+
+                          <div className="d--f fd--c text-right">
+                            <div className="text">
+                              {formatPriceVietnamese(
+                                arrProductCurrent.PriceSale,
+                              )}
+                              <b>₫</b>
+                            </div>
+                            {this.hasPriceExclVAT(arrProductCurrent?.VAT) && (
+                              <div className="fw-400 mt-3px text-warning">
+                                (Giá chưa bao gồm {arrProductCurrent?.VAT}% VAT)
+                              </div>
+                            )}
                           </div>
                         </li>
                       )}
@@ -695,24 +747,38 @@ export default class extends React.Component {
                               checkSale(
                                 arrProductCurrent.SaleBegin,
                                 arrProductCurrent.SaleEnd,
-                                arrProductCurrent.PriceSale
+                                arrProductCurrent.PriceSale,
                               ) === true
                                 ? " gốc"
                                 : ""}
                             </div>
                             <div className="text">
                               {arrProductCurrent.IsDisplayPrice === 1 && (
-                                <React.Fragment>
-                                  {!statusLoading
-                                    ? formatPriceVietnamese(
-                                        arrProductCurrent.PriceProduct
-                                      )
-                                    : "..."}
-                                  <b>₫</b>
-                                </React.Fragment>
+                                <>
+                                  {!statusLoading ? (
+                                    <div className="d--f fd--c text-right">
+                                      <div>
+                                        {formatPriceVietnamese(
+                                          arrProductCurrent.PriceProduct,
+                                        )}
+                                        <b>₫</b>
+                                      </div>
+                                      {this.hasPriceExclVAT(
+                                        arrProductCurrent?.VAT,
+                                      ) && (
+                                        <div className="fw-400 mt-3px text-warning">
+                                          (Giá chưa bao gồm{" "}
+                                          {arrProductCurrent?.VAT}% VAT)
+                                        </div>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    "..."
+                                  )}
+                                </>
                               )}
                               {arrProductCurrent.IsDisplayPrice !== 1 && (
-                                <React.Fragment>Liên hệ</React.Fragment>
+                                <>Liên hệ</>
                               )}
                             </div>
                           </li>
@@ -720,17 +786,23 @@ export default class extends React.Component {
                             <li className="product-sale">
                               <div className="title">
                                 <span>Giảm</span>
-                                {/* <div className="badges badges-danger">
-                          {percentagesSale(
-                            arrProductCurrent.PriceProduct,
-                            arrProductCurrent.PriceSale
-                          )}
-                          %
-                        </div> */}
                               </div>
-                              <div className="text">
-                                {formatPriceVietnamese(arrProduct.PriceSale)}
-                                <b>₫</b>
+
+                              <div className="d--f fd--c text-right">
+                                <div className="text">
+                                  {formatPriceVietnamese(
+                                    arrProductCurrent.PriceSale,
+                                  )}
+                                  <b>₫</b>
+                                </div>
+                                {this.hasPriceExclVAT(
+                                  arrProductCurrent?.VAT,
+                                ) && (
+                                  <div className="fw-400 mt-3px text-warning">
+                                    (Giá chưa bao gồm {arrProductCurrent?.VAT}%
+                                    VAT)
+                                  </div>
+                                )}
                               </div>
                             </li>
                           )}
@@ -771,7 +843,7 @@ export default class extends React.Component {
                               <div className="img">
                                 <img
                                   src={toAbsoluteUrl(
-                                    "/Upload/image/" + item.Product.Thumbnail
+                                    "/Upload/image/" + item.Product.Thumbnail,
                                   )}
                                   alt={item.Product.Title}
                                 />
@@ -878,11 +950,11 @@ export default class extends React.Component {
                                     );
                                   }
                                 },
-                              }
+                              },
                             )}
                             {ReactHtmlParser(
                               fixedContentDomain(
-                                arrProduct.Detail || OriginalCurrent?.Detail
+                                arrProduct.Detail || OriginalCurrent?.Detail,
                               ),
                               {
                                 transform: (node) => {
@@ -902,7 +974,7 @@ export default class extends React.Component {
                                     );
                                   }
                                 },
-                              }
+                              },
                             )}
                           </div>
                         </>
@@ -945,7 +1017,7 @@ export default class extends React.Component {
                       checkSale(
                         arrProduct.SaleBegin,
                         arrProduct.SaleEnd,
-                        arrProduct.PriceSale
+                        arrProduct.PriceSale,
                       ) === true
                         ? "hasSale"
                         : "")
@@ -954,11 +1026,11 @@ export default class extends React.Component {
                     {arrProduct.IsDisplayPrice === 1 ? (
                       <React.Fragment>
                         <p className="price-p">
-                          {formatPriceVietnamese(arrProduct.PriceProduct)}
+                          {formatPriceVietnamese(arrProduct.PriceProductVAT)}
                           <b>₫</b>
                         </p>
                         <p className="price-s">
-                          {formatPriceVietnamese(arrProduct.PriceSale)}
+                          {formatPriceVietnamese(arrProduct.PriceSaleVAT)}
                           <b>₫</b>
                         </p>
                       </React.Fragment>
@@ -966,6 +1038,13 @@ export default class extends React.Component {
                       <p className="price-p">Liên hệ</p>
                     )}
                   </div>
+                  {window?.GlobalConfig?.Admin?.isPriceExclVAT && (
+                    <div className="text-warning mt-3px" style={{
+                      fontSize: "14px"
+                    }}>
+                      (Giá đã bao gồm {arrProduct.VAT}% VAT)
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="sheet-pay-body">
@@ -1095,7 +1174,7 @@ export default class extends React.Component {
                     this.$f7.views.main.router.navigate(
                       getUser()
                         ? `/schedule/?SelectedTitle=${arrCombos[0].Product.Title}&SelectedId=${arrCombos[0].Product.ID}`
-                        : `/login/`
+                        : `/login/`,
                     )
                   }
                 >
