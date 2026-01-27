@@ -99,7 +99,6 @@ export const setUserStorage = (token, user) => {
       "PasswordInput",
       "PhotoJSON",
       "ReNewPassword",
-      "RequirePwd",
       "Roles",
       "RoleLetters",
       "Selected",

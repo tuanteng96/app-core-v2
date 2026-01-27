@@ -23,13 +23,13 @@ class UserService {
       `/app/index.aspx?Fn=${fullname}&Phone=${phone}&NewPWD=${password}&cmd=reg&ByStock=${stock}&USN=${phone}&Gender=${gender}`
     );
   }
-  getInfo(Token, deviceid = "") {
+  getInfo(Token, deviceid = "", prefetch = false) {
     return http.get(
       `/app/index.aspx?cmd=authen&token=${
         Token || getToken()
       }&deviceid=${deviceid}&v=${
         window?.GlobalConfig?.APP?.DeviceCheck ? "2" : ""
-      }`
+      }${prefetch ? `&createPresent=1` : ""}`
     );
   }
   getSubscribe(usn, isUser, token) {

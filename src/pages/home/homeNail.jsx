@@ -24,7 +24,7 @@ import {
 } from "../../constants/user";
 import ListService from "./components/Service/ListService";
 import QuickAction from "../../components/quickAction";
-//import ModalChangePWD from "../../components/ModalChangePWD";
+import ModalChangePWD from "../../components/ModalChangePWD";
 import ServiceHot from "./components/ServiceHot/ServiceHot";
 import PopupImages from "./components/PopupImages";
 import CardImageGallery from "./components/BannerSlide/CardImageGallery";
@@ -41,18 +41,18 @@ export default class extends React.Component {
       width: window.innerWidth,
       showPreloader: false,
       isReload: 0,
-      //opened: false,
+      opened: false,
     };
   }
 
   componentDidMount() {
     const stockName = getStockNameStorage();
-    // const userCurent = getUser();
-    // if (userCurent && userCurent.RequirePwd && userCurent.acc_type === "M") {
-    //   this.setState({
-    //     opened: true,
-    //   });
-    // }
+    const userCurent = getUser();
+    if (userCurent && userCurent.RequirePwd && userCurent.acc_type === "M") {
+      this.setState({
+        opened: true,
+      });
+    }
     this.setState({
       stockName: stockName,
     });
@@ -116,45 +116,45 @@ export default class extends React.Component {
     this.$f7router.navigate("/search/");
   };
 
-  // onChangePWD = (values) => {
-  //   const self = this;
-  //   const userCurent = getUser();
-  //   self.$f7.preloader.show();
-  //   //const crpwd = getUserLoginStorage().password || "1234";
-  //   var bodyData = new FormData();
-  //   bodyData.append("pwd", values.password); // New Password
-  //   bodyData.append("repwd", values.re_password); // Nhập lại mật khẩu mới
-  //   //bodyData.append("crpwd", crpwd); // Mật khẩu hiện tai
-  //   bodyData.append("remove_repwd", true);
+  onChangePWD = (values) => {
+    const self = this;
+    const userCurent = getUser();
+    self.$f7.preloader.show();
+    //const crpwd = getUserLoginStorage().password || "1234";
+    var bodyData = new FormData();
+    bodyData.append("pwd", values.password); // New Password
+    bodyData.append("repwd", values.re_password); // Nhập lại mật khẩu mới
+    //bodyData.append("crpwd", crpwd); // Mật khẩu hiện tai
+    bodyData.append("remove_repwd", true);
 
-  //   UserService.updatePassword(bodyData)
-  //     .then(({ data }) => {
-  //       setTimeout(() => {
-  //         self.$f7.preloader.hide();
-  //         if (data.error) {
-  //           toast.error(data.error, {
-  //             position: toast.POSITION.TOP_LEFT,
-  //             autoClose: 2000,
-  //           });
-  //         } else {
-  //           toast.success("Cập nhật mật khẩu mới công !", {
-  //             position: toast.POSITION.TOP_CENTER,
-  //             autoClose: 1000,
-  //           });
-  //           setUserLoginStorage(null, values.password);
-  //           this.setState({
-  //             opened: false,
-  //           });
-  //           setUserStorage(data?.data?.token, {
-  //             ...userCurent,
-  //             token: data?.data?.token,
-  //             RequirePwd: false,
-  //           });
-  //         }
-  //       }, 300);
-  //     })
-  //     .catch((err) => console.log(err));
-  // };
+    UserService.updatePassword(bodyData)
+      .then(({ data }) => {
+        setTimeout(() => {
+          self.$f7.preloader.hide();
+          if (data.error) {
+            toast.error(data.error, {
+              position: toast.POSITION.TOP_LEFT,
+              autoClose: 2000,
+            });
+          } else {
+            toast.success("Cập nhật mật khẩu mới công !", {
+              position: toast.POSITION.TOP_CENTER,
+              autoClose: 1000,
+            });
+            setUserLoginStorage(null, values.password);
+            this.setState({
+              opened: false,
+            });
+            setUserStorage(data?.data?.token, {
+              ...userCurent,
+              token: data?.data?.token,
+              RequirePwd: false,
+            });
+          }
+        }, 300);
+      })
+      .catch((err) => console.log(err));
+  };
 
   loadRefresh(done) {
     setTimeout(() => {
@@ -180,14 +180,14 @@ export default class extends React.Component {
         infinitePreloader={this.state.showPreloader}
         onPtrRefresh={this.loadRefresh.bind(this)}
       >
-        {/* <Sheet
+        <Sheet
           opened={opened}
           style={{ height: "auto", "--f7-sheet-bg-color": "#fff" }}
           backdrop
           closeByBackdropClick={false}
         >
           <ModalChangePWD onChangePWD={this.onChangePWD} />
-        </Sheet> */}
+        </Sheet>
         <div className="page-wrapper">
           <div className="page-render p-0">
             <div className="home-page">

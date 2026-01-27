@@ -1,6 +1,6 @@
 import React from "react";
 import { checkAvt, formatPriceVietnamese } from "../../constants/format";
-import { getUser, app_request } from "../../constants/user";
+import { getUser, app_request, setUserStorage } from "../../constants/user";
 import { Page, Link, Toolbar, f7, Navbar } from "framework7-react";
 import ToolBarBottom from "../../components/ToolBarBottom";
 import UserService from "../../service/user.service";
@@ -22,8 +22,10 @@ export default class extends React.Component {
     //   ? infoUser.MobilePhone
     //   : infoUser.UserName;
     // const password = getPassword();
-    UserService.getInfo()
-      .then(async ({ data }) => {
+    UserService.getInfo("", "", false)
+      .then(async (res) => {
+        let data = res.data;
+
         if (data.error) {
           this.$f7router.navigate("/login/");
           SEND_TOKEN_FIREBASE().then(async (response) => {
@@ -92,17 +94,17 @@ export default class extends React.Component {
                   ].sort((a, b) => Number(a.Point) - Number(b.Point));
 
                   let currentGroup = newMemberGroups.find(
-                    (item) => Number(item.ID) === Number(data.acc_group)
+                    (item) => Number(item.ID) === Number(data.acc_group),
                   );
 
                   if (currentGroup) {
                     let nextGroup = newMemberGroups.find(
-                      (item) => Number(item.Point) > Number(currentGroup.Point)
+                      (item) => Number(item.Point) > Number(currentGroup.Point),
                     );
 
                     if (nextGroup) {
                       groupTitles = `Chi tiêu thêm <span class="text-danger fw-600">${formatPriceVietnamese(
-                        nextGroup.Point - ToPay
+                        nextGroup.Point - ToPay,
                       )} <span class="fw-500">đ</span></span> </br> để đạt cấp <span class="fw-500">${
                         nextGroup.Title
                       }</span>.`;
@@ -115,6 +117,11 @@ export default class extends React.Component {
             }
           }
 
+          if (!data?.Present) {
+            const res2 = await UserService.getInfo("", "", true);
+            data = res2.data;
+          }
+
           this.setState({
             memberInfo: {
               ...data,
@@ -122,6 +129,8 @@ export default class extends React.Component {
             },
             isLoading: false,
           });
+
+          setUserStorage(data.token, data);
         }
       })
       .catch((err) => console.log(err));
@@ -163,7 +172,7 @@ export default class extends React.Component {
             reloadCurrent: true,
           });
         });
-      }
+      },
     );
   };
 
@@ -183,15 +192,13 @@ export default class extends React.Component {
   };
 
   loadRefresh(done) {
-    setTimeout(() => {
-      this.$f7.views.main.router.navigate(this.$f7.views.main.router.url, {
-        reloadCurrent: true,
-      });
-      this.setState({
-        showPreloader: true,
-      });
-      done();
-    }, 600);
+    this.$f7.views.main.router.navigate(this.$f7.views.main.router.url, {
+      reloadCurrent: true,
+    });
+    this.setState({
+      showPreloader: true,
+    });
+    done();
   }
 
   render() {
@@ -312,7 +319,7 @@ export default class extends React.Component {
                 className={clsx(
                   "d--f jc--sb ai--c position-relative text-black",
                   !window?.GlobalConfig?.APP?.isSell &&
-                    "border-bottom pb-12px mb-12px"
+                    "border-bottom pb-12px mb-12px",
                 )}
               >
                 <div>QR định danh</div>
@@ -326,24 +333,25 @@ export default class extends React.Component {
                   <i className="las la-angle-right"></i>
                 </div>
               </Link>
-              {!window?.GlobalConfig?.APP?.isSell && !window?.GlobalConfig?.Admin?.Feedbackpro && (
-                <Link
-                  href="/rating/"
-                  noLinkClass
-                  className="d--f jc--sb ai--c position-relative text-black"
-                >
-                  <div>Đánh giá dịch vụ</div>
-                  <div
-                    className="d--f ai--c"
-                    style={{
-                      fontSize: "18px",
-                      color: "#999",
-                    }}
+              {!window?.GlobalConfig?.APP?.isSell &&
+                !window?.GlobalConfig?.Admin?.Feedbackpro && (
+                  <Link
+                    href="/rating/"
+                    noLinkClass
+                    className="d--f jc--sb ai--c position-relative text-black"
                   >
-                    <i className="las la-angle-right"></i>
-                  </div>
-                </Link>
-              )}
+                    <div>Đánh giá dịch vụ</div>
+                    <div
+                      className="d--f ai--c"
+                      style={{
+                        fontSize: "18px",
+                        color: "#999",
+                      }}
+                    >
+                      <i className="las la-angle-right"></i>
+                    </div>
+                  </Link>
+                )}
             </div>
           </div>
           <div className="mb-20px">
@@ -406,7 +414,7 @@ export default class extends React.Component {
                   {memberInfo?.Present?.the_tien_kha_dung > 0 && (
                     <div className="text-danger fw-500">
                       {formatPriceVietnamese(
-                        memberInfo?.Present?.the_tien_kha_dung
+                        memberInfo?.Present?.the_tien_kha_dung,
                       )}
                     </div>
                   )}
