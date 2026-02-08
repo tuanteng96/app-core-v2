@@ -160,9 +160,19 @@ export default class extends React.Component {
         arrRelProds: resultRes.product.RelProds,
         photos: ptotosNew,
         arrOptions: resultRes?.options2
-          ? resultRes?.options2.sort(
-              (a, b) => (a?.JoinOrder || 0) - (b?.JoinOrder || 0),
-            )
+          ? resultRes?.options2
+              .sort((a, b) => (a?.JoinOrder || 0) - (b?.JoinOrder || 0))
+              .map((otp) => ({
+                ...otp,
+                PriceProductVAT:
+                  typeof otp?.PriceProductVAT === "undefined"
+                    ? otp?.PriceProduct
+                    : otp?.PriceProductVAT,
+                PriceSaleVAT:
+                  typeof otp?.PriceSaleVAT === "undefined"
+                    ? otp?.PriceSale
+                    : otp?.PriceSaleVAT,
+              }))
           : [],
         arrCombos: resultRes.combos,
         statusLoading: false,
@@ -225,6 +235,7 @@ export default class extends React.Component {
 
   handleOption = (item) => {
     const { arrOptions } = this.state;
+
     arrOptions.map((opt) => {
       if (opt.ID === item.ID) {
         this.setState({
@@ -484,7 +495,15 @@ export default class extends React.Component {
                 arrOptions.map((item, index) => {
                   if (index > 1) return;
                   return (
-                    <div key={index} className="size-list__item">
+                    <div
+                      key={index}
+                      className="size-list__item"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        this.handleOption(item);
+                        this.openSheet()
+                      }}
+                    >
                       <span>{item.Opt1}</span>
                     </div>
                   );
@@ -1039,9 +1058,12 @@ export default class extends React.Component {
                     )}
                   </div>
                   {window?.GlobalConfig?.Admin?.isPriceExclVAT && (
-                    <div className="text-warning mt-3px" style={{
-                      fontSize: "14px"
-                    }}>
+                    <div
+                      className="text-warning mt-3px"
+                      style={{
+                        fontSize: "14px",
+                      }}
+                    >
                       (Giá đã bao gồm {arrProduct.VAT}% VAT)
                     </div>
                   )}
