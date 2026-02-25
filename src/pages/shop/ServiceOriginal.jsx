@@ -68,8 +68,9 @@ export default class extends React.Component {
           </div>
         </Navbar>
         <div>
-          <div>
+          <div className="w-100">
             <img
+              className="w-100"
               src={toAbsoluteUrl("/Upload/image/" + data?.root.Thumbnail)}
               alt={data?.root.Title}
               onError={(e) => {
