@@ -16,17 +16,25 @@ export default class extends React.Component {
   };
 
   getClassStyle = () => {
+    if (window.GlobalConfig.APP.Css["--ezs-logincolor"]) {
+      document.documentElement.style.setProperty(
+        "--login-background",
+        window.GlobalConfig.APP.Css["--ezs-logincolor"],
+      );
+      return "bg-login";
+    }
+
     if (window?.GlobalConfig?.APP?.Login?.Background) {
       if (this.isImage(window?.GlobalConfig?.APP?.Login?.Background)) {
         document.documentElement.style.setProperty(
           "--login-background",
-          `url(${window?.GlobalConfig?.APP?.Login?.Background})`
+          `url(${window?.GlobalConfig?.APP?.Login?.Background})`,
         );
         return "bg-login-img";
       } else {
         document.documentElement.style.setProperty(
           "--login-background",
-          window?.GlobalConfig?.APP?.Login?.Background
+          window?.GlobalConfig?.APP?.Login?.Background,
         );
         return "bg-login";
       }
@@ -36,10 +44,29 @@ export default class extends React.Component {
 
   render() {
     return (
-      <Page noNavbar noToolbar name="login">
-        <div
-          className="page-wrapper page-login page-login-iphone"
-        >
+      <Page
+        noNavbar
+        noToolbar
+        name="login"
+        onPageBeforeIn={() => {
+          if (window.GlobalConfig.APP.Css["--ezs-logincolor"]) {
+            app21.prom(
+              "BACKGROUND",
+              window.GlobalConfig.APP.Css["--ezs-logincolor"] + ";0",
+            );
+          }
+        }}
+        onPageBeforeOut={() => {
+          if (window.GlobalConfig.APP.Css["--ezs-logincolor"]) {
+            app21 &&
+              app21.prom(
+                "BACKGROUND",
+                window.GlobalConfig.APP.Css["--ezs-color"] + ";0",
+              );
+          }
+        }}
+      >
+        <div className="page-wrapper page-login page-login-iphone">
           {!window?.GlobalConfig?.APP?.OnlyStaff && (
             <div className="page-login__back">
               <Link
