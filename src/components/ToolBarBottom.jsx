@@ -83,7 +83,7 @@ export default class ToolBarCustom extends React.Component {
               hrefLink
                 .split("/")
                 .filter((k) => k)
-                .includes(x)
+                .includes(x),
             )
         ) {
           _this.addClass("js-active");
@@ -122,7 +122,7 @@ export default class ToolBarCustom extends React.Component {
             let adminTools_byStockIndex =
               rt.rights[index].subs &&
               rt.rights[index].subs.findIndex(
-                (o) => o.name_and_group === "adminTools_byStock_adminTools"
+                (o) => o.name_and_group === "adminTools_byStock_adminTools",
               );
             if (adminTools_byStockIndex > -1) {
               let { IsAllStock, stocksList, hasRight } =
@@ -135,7 +135,7 @@ export default class ToolBarCustom extends React.Component {
                   stocksList &&
                   stocksList.findIndex(
                     (k) =>
-                      k.ID === Number(localStorage.getItem("CurrentStockID"))
+                      k.ID === Number(localStorage.getItem("CurrentStockID")),
                   );
 
                 if (idx > -1) {
@@ -172,7 +172,7 @@ export default class ToolBarCustom extends React.Component {
             let adminTools_byStockIndex =
               rt.rights[index].subs &&
               rt.rights[index].subs.findIndex(
-                (o) => o.name_and_group === "pos_mng_pos_mng"
+                (o) => o.name_and_group === "pos_mng_pos_mng",
               );
 
             if (adminTools_byStockIndex > -1) {
@@ -186,7 +186,7 @@ export default class ToolBarCustom extends React.Component {
                   stocksList &&
                   stocksList.findIndex(
                     (k) =>
-                      k.ID === Number(localStorage.getItem("CurrentStockID"))
+                      k.ID === Number(localStorage.getItem("CurrentStockID")),
                   );
 
                 if (idx > -1) {
@@ -317,27 +317,30 @@ export default class ToolBarCustom extends React.Component {
           f7.dialog.alert("Bạn chưa có thẻ liệu trình để tham gia lớp.");
         }
       });
-    // userService.getListTagService(memberid, 1).then(({ data }) => {
-    //   let ServiceName = window.GlobalConfig.Admin?.lop_hoc_pt_dv || "";
-    //   let Lists =
-    //     data &&
-    //     data
-    //       .filter((x) => x.TabIndex !== 2)
-    //       .filter((x) => {
-    //         let ServiceNameArr = ServiceName.split(",").map((o) =>
-    //           stringToSlug(o)
-    //         );
-    //         return ServiceNameArr.some(
-    //           (o) => stringToSlug(x.OrderItemProdTitle).indexOf(o) > -1
-    //         );
-    //       });
-    //   f7.dialog.close();
-    //   if (Lists && Lists.length > 0) {
-    //     f7.views.main.router.navigate("/schedule-os/");
-    //   } else {
-    //     f7.dialog.alert("Bạn chưa có thẻ liệu trình để tham gia lớp.");
-    //   }
-    // });
+  };
+
+  onCheckInClass = () => {
+    f7.dialog.preloader("Vui lòng đợi ...");
+    const infoUser = getUser();
+    let memberid = infoUser?.ID || 0;
+    userService
+      .getSheduleOsMin({
+        MemberIDs: [memberid],
+        ProdIDs: [],
+        Date: null,
+        SkipStatus: 1,
+      })
+      .then(({ data }) => {
+        f7.dialog.close();
+        let Os = data?.lst
+          ? data.lst.filter((x) => x.ClassList && x.ClassList.length > 0)
+          : [];
+        if (Os && Os.length > 0) {
+          f7.views.main.router.navigate("/schedule-os-list-checkin/");
+        } else {
+          f7.dialog.alert("Bạn chưa có thẻ liệu trình.");
+        }
+      });
   };
 
   menuToolbar = () => {
@@ -636,6 +639,23 @@ export default class ToolBarCustom extends React.Component {
                         >
                           Đặt lịch theo lớp
                         </Link>
+
+                        {window?.GlobalConfig?.Admin
+                          ?.lop_hoc_pt_only_checkin && (
+                          <Link
+                            onClick={() => this.onCheckInClass()}
+                            noLinkClass
+                            popoverClose
+                            style={{
+                              padding: "12px 16px",
+                              color: "#000",
+                              fontSize: "15px",
+                              borderTop: "1px solid #e8e8e8",
+                            }}
+                          >
+                            Check In
+                          </Link>
+                        )}
                       </div>
                     </Popover>
                   </>
@@ -866,6 +886,22 @@ export default class ToolBarCustom extends React.Component {
                         >
                           Đặt lịch theo lớp
                         </Link>
+                        {window?.GlobalConfig?.Admin
+                          ?.lop_hoc_pt_only_checkin && (
+                          <Link
+                            noLinkClass
+                            popoverClose
+                            href="/login/"
+                            style={{
+                              padding: "12px 16px",
+                              color: "#000",
+                              fontSize: "15px",
+                              borderTop: "1px solid #e8e8e8",
+                            }}
+                          >
+                            Check In
+                          </Link>
+                        )}
                       </div>
                     </Popover>
                   </>

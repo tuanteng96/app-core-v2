@@ -79,6 +79,7 @@ import PointPage from "../pages/user/Point.jsx";
 import PointChangePage from "../pages/user/PointChange.jsx";
 import ScheduleClassPage from "../pages/ScheduleClass/index.jsx";
 import SheduleClassListPage from "../pages/ScheduleClass/SheduleClassList.jsx";
+import SheduleClassListCheckInPage from "../pages/ScheduleClass/SheduleClassListCheckIn.jsx";
 import AdminOtpPage from "../pages/admin/AdminOtp.jsx";
 import ReportSuckMilkPage from "../pages/report-suck-milk/index.jsx";
 import ReportSuckMilkPage2 from "../pages/report-suck-milk/index2.jsx";
@@ -399,7 +400,14 @@ var routes = [
       transition: "f7-cover",
     },
   },
-
+  {
+    path: "/schedule-os-list-checkin/", // Checkin Os
+    asyncComponent: () => SheduleClassListCheckInPage,
+    beforeEnter: checkAuth,
+    options: {
+      transition: "f7-cover",
+    },
+  },
   {
     path: "/schedule/", // Thẻ dịch vụ
     asyncComponent: () => SchedulePage,

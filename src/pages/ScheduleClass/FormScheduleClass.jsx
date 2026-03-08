@@ -277,6 +277,7 @@ const SubmitListener = ({ formik }) => {
               });
             }
           }
+          
           formik.setFieldValue("Events", newEvents);
           formik.setFieldValue("EventsList", newEvents);
           f7.dialog.close();
