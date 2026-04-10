@@ -13,6 +13,7 @@ import { f7 } from "framework7-react";
 import { toast } from "react-toastify";
 import { createPortal } from "react-dom";
 import SelectPicker from "../../components/Selects/SelectPicker";
+import configService from "../../service/config.service";
 
 const dateConfig = {
   // hour: {
@@ -173,28 +174,28 @@ const SubmitListener = ({ formik }) => {
                             moment(o.TimeBegin, "YYYY-MM-DD HH:mm").isBetween(
                               moment(newObj.DateFrom).set({
                                 hour: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "hour"
+                                  "hour",
                                 ),
                                 minute: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "minute"
+                                  "minute",
                                 ),
                                 second: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "second"
+                                  "second",
                                 ),
                               }),
                               moment(newObj.DateFrom).set({
                                 hour: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "hour"
+                                  "hour",
                                 ),
                                 minute: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "minute"
+                                  "minute",
                                 ),
                                 second: moment(newObj.TimeFrom, "HH:mm").get(
-                                  "second"
+                                  "second",
                                 ),
                               }),
                               null,
-                              "[]"
+                              "[]",
                             )
                           );
                         });
@@ -229,7 +230,7 @@ const SubmitListener = ({ formik }) => {
             ) {
               return (
                 x?.ClassInfo?.Member?.Lists.findIndex(
-                  (x) => x?.Member?.MemberID === getUser().ID
+                  (x) => x?.Member?.MemberID === getUser().ID,
                 ) === -1
               );
             }
@@ -238,7 +239,7 @@ const SubmitListener = ({ formik }) => {
           let newEvents = [];
           for (let book of Events) {
             let index = newEvents.findIndex(
-              (x) => x.Class.ID === book.Class.ID
+              (x) => x.Class.ID === book.Class.ID,
             );
             if (index > -1) {
               newEvents[index].Items = [...newEvents[index].Items, book].sort(
@@ -251,7 +252,7 @@ const SubmitListener = ({ formik }) => {
                           minute: moment(left.TimeFrom, "HH:mm").get("minute"),
                           second: moment(left.TimeFrom, "HH:mm").get("second"),
                         })
-                        .toDate()
+                        .toDate(),
                     )
                     .diff(
                       moment.utc(
@@ -259,16 +260,16 @@ const SubmitListener = ({ formik }) => {
                           .set({
                             hour: moment(right.TimeFrom, "HH:mm").get("hour"),
                             minute: moment(right.TimeFrom, "HH:mm").get(
-                              "minute"
+                              "minute",
                             ),
                             second: moment(right.TimeFrom, "HH:mm").get(
-                              "second"
+                              "second",
                             ),
                           })
-                          .toDate()
-                      )
+                          .toDate(),
+                      ),
                     );
-                }
+                },
               );
             } else {
               newEvents.push({
@@ -277,7 +278,7 @@ const SubmitListener = ({ formik }) => {
               });
             }
           }
-          
+
           formik.setFieldValue("Events", newEvents);
           formik.setFieldValue("EventsList", newEvents);
           f7.dialog.close();
@@ -295,9 +296,9 @@ const SubmitListener = ({ formik }) => {
           "Events",
           formik.values?.Events?.filter((x) =>
             ConvertViToEn(x.Class.Title, true).includes(
-              ConvertViToEn(formik.values.Key, true)
-            )
-          )
+              ConvertViToEn(formik.values.Key, true),
+            ),
+          ),
         );
       } else {
         formik.setFieldValue("Events", formik.values?.EventsList);
@@ -384,7 +385,7 @@ function FormScheduleClass(props) {
     onSuccess: (rs) => {
       if (rs && window.GlobalConfig?.Stocksclassactive) {
         let index = rs.findIndex(
-          (x) => x.ID === Number(window.GlobalConfig?.Stocksclassactive)
+          (x) => x.ID === Number(window.GlobalConfig?.Stocksclassactive),
         );
         if (index > -1) {
           setInitialValues((prevState) => ({
@@ -396,6 +397,18 @@ function FormScheduleClass(props) {
           }));
         }
       }
+    },
+  });
+
+  let BanBlock = useQuery({
+    queryKey: ["BanBlock"],
+    queryFn: async () => {
+      let { data } = await configService.getConfigName("camlophoc");
+      let rs = null;
+      if (data?.data && data?.data?.length > 0) {
+        rs = data.data[0]?.Value ? JSON.parse(data.data[0].Value) : null;
+      }
+      return rs || [];
     },
   });
 
@@ -444,7 +457,7 @@ function FormScheduleClass(props) {
           let index = rsCoachs.data.Items.findIndex(
             (x) =>
               moment(x.TimeBegin, "YYYY-MM-DD HH:mm").format(
-                "DD-MM-YYYY HH:mm"
+                "DD-MM-YYYY HH:mm",
               ) ===
                 moment(Books?.DateFrom)
                   .set({
@@ -453,7 +466,7 @@ function FormScheduleClass(props) {
                     second: moment(Books?.TimeFrom, "HH:mm").get("second"),
                   })
                   .format("DD-MM-YYYY HH:mm") &&
-              x.TeacherID === UserRequest?.value
+              x.TeacherID === UserRequest?.value,
           );
           if (index > -1) {
             f7.dialog.close();
@@ -467,8 +480,8 @@ function FormScheduleClass(props) {
                   second: moment(Books?.TimeFrom, "HH:mm").get("second"),
                 })
                 .format(
-                  "HH:mm DD-MM-YYYY"
-                )} vì lý do huấn luyện viên không trống lịch khung giờ này. Vui lòng thay đổi khung giờ hoặc huấn luyện viên.`
+                  "HH:mm DD-MM-YYYY",
+                )} vì lý do huấn luyện viên không trống lịch khung giờ này. Vui lòng thay đổi khung giờ hoặc huấn luyện viên.`,
             );
             return;
           }
@@ -562,7 +575,7 @@ function FormScheduleClass(props) {
 
         let { data } = await userService.addEditSheduleOs(
           { arr: [newValues] },
-          member?.token
+          member?.token,
         );
         if (data.Inserted && data.Inserted.length > 0) {
           await userService.addEditSheduleUpdateOs(
@@ -575,7 +588,7 @@ function FormScheduleClass(props) {
                 },
               ],
             },
-            member?.token
+            member?.token,
           );
           await BookDataService.bookContact({
             contact: {
@@ -589,7 +602,7 @@ function FormScheduleClass(props) {
               }  đăng ký học lớp${Books.Class.Title} ${
                 UserRequest ? ` với huấn luyện viên ${UserRequest?.label}` : ""
               } tại cơ sở ${StockID.label} ngày ${moment(Books.DateFrom).format(
-                "DD-MM-YYYY"
+                "DD-MM-YYYY",
               )} lúc ${Books.TimeFrom} - Dịch vụ thẻ ${
                 ProdIDs?.OS?.OrderTitle
               }`,
@@ -602,7 +615,7 @@ function FormScheduleClass(props) {
           });
 
           let index = dataOs?.lst?.findIndex(
-            (x) => x.ProdID === ProdIDs.ProdID
+            (x) => x.ProdID === ProdIDs.ProdID,
           );
 
           window.noti27?.LOP_HOC &&
@@ -706,10 +719,10 @@ function FormScheduleClass(props) {
         ) {
           toast.error(
             `Lớp ${ClassInfo?.Class?.Title} lúc ${moment(
-              ClassInfo.TimeBegin
+              ClassInfo.TimeBegin,
             ).format(
-              "HH:mm DD-MM-YYYY"
-            )} đã đầy học viên. Vui lòng chọn khoảng thời gian khác.`
+              "HH:mm DD-MM-YYYY",
+            )} đã đầy học viên. Vui lòng chọn khoảng thời gian khác.`,
           );
           return;
         }
@@ -743,7 +756,7 @@ function FormScheduleClass(props) {
         };
         let { data } = await userService.addEditSheduleOs(
           { arr: [newValues] },
-          member?.token
+          member?.token,
         );
         if (data.Updated && data.Updated.length > 0) {
           await userService.addEditSheduleUpdateOs(
@@ -756,7 +769,7 @@ function FormScheduleClass(props) {
                 },
               ],
             },
-            member?.token
+            member?.token,
           );
           await BookDataService.bookContact({
             contact: {
@@ -781,7 +794,7 @@ function FormScheduleClass(props) {
           });
 
           let index = dataOs?.lst?.findIndex(
-            (x) => x.ProdID === ProdIDs.ProdID
+            (x) => x.ProdID === ProdIDs.ProdID,
           );
 
           f7.dialog.close();
@@ -798,7 +811,7 @@ function FormScheduleClass(props) {
                   second: moment(Books?.TimeFrom, "HH:mm").get("second"),
                 })
                 .format(
-                  "HH:mm DD-MM-YYYY"
+                  "HH:mm DD-MM-YYYY",
                 )} thành công. Bạn có muốn đặt lịch tiếp không ?`,
               buttons: [
                 {
@@ -854,7 +867,9 @@ function FormScheduleClass(props) {
       });
       return (
         moment(TimeStart).diff(moment(), "minutes") <
-        (window?.GlobalConfig?.Admin?.lop_hoc_pt_phut || 0)
+        (Number(item?.Class?.MO_LOP) > 0
+          ? Number(item?.Class?.MO_LOP)
+          : window?.GlobalConfig?.Admin?.lop_hoc_pt_phut || 0)
       );
     }
 
@@ -872,6 +887,73 @@ function FormScheduleClass(props) {
     return false;
   };
 
+  const isBan = (item, values, checkMode = "overlap") => {
+    // overlap : chỉ cần thời gian có phần nào trùng với khung giờ bị cấm thì sẽ bị chặn
+    // inside: chỉ khi thời gian hoàn toàn nằm trong khung giờ bị cấm thì mới bị chặn
+    const hasNoMember =
+      !item?.ClassInfo || item?.ClassInfo?.Member?.Lists?.length === 0;
+    
+    if (!hasNoMember) return false;
+
+    const stockId = Number(values?.StockID?.value);
+    const block = BanBlock?.data?.find((x) => Number(x.StockID) === stockId);
+    
+    if (!block) return false;
+
+    const banTimes = block?.BanClasses || [];
+    const itemDate = moment(item?.DateFrom).format("YYYY-MM-DD");
+
+    const timeOpen = {
+      start: item?.TimeFrom,
+      end: moment(item?.TimeFrom, "HH:mm")
+        .add(item?.Class?.Minutes || 0, "minute")
+        .format("HH:mm"),
+    };
+
+    const checkTimeMatch = (times = []) => {
+      const startA = moment(timeOpen.start, "HH:mm");
+      const endA = moment(timeOpen.end, "HH:mm");
+
+      return times.some((t) => {
+        const startB = moment(t.start, "HH:mm");
+        const endB = moment(t.end, "HH:mm");
+
+        if (checkMode === "inside") {
+          return startA.isSameOrAfter(startB) && endA.isSameOrBefore(endB);
+        }
+
+        // mặc định: overlap
+        return startA.isBefore(endB) && endA.isAfter(startB);
+      });
+    };
+    
+    for (const ban of banTimes) {
+      const isMatchClass =
+        ban?.Classes?.some((x) => x.ID === item?.Class?.ID) ||
+        ban?.Classes?.some((x) => x.ID === "-1");
+      
+      if (!isMatchClass) continue;
+      
+      // Không có Dates => chặn toàn bộ
+      if (!ban?.Dates?.length) return true;
+
+      for (const date of ban.Dates) {
+        const isAllDate = !date?.date;
+        const isCurrentDate = date?.date === itemDate;
+
+        if (!isAllDate && !isCurrentDate) continue;
+
+        // Không có times => chặn cả ngày
+        if (!date?.times?.length) return true;
+
+        // Có times => check theo mode
+        if (checkTimeMatch(date.times)) return true;
+      }
+    }
+
+    return false;
+  };
+
   return (
     <>
       <Formik
@@ -881,14 +963,7 @@ function FormScheduleClass(props) {
         //validationSchema={sendSchema}
       >
         {(formikProps) => {
-          const {
-            values,
-            touched,
-            errors,
-            handleChange,
-            handleBlur,
-            setFieldValue,
-          } = formikProps;
+          const { values, setFieldValue } = formikProps;
 
           return (
             <Form
@@ -1122,26 +1197,32 @@ function FormScheduleClass(props) {
                           opacity:
                             values?.ProdIDs?.OS?.EndDate &&
                             moment(
-                              moment(values?.ProdIDs?.OS?.EndDate, "YYYY-MM-DD")
+                              moment(
+                                values?.ProdIDs?.OS?.EndDate,
+                                "YYYY-MM-DD",
+                              ),
                             ).diff(
                               moment(
                                 moment().add(1, "days").format("DD-MM-YYYY"),
-                                "DD-MM-YYYY"
+                                "DD-MM-YYYY",
                               ),
-                              "days"
+                              "days",
                             ) < 0
                               ? ".4"
                               : "1",
                           pointerEvents:
                             values?.ProdIDs?.OS?.EndDate &&
                             moment(
-                              moment(values?.ProdIDs?.OS?.EndDate, "YYYY-MM-DD")
+                              moment(
+                                values?.ProdIDs?.OS?.EndDate,
+                                "YYYY-MM-DD",
+                              ),
                             ).diff(
                               moment(
                                 moment().add(1, "days").format("DD-MM-YYYY"),
-                                "DD-MM-YYYY"
+                                "DD-MM-YYYY",
                               ),
-                              "days"
+                              "days",
                             ) < 0
                               ? "none"
                               : "auto",
@@ -1149,7 +1230,7 @@ function FormScheduleClass(props) {
                         onClick={() => {
                           setFieldValue(
                             "Date",
-                            moment().add(1, "days").toDate()
+                            moment().add(1, "days").toDate(),
                           );
                           setFieldValue("Books", null);
                           setFieldValue("Events", null);
@@ -1351,7 +1432,7 @@ function FormScheduleClass(props) {
                                 "pl-15px py-12px fw-500 position-relative",
                                 values?.Class?.Class?.ID === item.Class?.ID
                                   ? "text-white"
-                                  : "text-primary"
+                                  : "text-primary",
                               )}
                               style={{
                                 background:
@@ -1451,10 +1532,18 @@ function FormScheduleClass(props) {
 
                                       if (isDisabled(sub)) {
                                         toast.error(
-                                          "Đã sát giờ học hoặc quá giờ học, vui lòng liên hệ cơ sở để được hỗ trợ."
+                                          "Đã sát giờ học hoặc quá giờ học, vui lòng liên hệ cơ sở để được hỗ trợ.",
                                         );
                                         return;
                                       }
+
+                                      if (isBan(sub, values)) {
+                                        toast.error(
+                                          "Lớp học đã đóng lịch trong khung giờ này. Vui lòng liên hệ cơ sở để được hỗ trợ.",
+                                        );
+                                        return;
+                                      }
+
                                       if (
                                         values?.Books?.Class?.ID ===
                                           sub?.Class?.ID &&
@@ -1471,11 +1560,11 @@ function FormScheduleClass(props) {
                                         .set({
                                           hour: moment(
                                             sub.TimeFrom,
-                                            "HH:mm"
+                                            "HH:mm",
                                           ).get("hour"),
                                           minute: moment(
                                             sub.TimeFrom,
-                                            "HH:mm"
+                                            "HH:mm",
                                           ).get("minute"),
                                         })
                                         .format("HH:mm")}
@@ -1484,11 +1573,11 @@ function FormScheduleClass(props) {
                                         .set({
                                           hour: moment(
                                             sub.TimeFrom,
-                                            "HH:mm"
+                                            "HH:mm",
                                           ).get("hour"),
                                           minute: moment(
                                             sub.TimeFrom,
-                                            "HH:mm"
+                                            "HH:mm",
                                           ).get("minute"),
                                         })
                                         .add(sub?.Class?.Minutes, "minute")
@@ -1544,7 +1633,7 @@ function FormScheduleClass(props) {
                 <button
                   className={clsx(
                     "btn-submit-order btn-submit-order",
-                    1 === 2 && "loading btn-no-click"
+                    1 === 2 && "loading btn-no-click",
                   )}
                   type="submit"
                 >
@@ -1575,7 +1664,7 @@ function FormScheduleClass(props) {
             }}
             onClick={() => setIsOpen(false)}
           ></div>,
-          document.getElementById("framework7-root")
+          document.getElementById("framework7-root"),
         )}
     </>
   );

@@ -115,9 +115,9 @@ export default class extends React.Component {
       .create({
         title: "Thông báo",
         text: `Bạn muốn huỷ lịch lớp ${item?.Class?.Title} ngày ${moment(
-          item.TimeBegin
+          item.TimeBegin,
         ).format("DD-MM-YYYY")} (${moment(item.TimeBegin).format(
-          "HH:mm"
+          "HH:mm",
         )} - ${moment(item.TimeBegin)
           .add(item?.Class?.Minutes, "minute")
           .format("HH:mm")})`,
@@ -146,7 +146,7 @@ export default class extends React.Component {
               });
 
               let index = rsClass?.data?.Items?.findIndex(
-                (x) => x.ID === item.ID
+                (x) => x.ID === item.ID,
               );
 
               if (index > -1) {
@@ -154,22 +154,22 @@ export default class extends React.Component {
 
                 let newLists = [...(iClass?.Member?.Lists || [])];
                 let CrMemberIndex = newLists.findIndex(
-                  (x) => Number(x.Member.MemberID) === Number(member.ID)
+                  (x) => Number(x.Member.MemberID) === Number(member.ID),
                 );
                 let CrMember =
                   CrMemberIndex > -1 ? newLists[CrMemberIndex] : null;
                 newLists = newLists.filter(
-                  (x) => Number(x.Member.MemberID) !== Number(member.ID)
+                  (x) => Number(x.Member.MemberID) !== Number(member.ID),
                 );
                 let newValues = {
                   ID: item?.ID,
                   CreateDate: moment(
                     item.CreateDate,
-                    "YYYY-MM-DD HH:mm"
+                    "YYYY-MM-DD HH:mm",
                   ).format("YYYY-MM-DD HH:mm"),
                   StockID: item?.StockID,
                   TimeBegin: moment(item.TimeBegin).format(
-                    "YYYY-MM-DD HH:mm:ss"
+                    "YYYY-MM-DD HH:mm:ss",
                   ),
                   OrderServiceClassID: item?.OrderServiceClassID,
                   TeacherID: iClass.TeacherID,
@@ -191,17 +191,17 @@ export default class extends React.Component {
 
                 let rs = await userService.addEditSheduleOs(
                   { arr: [newValues] },
-                  member?.token
+                  member?.token,
                 );
                 if (rs?.data?.Updated && rs?.data?.Updated.length > 0) {
                   let { Updated } = rs?.data;
                   let index = Updated[0].Member?.Lists?.findIndex(
-                    (x) => x?.Member?.ID === Number(member.ID)
+                    (x) => x?.Member?.ID === Number(member.ID),
                   );
                   if (index === -1) {
                     await userService.addEditSheduleUpdateOs(
                       { arr: [newObj] },
-                      member?.token
+                      member?.token,
                     );
                     await BookDataService.bookContact({
                       contact: {
@@ -215,9 +215,9 @@ export default class extends React.Component {
                         }  huỷ lịch theo lớp ${item.Class.Title} tại cơ sở ${
                           item.Stock.Title
                         } ngày ${moment(item.TimeBegin).format(
-                          "DD-MM-YYYY"
+                          "DD-MM-YYYY",
                         )} lúc ${moment(item.TimeBegin).format(
-                          "HH:mm"
+                          "HH:mm",
                         )} - Dịch vụ thẻ ${CrMember?.Os?.Title}`,
                       },
                     });
@@ -225,7 +225,7 @@ export default class extends React.Component {
                     if (newLists?.length === 0) {
                       await userService.deleteSheduleClass(
                         { delete: [item?.ID] },
-                        member?.token
+                        member?.token,
                       );
                     }
 
@@ -250,7 +250,7 @@ export default class extends React.Component {
 
                         f7.dialog.close();
                         toast.success("Huỷ lịch thành công.");
-                      }
+                      },
                     );
                   } else {
                     this.getSheduleList(
@@ -258,7 +258,7 @@ export default class extends React.Component {
                       () => {
                         f7.dialog.close();
                         toast.success("Xảy ra lỗi. Vui lòng thử lại");
-                      }
+                      },
                     );
                   }
                 } else {
@@ -286,9 +286,9 @@ export default class extends React.Component {
       .create({
         title: "Thông báo",
         text: `Để thay đổi lịch lớp ${item?.Class?.Title} ngày ${moment(
-          item.TimeBegin
+          item.TimeBegin,
         ).format("DD-MM-YYYY")} (${moment(item.TimeBegin).format(
-          "HH:mm"
+          "HH:mm",
         )} - ${moment(item.TimeBegin)
           .add(item?.Class?.Minutes, "minute")
           .format("HH:mm")}) bạn cần huỷ lịch và tạo lịch mới.`,
@@ -317,7 +317,7 @@ export default class extends React.Component {
               });
 
               let index = rsClass?.data?.Items?.findIndex(
-                (x) => x.ID === item.ID
+                (x) => x.ID === item.ID,
               );
 
               if (index > -1) {
@@ -325,23 +325,23 @@ export default class extends React.Component {
 
                 let newLists = [...(iClass?.Member?.Lists || [])];
                 let CrMemberIndex = newLists.findIndex(
-                  (x) => Number(x.Member.MemberID) === Number(member.ID)
+                  (x) => Number(x.Member.MemberID) === Number(member.ID),
                 );
                 let CrMember =
                   CrMemberIndex > -1 ? newLists[CrMemberIndex] : null;
                 newLists = newLists.filter(
-                  (x) => Number(x.Member.MemberID) !== Number(member.ID)
+                  (x) => Number(x.Member.MemberID) !== Number(member.ID),
                 );
 
                 let newValues = {
                   ID: item?.ID,
                   CreateDate: moment(
                     item.CreateDate,
-                    "YYYY-MM-DD HH:mm"
+                    "YYYY-MM-DD HH:mm",
                   ).format("YYYY-MM-DD HH:mm"),
                   StockID: item?.StockID,
                   TimeBegin: moment(item.TimeBegin).format(
-                    "YYYY-MM-DD HH:mm:ss"
+                    "YYYY-MM-DD HH:mm:ss",
                   ),
                   OrderServiceClassID: item?.OrderServiceClassID,
                   TeacherID: iClass.TeacherID,
@@ -362,18 +362,18 @@ export default class extends React.Component {
 
                 let rs = await userService.addEditSheduleOs(
                   { arr: [newValues] },
-                  member?.token
+                  member?.token,
                 );
 
                 if (rs?.data?.Updated && rs?.data?.Updated.length > 0) {
                   let { Updated } = rs?.data;
                   let index = Updated[0].Member?.Lists?.findIndex(
-                    (x) => x?.Member?.ID === Number(member.ID)
+                    (x) => x?.Member?.ID === Number(member.ID),
                   );
                   if (index === -1) {
                     await userService.addEditSheduleUpdateOs(
                       { arr: [newObj] },
-                      member?.token
+                      member?.token,
                     );
 
                     await BookDataService.bookContact({
@@ -388,9 +388,9 @@ export default class extends React.Component {
                         }  huỷ lịch theo lớp ${item.Class.Title} tại cơ sở ${
                           item.Stock.Title
                         } ngày ${moment(item.TimeBegin).format(
-                          "DD-MM-YYYY"
+                          "DD-MM-YYYY",
                         )} lúc ${moment(item.TimeBegin).format(
-                          "HH:mm"
+                          "HH:mm",
                         )} - Dịch vụ thẻ ${CrMember?.Os?.Title}`,
                       },
                     });
@@ -398,7 +398,7 @@ export default class extends React.Component {
                     if (newLists?.length === 0) {
                       await userService.deleteSheduleClass(
                         { delete: [item?.ID] },
-                        member?.token
+                        member?.token,
                       );
                     }
 
@@ -424,7 +424,7 @@ export default class extends React.Component {
                         }
 
                         toast.success("Huỷ lịch thành công.");
-                      }
+                      },
                     );
                   } else {
                     this.getSheduleList(
@@ -432,7 +432,7 @@ export default class extends React.Component {
                       () => {
                         f7.dialog.close();
                         toast.success("Xảy ra lỗi. Vui lòng thử lại");
-                      }
+                      },
                     );
                   }
                 } else {
@@ -482,13 +482,10 @@ export default class extends React.Component {
               <Link
                 noLinkClass
                 onClick={() => {
-                  f7.dialog.preloader("Đang tải ...")
-                  this.getSheduleList(
-                    { ...this.state.filters, Pi: 1 },
-                    () => {
-                      f7.dialog.close()
-                    }
-                  );
+                  f7.dialog.preloader("Đang tải ...");
+                  this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
+                    f7.dialog.close();
+                  });
                 }}
               >
                 <IoReload />
@@ -580,8 +577,12 @@ export default class extends React.Component {
                         Cơ sở {item?.Stock?.Title}
                       </div>
                     </div>
+
                     {moment(item.TimeBegin).diff(moment(), "minutes") >
-                      (window?.GlobalConfig?.Admin?.pt_huy_lich_phut || 0) && (
+                      (Number(item?.Class?.HUY_LOP) > 0
+                        ? Number(item?.Class?.HUY_LOP)
+                        : window?.GlobalConfig?.Admin?.pt_huy_lich_phut ||
+                          0) && (
                       <div
                         className="px-15px py-12px d-flex"
                         style={{
