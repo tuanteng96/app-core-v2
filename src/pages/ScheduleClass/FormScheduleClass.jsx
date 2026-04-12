@@ -889,17 +889,19 @@ function FormScheduleClass(props) {
     return false;
   };
 
-  const isBan = (item, values, checkMode = "overlap") => {
+  const isBan = (item, values, checkMode = "start_in_range") => {
     // overlap : chỉ cần thời gian có phần nào trùng với khung giờ bị cấm thì sẽ bị chặn
     // inside: chỉ khi thời gian hoàn toàn nằm trong khung giờ bị cấm thì mới bị chặn
+    // start_in_range: chỉ chặn khi giờ bắt đầu nằm trong khung bị cấm
+
     const hasNoMember =
       !item?.ClassInfo || item?.ClassInfo?.Member?.Lists?.length === 0;
-    
+
     if (!hasNoMember) return false;
 
     const stockId = Number(values?.StockID?.value);
     const block = BanBlock?.data?.find((x) => Number(x.StockID) === stockId);
-    
+
     if (!block) return false;
 
     const banTimes = block?.BanClasses || [];
@@ -917,25 +919,33 @@ function FormScheduleClass(props) {
       const endA = moment(timeOpen.end, "HH:mm");
 
       return times.some((t) => {
-        const startB = moment(t.start, "HH:mm");
-        const endB = moment(t.end, "HH:mm");
+        const startB = moment(t?.start, "HH:mm");
+        const endB = moment(t?.end, "HH:mm");
+
+        if (!startB.isValid() || !endB.isValid()) return false;
 
         if (checkMode === "inside") {
           return startA.isSameOrAfter(startB) && endA.isSameOrBefore(endB);
         }
 
-        // mặc định: overlap
-        return startA.isBefore(endB) && endA.isAfter(startB);
+        if (checkMode === "overlap") {
+          return startA.isBefore(endB) && endA.isAfter(startB);
+        }
+
+        // mặc định: start_in_range
+        return startA.isSameOrAfter(startB) && startA.isBefore(endB);
+        // nếu muốn tính cả trường hợp bằng giờ kết thúc:
+        // return startA.isSameOrAfter(startB) && startA.isSameOrBefore(endB);
       });
     };
-    
+
     for (const ban of banTimes) {
       const isMatchClass =
         ban?.Classes?.some((x) => x.ID === item?.Class?.ID) ||
         ban?.Classes?.some((x) => x.ID === "-1");
-      
+
       if (!isMatchClass) continue;
-      
+
       // Không có Dates => chặn toàn bộ
       if (!ban?.Dates?.length) return true;
 
