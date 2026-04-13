@@ -1527,7 +1527,8 @@ function FormScheduleClass(props) {
                                           sub?.ClassInfo?.Member?.Lists
                                             ?.length ===
                                             item.Class.MemberTotal) ||
-                                          isDisabled(sub)) &&
+                                          isDisabled(sub) ||
+                                          isBan(sub, values)) &&
                                         ".6",
                                     }}
                                     key={i}
