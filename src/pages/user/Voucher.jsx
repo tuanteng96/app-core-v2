@@ -147,7 +147,7 @@ export default class extends React.Component {
                               <img
                                 className={clsx(
                                   window?.GlobalConfig?.APP?.notFilterVoucher &&
-                                    "no-filter"
+                                    "no-filter",
                                 )}
                                 src={toAbsoluteUrl("/app/images/logo-app.png")}
                               />
@@ -172,7 +172,7 @@ export default class extends React.Component {
                                 ) : (
                                   <React.Fragment>
                                     {moment(mini.EndDate).format(
-                                      "HH:mm DD-MM-YYYY"
+                                      "HH:mm DD-MM-YYYY",
                                     )}
                                   </React.Fragment>
                                 )}
@@ -225,7 +225,7 @@ export default class extends React.Component {
                                           ) : (
                                             <React.Fragment>
                                               {moment(mini.EndDate).format(
-                                                "HH:mm DD-MM-YYYY"
+                                                "HH:mm DD-MM-YYYY",
                                               )}
                                             </React.Fragment>
                                           )}
@@ -249,10 +249,10 @@ export default class extends React.Component {
                                 <img
                                   className={clsx(
                                     window?.GlobalConfig?.APP
-                                      ?.notFilterVoucher && "no-filter"
+                                      ?.notFilterVoucher && "no-filter",
                                   )}
                                   src={toAbsoluteUrl(
-                                    "/app/images/logo-app.png"
+                                    "/app/images/logo-app.png",
                                   )}
                                 />
                               </div>
@@ -262,7 +262,7 @@ export default class extends React.Component {
                               <div className="code">
                                 {item?.Voucher?.Title &&
                                 item?.Voucher?.Title.toUpperCase().indexOf(
-                                  "ĐỔI QUÀ"
+                                  "ĐỔI QUÀ",
                                 ) > -1 ? (
                                   <span>Đổi Quà</span>
                                 ) : (
@@ -283,7 +283,7 @@ export default class extends React.Component {
                                     Giảm tối đa{" "}
                                     {item?.Voucher?.Discount > 100
                                       ? `${formatPriceVietnamese(
-                                          item?.Voucher?.Discount
+                                          item?.Voucher?.Discount,
                                         )} VND`
                                       : `${item?.Voucher?.Discount}%`}
                                   </>
@@ -344,11 +344,11 @@ export default class extends React.Component {
                                             {item.ngay === null
                                               ? "Không giới hạn"
                                               : `${moment(
-                                                  item.ngay.From
+                                                  item.ngay.From,
                                                 ).format(
-                                                  "HH:mm DD/MM/YYYY"
+                                                  "HH:mm DD/MM/YYYY",
                                                 )} - ${moment(
-                                                  item.ngay.To
+                                                  item.ngay.To,
                                                 ).format("HH:mm DD/MM/YYYY")}`}
                                           </div>
                                         </div>
@@ -361,11 +361,22 @@ export default class extends React.Component {
                                               : "Giá trị giảm giá"}
                                           </h5>
                                           <div className="price">
-                                            {item.gia_tri.Phan_tram > 0
-                                              ? `${item.gia_tri.Phan_tram}%`
-                                              : `${formatPriceVietnamese(
-                                                  item.gia_tri.Tien
-                                                )} Vnđ`}
+                                            {item?.Voucher?.ValueType === 2 ? (
+                                              <>
+                                                {formatPriceVietnamese(
+                                                  item.gia_tri.Tien,
+                                                )}{" "}
+                                                VND
+                                              </>
+                                            ) : (
+                                              <>
+                                                {item?.Voucher?.Discount > 100
+                                                  ? `${formatPriceVietnamese(
+                                                      item?.Voucher?.Discount,
+                                                    )} VND`
+                                                  : `${item?.Voucher?.Discount}%`}
+                                              </>
+                                            )}
                                           </div>
                                         </div>
                                       </div>
@@ -435,7 +446,7 @@ export default class extends React.Component {
                                                           toast.POSITION
                                                             .TOP_LEFT,
                                                         autoClose: 1000,
-                                                      }
+                                                      },
                                                     );
                                                     this.setState({
                                                       copied: false,
@@ -475,7 +486,8 @@ export default class extends React.Component {
                                                       .length > 0
                                                       ? item.dieu_Kien.danh_muc
                                                           .map(
-                                                            (item) => item.Title
+                                                            (item) =>
+                                                              item.Title,
                                                           )
                                                           .join(", ")
                                                       : "Tất cả"}
@@ -493,7 +505,8 @@ export default class extends React.Component {
                                                       .length > 0
                                                       ? item.dieu_Kien.san_pham
                                                           .map(
-                                                            (item) => item.Title
+                                                            (item) =>
+                                                              item.Title,
                                                           )
                                                           .join(", ")
                                                       : "Tất cả"}
@@ -520,7 +533,7 @@ export default class extends React.Component {
                                                   ?.Perc > 100
                                                   ? `${formatPriceVietnamese(
                                                       item.Voucher.VoucherMeta
-                                                        ?.Perc
+                                                        ?.Perc,
                                                     )}`
                                                   : `${item.Voucher.VoucherMeta?.Perc}%`}
                                               </div>
@@ -537,7 +550,7 @@ export default class extends React.Component {
                                                 __html:
                                                   item?.Voucher?.Desc.replaceAll(
                                                     "\n",
-                                                    "<br />"
+                                                    "<br />",
                                                   ),
                                               }}
                                             ></div>
