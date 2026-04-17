@@ -68,6 +68,12 @@
     --ReactInputVerificationCode-itemSpacing: 12px !important;	
     --f7-photobrowser-bars-bg-color: var(--ezs-color);
 }
+
+html.device-android {
+  --f7-safe-area-top: 0px !important;
+  --f7-safe-area-bottom: 0px !important;
+}
+
 .ios {
     --f7-toolbar-height: 48px;
     --f7-navbar-height: 48px;
