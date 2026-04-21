@@ -319,6 +319,7 @@ export default class extends React.Component {
                 className={clsx(
                   "d--f jc--sb ai--c position-relative text-black",
                   !window?.GlobalConfig?.APP?.isSell &&
+                    !window?.GlobalConfig?.Admin?.Feedbackpro &&
                     "border-bottom pb-12px mb-12px",
                 )}
               >

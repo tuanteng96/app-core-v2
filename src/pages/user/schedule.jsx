@@ -268,14 +268,14 @@ export default class extends React.Component {
     let { tabCurrent, DateTimeBook, ForbiddenTimes } = this.state;
     if (tabCurrent === 0 && ForbiddenTimes && ForbiddenTimes.length > 0) {
       let StocksBlock = ForbiddenTimes.find(
-        (x) => Number(x.StockID) === Number(DateTimeBook.stock)
+        (x) => Number(x.StockID) === Number(DateTimeBook.stock),
       );
       if (StocksBlock) {
         if (
           !isTimeValid(
             StocksBlock.ListDisable,
             DateTimeBook.date,
-            DateTimeBook.time
+            DateTimeBook.time,
           )
         ) {
           toast.error(
@@ -283,7 +283,7 @@ export default class extends React.Component {
             {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
-            }
+            },
           );
           return;
         }
@@ -337,7 +337,7 @@ export default class extends React.Component {
             item.OsBook > 0 ||
             item.OsDoing > 0 ||
             item.OsNew > 0 ||
-            item.OsBH > 0
+            item.OsBH > 0,
         )
       ) {
         Tags.push("Có thẻ");
@@ -348,7 +348,7 @@ export default class extends React.Component {
             item.OsBook === 0 &&
             item.OsDoing === 0 &&
             item.OsNew === 0 &&
-            item.OsBH === 0
+            item.OsBH === 0,
         )
       ) {
         Tags.push("Không thẻ");
@@ -363,14 +363,14 @@ export default class extends React.Component {
             (serviceNote ? serviceNote.replaceAll("\n", "</br>") : "") +
             (OldBook
               ? ` (Thay đổi từ ${OldBook?.RootTitles} - ${moment(
-                  OldBook?.BookDate
+                  OldBook?.BookDate,
                 ).format("HH:mm DD-MM-YYYY")}`
               : "")
           }`
         : (serviceNote ? serviceNote.replaceAll("\n", "</br>") : "") +
           (OldBook
             ? ` (Thay đổi từ ${OldBook?.RootTitles} - ${moment(
-                OldBook?.BookDate
+                OldBook?.BookDate,
               ).format("HH:mm DD-MM-YYYY")})`
             : "");
 
@@ -538,12 +538,12 @@ export default class extends React.Component {
   handleService = (item) => {
     const { selectedService } = this.state;
     const index = this.state.selectedService.findIndex(
-      (service) => service.ID === item.ID
+      (service) => service.ID === item.ID,
     );
     if (index > -1) {
       this.setState({
         selectedService: selectedService.filter(
-          (service) => service.ID !== item.ID
+          (service) => service.ID !== item.ID,
         ),
       });
     } else {
@@ -805,6 +805,7 @@ export default class extends React.Component {
                       isClearable
                       classNamePrefix="select"
                       options={options}
+                      isOptionDisabled={(option) => option.isDisabled}
                       placeholder="Chọn nhân viên"
                       value={StaffSelected}
                       onChange={(value) =>
@@ -825,6 +826,7 @@ export default class extends React.Component {
                     </div>
                     <Select
                       //isSearchable
+                      isOptionDisabled={(option) => option.isDisabled}
                       isClearable
                       classNamePrefix="select"
                       options={Array(10)
@@ -832,6 +834,9 @@ export default class extends React.Component {
                         .map((_, x) => ({
                           label: x + 1 + " khách",
                           value: x + 1,
+                          isDisabled: DateTimeBook?.maxPeople?.unlimited
+                            ? !DateTimeBook?.maxPeople?.unlimited
+                            : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
                         }))}
                       placeholder="Chọn số khách"
                       value={AmountPeople}

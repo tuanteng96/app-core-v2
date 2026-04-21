@@ -117,31 +117,33 @@ function ScheduleService({
             </button>
           </form>
         </div>
-        {listService && (
-          <InfiniteScroll
-            dataLength={listService.length}
-            next={fetchMoreData}
-            hasMore={hasMore}
-            loader={listService.length < Total && <LoadingDot />}
-            height={height}
-            // endMessage={
-            //   <p style={{ textAlign: "center" }}>
-            //     <b>Tổng có {filters.Total} nhân viên</b>
-            //   </p>
-            // }
-          >
-            <div className="service-me__list">
-              {loading && <SkeletonScheduleSpa />}
-              {!loading && (
-                <>
+        {loading && (
+          <div className="service-me__list">
+            <SkeletonScheduleSpa />
+          </div>
+        )}
+        {!loading && (
+          <>
+            {listService ? (
+              <InfiniteScroll
+                dataLength={listService.length}
+                next={fetchMoreData}
+                hasMore={hasMore}
+                loader={listService.length < Total && <LoadingDot />}
+                height={height}
+                // endMessage={
+                //   <p style={{ textAlign: "center" }}>
+                //     <b>Tổng có {filters.Total} nhân viên</b>
+                //   </p>
+                // }
+              >
+                <div className="service-me__list">
                   {listService && listService.length > 0 ? (
                     listService.map((item, index) => (
                       <div
                         className={`item ${
                           isActive(selectedService, item) && "active"
-                        } ${
-                          isSvHot(item) && !treatmentCard(item) && "deal-hot"
-                        }`}
+                        } ${isSvHot(item) && !treatmentCard(item) && "deal-hot"}`}
                         key={index}
                         onClick={() => handleService(item)}
                       >
@@ -171,10 +173,12 @@ function ScheduleService({
                   ) : (
                     <PageNoData text="Không tìm thấy dịch vụ" />
                   )}
-                </>
-              )}
-            </div>
-          </InfiniteScroll>
+                </div>
+              </InfiniteScroll>
+            ) : (
+              <PageNoData text="Không tìm thấy dịch vụ" />
+            )}
+          </>
         )}
       </div>
     </div>
