@@ -302,6 +302,9 @@ export default class extends React.Component {
     if (!infoUser) {
       this.$f7router.navigate("/login/");
       return false;
+    } else if (window.GlobalConfig?.APP?.cam_mua_hang) {
+      toast.error("Không được mua hàng.");
+      return
     } else {
       const { arrProduct, quantity } = this.state;
       const self = this;
@@ -501,7 +504,7 @@ export default class extends React.Component {
                       onClick={(e) => {
                         e.stopPropagation();
                         this.handleOption(item);
-                        this.openSheet()
+                        this.openSheet();
                       }}
                     >
                       <span>{item.Opt1}</span>
