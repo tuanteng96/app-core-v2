@@ -11,10 +11,14 @@ import { PopupConfirm } from "../pages/home/components/PopupConfirm";
 import { toast } from "react-toastify";
 import PrivateNavReport from "../auth/PrivateNavReport";
 import userService from "../service/user.service";
+import { PickerMenuBase } from "./Picker";
 
 export default class ToolBarCustom extends React.Component {
   constructor() {
     super();
+    this.isUnmounted = false;
+    this.mainView = null;
+    this.handleRouteChange = null;
     this.state = {
       currentUrl: "",
       infoUser: getUser(),
@@ -29,24 +33,30 @@ export default class ToolBarCustom extends React.Component {
     if (TYPE && TYPE === "ADMIN") {
       $$(".js-toolbar-bottom").find("a").eq(1).addClass("js-active");
     }
-    if (
-      window?.GlobalConfig?.APP?.UIBase ||
-      window?.GlobalConfig?.APP?.UIBasenail
-    ) {
+    if (window?.GlobalConfig?.APP?.UIBase) {
       this.getMenuShop();
     }
 
     f7ready((f7) => {
-      f7.views.main.on("routeChange", (newRoute) => {
+      this.mainView = f7.views.main;
+      this.handleRouteChange = (newRoute) => {
         let Info = getUser();
-        this.setState({
+        this.safeSetState({
           currenRouter:
             Info && Info?.acc_type === "M" && newRoute.url === "/"
               ? "/report/"
               : newRoute.url,
         });
-      });
+      };
+      this.mainView.on("routeChange", this.handleRouteChange);
     });
+  }
+
+  componentWillUnmount() {
+    this.isUnmounted = true;
+    if (this.mainView && this.handleRouteChange) {
+      this.mainView.off("routeChange", this.handleRouteChange);
+    }
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -96,7 +106,7 @@ export default class ToolBarCustom extends React.Component {
     AdvDataService.getMenuShop()
       .then((response) => {
         const arrCateAdv = response.data.data;
-        this.setState({
+        this.safeSetState({
           arrCateAdv: arrCateAdv,
           isLoading: false,
         });
@@ -104,6 +114,11 @@ export default class ToolBarCustom extends React.Component {
       .catch((e) => {
         console.log(e);
       });
+  };
+
+  safeSetState = (nextState, callback) => {
+    if (this.isUnmounted) return;
+    this.setState(nextState, callback);
   };
 
   getHasTool = () => {
@@ -243,7 +258,7 @@ export default class ToolBarCustom extends React.Component {
       const url = `${item.Link}&note=${encodeURIComponent(item.Title)}`;
       this.$f7.views.main.router.navigate(userCurent ? url : "/login/");
     } else if (item.Link && item.Link.includes("/pupup-contact/")) {
-      this.setState({
+      this.safeSetState({
         show: true,
         initialValues: item,
       });
@@ -253,7 +268,7 @@ export default class ToolBarCustom extends React.Component {
   };
 
   onHide = () => {
-    this.setState({
+    this.safeSetState({
       show: false,
       initialValues: null,
     });
@@ -267,7 +282,7 @@ export default class ToolBarCustom extends React.Component {
         autoClose: 1000,
       });
     } else {
-      this.setState({
+      this.safeSetState({
         btnLoading: true,
       });
       var p = {
@@ -285,7 +300,7 @@ export default class ToolBarCustom extends React.Component {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
-          this.setState({
+          this.safeSetState({
             btnLoading: false,
             show: false,
             initialValues: null,
@@ -451,7 +466,25 @@ export default class ToolBarCustom extends React.Component {
               href="/news/"
               className="page-toolbar-bottom__link js-toolbar-link"
             >
-              <i className="las la-newspaper"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                style={{
+                  fill: "none",
+                  width: "24px",
+                }}
+                className="svg-toolbar"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+                />
+              </svg>
+              <div className="label-toolbar">Trang chủ</div>
             </Link>
             {window?.GlobalConfig?.APP?.isSell ? (
               <>
@@ -461,88 +494,56 @@ export default class ToolBarCustom extends React.Component {
                   className="page-toolbar-bottom__link js-toolbar-link voucher"
                 >
                   <svg
-                    version="1.1"
-                    id="Layer_1"
                     xmlns="http://www.w3.org/2000/svg"
-                    xmlnsXlink="http://www.w3.org/1999/xlink"
-                    viewBox="0 0 511.999 511.999"
-                    xmlSpace="preserve"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.5"
+                    stroke="currentColor"
+                    className="svg-toolbar"
                   >
-                    <g>
-                      <g>
-                        <path d="M196.88,125.972c-6.527-6.527-17.113-6.529-23.641,0l-47.284,47.283c-6.529,6.527-6.529,17.113,0,23.641 c6.527,6.529,17.113,6.529,23.641,0l47.284-47.283C203.409,143.086,203.409,132.5,196.88,125.972z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M492.398,326.925c12.63-12.63,19.586-29.422,19.586-47.284c0-17.861-6.955-34.653-19.586-47.283L279.625,19.585 C266.995,6.955,250.203,0,232.342,0s-34.653,6.955-47.283,19.585l-12.806,12.806C133.112,4.535,78.292,8.147,43.211,43.227 C7.459,78.978,4.917,133.846,32.365,172.28l-12.795,12.795c-26.072,26.072-26.072,68.493,0,94.565l212.774,212.774 c12.63,12.63,29.422,19.585,47.284,19.585s34.653-6.955,47.283-19.585l12.795-12.795c38.444,27.454,93.315,24.892,129.053-10.846 c35.738-35.738,38.302-90.609,10.846-129.053L492.398,326.925z M468.757,303.283l-23.641,23.641 c-6.524,6.523-6.529,17.113,0,23.641c26.132,26.132,26.137,68.43,0,94.566c-26.132,26.131-68.43,26.137-94.566,0 c-6.526-6.529-17.112-6.527-23.641,0l-23.642,23.641c-13.066,13.066-34.214,13.067-47.284,0L66.851,279.642l35.461-35.461 c6.529-6.529,6.529-17.113,0-23.641c-6.527-6.529-17.113-6.529-23.641,0l-35.461,35.461c-13.065-13.066-13.068-34.214,0-47.283 l23.642-23.641c6.524-6.523,6.529-17.114,0-23.641c-12.63-12.63-19.586-29.422-19.586-47.284 c0-36.955,29.908-66.868,66.868-66.868c17.861,0,34.653,6.957,47.284,19.586c6.527,6.529,17.113,6.527,23.641,0l23.642-23.641 c6.315-6.315,14.711-9.793,23.641-9.793c8.931,0,17.327,3.478,23.642,9.793l-35.462,35.462c-6.529,6.527-6.529,17.113,0,23.641 c6.527,6.529,17.112,6.529,23.641,0l35.461-35.464l189.131,189.132C481.825,269.069,481.824,290.215,468.757,303.283z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M279.625,145.905c-9.232,0-16.717,7.485-16.717,16.717v234.039c0,9.232,7.485,16.717,16.717,16.717 c9.232,0,16.717-7.485,16.717-16.717V162.622C296.342,153.39,288.858,145.905,279.625,145.905z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M179.323,229.491c-27.653,0-50.151,22.498-50.151,50.151c0,27.653,22.498,50.151,50.151,50.151 c27.653,0,50.151-22.498,50.151-50.151C229.474,251.988,206.976,229.491,179.323,229.491z M179.323,296.359 c-9.218,0-16.717-7.499-16.717-16.717s7.499-16.717,16.717-16.717s16.717,7.499,16.717,16.717S188.541,296.359,179.323,296.359z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M379.928,229.491c-27.653,0-50.151,22.498-50.151,50.151c0,27.653,22.498,50.151,50.151,50.151 c27.653,0,50.151-22.498,50.151-50.151C430.079,251.988,407.581,229.491,379.928,229.491z M379.928,296.359 c-9.218,0-16.717-7.499-16.717-16.717s7.499-16.717,16.717-16.717c9.218,0,16.717,7.499,16.717,16.717 S389.146,296.359,379.928,296.359z" />
-                      </g>
-                    </g>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z"
+                    />
                   </svg>
+
+                  <div className="label-toolbar">Voucher</div>
                 </Link>
               </>
             ) : (
               <>
-                {window?.GlobalConfig?.APP?.UIBase ||
-                window?.GlobalConfig?.APP?.UIBasenail ? (
+                {window?.GlobalConfig?.APP?.UIBase ? (
                   <>
-                    <Link
-                      noLinkClass
-                      popoverOpen=".popover-menu"
-                      className="page-toolbar-bottom__link js-toolbar-link"
+                    <PickerMenuBase
+                      Options={this.state.arrCateAdv || []}
+                      handleUrl={this.handleUrl}
                     >
-                      <i className="las la-shopping-cart"></i>
-                    </Link>
-                    <Popover
-                      className="popover-menu"
-                      style={{
-                        width: "calc(100% - 10px)",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          padding: "8px 0",
-                        }}
-                      >
-                        {this.state.arrCateAdv &&
-                          this.state.arrCateAdv.map((item, index) => (
-                            <Link
-                              noLinkClass
-                              popoverClose
-                              key={index}
-                              onClick={() => this.handleUrl(item)}
-                              style={{
-                                borderBottom:
-                                  this.state.arrCateAdv.length - 1 === index
-                                    ? "none"
-                                    : "1px solid #e8e8e8",
-                                padding: "12px 16px",
-                                color: "#000",
-                                fontSize: "15px",
-                              }}
-                            >
-                              {item.Title}
-                            </Link>
-                          ))}
-                      </div>
-                    </Popover>
+                      {({ open }) => (
+                        <Link
+                          onClick={open}
+                          noLinkClass
+                          className="page-toolbar-bottom__link js-toolbar-link"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="1.5"
+                            stroke="currentColor"
+                            className="svg-toolbar"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                            />
+                          </svg>
+                          <div className="label-toolbar">Mua hàng</div>
+                        </Link>
+                      )}
+                    </PickerMenuBase>
+
                     <PopupConfirm
                       initialValue={initialValues}
                       show={show}
@@ -557,7 +558,21 @@ export default class ToolBarCustom extends React.Component {
                     href="/shop/"
                     className="page-toolbar-bottom__link js-toolbar-link"
                   >
-                    <i className="las la-shopping-cart"></i>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.5"
+                      stroke="currentColor"
+                      className="svg-toolbar"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                      />
+                    </svg>
+                    <div className="label-toolbar">Mua hàng</div>
                   </Link>
                 )}
               </>
@@ -572,6 +587,13 @@ export default class ToolBarCustom extends React.Component {
                   <div className="page-toolbar-bottom__link-inner">
                     <i className="las la-shopping-basket"></i>
                   </div>
+                  <div
+                    className="svg-toolbar"
+                    style={{
+                      height: "24px",
+                    }}
+                  ></div>
+                  <div className="label-toolbar">Mua hàng</div>
                 </Link>
               </>
             ) : (
@@ -585,6 +607,13 @@ export default class ToolBarCustom extends React.Component {
                     <div className="page-toolbar-bottom__link-inner">
                       <img src={iconBook} alt="Đặt lịch" />
                     </div>
+                    <div
+                      className="svg-toolbar"
+                      style={{
+                        height: "24px",
+                      }}
+                    ></div>
+                    <div className="label-toolbar">Đặt lịch</div>
                   </Link>
                 ) : (
                   <>
@@ -668,16 +697,72 @@ export default class ToolBarCustom extends React.Component {
                 href="/maps/"
                 className="page-toolbar-bottom__link js-toolbar-link"
               >
-                <i className="las la-map-marked-alt"></i>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                  className="svg-toolbar"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"
+                  />
+                </svg>
+                <div className="label-toolbar">Liên hệ</div>
               </Link>
             ) : (
-              <Link
-                noLinkClass
-                href="/cardservice/"
-                className="page-toolbar-bottom__link js-toolbar-link"
-              >
-                <i className="las la-clipboard-list"></i>
-              </Link>
+              <>
+                {window.DOMAIN_GOBEAUTY ? (
+                  <Link
+                    noLinkClass
+                    href="/manage-schedules/"
+                    className="page-toolbar-bottom__link js-toolbar-link"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.5"
+                      stroke="currentColor"
+                      className="svg-toolbar"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z"
+                      />
+                    </svg>
+
+                    <div className="label-toolbar">Lịch hẹn</div>
+                  </Link>
+                ) : (
+                  <Link
+                    noLinkClass
+                    href="/cardservice/"
+                    className="page-toolbar-bottom__link js-toolbar-link"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.5"
+                      stroke="currentColor"
+                      className="svg-toolbar"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"
+                      />
+                    </svg>
+
+                    <div className="label-toolbar">Thẻ liệu trình</div>
+                  </Link>
+                )}
+              </>
             )}
 
             <Link
@@ -685,7 +770,21 @@ export default class ToolBarCustom extends React.Component {
               href="/profile/"
               className="page-toolbar-bottom__link js-toolbar-link"
             >
-              <i className="las la-user-circle"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="svg-toolbar"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+              <div className="label-toolbar">Tài khoản</div>
             </Link>
           </React.Fragment>
         );
@@ -697,117 +796,115 @@ export default class ToolBarCustom extends React.Component {
               href="/news/"
               className="page-toolbar-bottom__link js-toolbar-link"
             >
-              <i className="las la-newspaper"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                style={{
+                  fill: "none",
+                  width: "24px",
+                }}
+                className="svg-toolbar"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+                />
+              </svg>
+              <div className="label-toolbar">Trang chủ</div>
             </Link>
             {window?.GlobalConfig?.APP?.isSell ? (
               <>
                 <Link
                   noLinkClass
                   href="/login/"
-                  className="page-toolbar-bottom__link js-toolbar-link voucher"
+                  className="page-toolbar-bottom__link js-toolbar-link"
                 >
                   <svg
-                    version="1.1"
-                    id="Layer_1"
                     xmlns="http://www.w3.org/2000/svg"
-                    xmlnsXlink="http://www.w3.org/1999/xlink"
-                    viewBox="0 0 511.999 511.999"
-                    xmlSpace="preserve"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.5"
+                    stroke="currentColor"
+                    className="svg-toolbar"
                   >
-                    <g>
-                      <g>
-                        <path d="M196.88,125.972c-6.527-6.527-17.113-6.529-23.641,0l-47.284,47.283c-6.529,6.527-6.529,17.113,0,23.641 c6.527,6.529,17.113,6.529,23.641,0l47.284-47.283C203.409,143.086,203.409,132.5,196.88,125.972z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M492.398,326.925c12.63-12.63,19.586-29.422,19.586-47.284c0-17.861-6.955-34.653-19.586-47.283L279.625,19.585 C266.995,6.955,250.203,0,232.342,0s-34.653,6.955-47.283,19.585l-12.806,12.806C133.112,4.535,78.292,8.147,43.211,43.227 C7.459,78.978,4.917,133.846,32.365,172.28l-12.795,12.795c-26.072,26.072-26.072,68.493,0,94.565l212.774,212.774 c12.63,12.63,29.422,19.585,47.284,19.585s34.653-6.955,47.283-19.585l12.795-12.795c38.444,27.454,93.315,24.892,129.053-10.846 c35.738-35.738,38.302-90.609,10.846-129.053L492.398,326.925z M468.757,303.283l-23.641,23.641 c-6.524,6.523-6.529,17.113,0,23.641c26.132,26.132,26.137,68.43,0,94.566c-26.132,26.131-68.43,26.137-94.566,0 c-6.526-6.529-17.112-6.527-23.641,0l-23.642,23.641c-13.066,13.066-34.214,13.067-47.284,0L66.851,279.642l35.461-35.461 c6.529-6.529,6.529-17.113,0-23.641c-6.527-6.529-17.113-6.529-23.641,0l-35.461,35.461c-13.065-13.066-13.068-34.214,0-47.283 l23.642-23.641c6.524-6.523,6.529-17.114,0-23.641c-12.63-12.63-19.586-29.422-19.586-47.284 c0-36.955,29.908-66.868,66.868-66.868c17.861,0,34.653,6.957,47.284,19.586c6.527,6.529,17.113,6.527,23.641,0l23.642-23.641 c6.315-6.315,14.711-9.793,23.641-9.793c8.931,0,17.327,3.478,23.642,9.793l-35.462,35.462c-6.529,6.527-6.529,17.113,0,23.641 c6.527,6.529,17.112,6.529,23.641,0l35.461-35.464l189.131,189.132C481.825,269.069,481.824,290.215,468.757,303.283z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M279.625,145.905c-9.232,0-16.717,7.485-16.717,16.717v234.039c0,9.232,7.485,16.717,16.717,16.717 c9.232,0,16.717-7.485,16.717-16.717V162.622C296.342,153.39,288.858,145.905,279.625,145.905z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M179.323,229.491c-27.653,0-50.151,22.498-50.151,50.151c0,27.653,22.498,50.151,50.151,50.151 c27.653,0,50.151-22.498,50.151-50.151C229.474,251.988,206.976,229.491,179.323,229.491z M179.323,296.359 c-9.218,0-16.717-7.499-16.717-16.717s7.499-16.717,16.717-16.717s16.717,7.499,16.717,16.717S188.541,296.359,179.323,296.359z" />
-                      </g>
-                    </g>
-                    <g>
-                      <g>
-                        <path d="M379.928,229.491c-27.653,0-50.151,22.498-50.151,50.151c0,27.653,22.498,50.151,50.151,50.151 c27.653,0,50.151-22.498,50.151-50.151C430.079,251.988,407.581,229.491,379.928,229.491z M379.928,296.359 c-9.218,0-16.717-7.499-16.717-16.717s7.499-16.717,16.717-16.717c9.218,0,16.717,7.499,16.717,16.717 S389.146,296.359,379.928,296.359z" />
-                      </g>
-                    </g>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z"
+                    />
                   </svg>
+
+                  <div className="label-toolbar">Voucher</div>
                 </Link>
               </>
             ) : (
               <>
-                <>
-                  {window?.GlobalConfig?.APP?.UIBase ||
-                  window?.GlobalConfig?.APP?.UIBasenail ? (
-                    <>
-                      <Link
-                        noLinkClass
-                        popoverOpen=".popover-menu"
-                        className="page-toolbar-bottom__link js-toolbar-link"
-                      >
-                        <i className="las la-shopping-cart"></i>
-                      </Link>
-                      <Popover
-                        className="popover-menu"
-                        style={{
-                          width: "calc(100% - 10px)",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            padding: "8px 0",
-                          }}
-                        >
-                          {this.state.arrCateAdv &&
-                            this.state.arrCateAdv.map((item, index) => (
-                              <Link
-                                noLinkClass
-                                popoverClose
-                                key={index}
-                                onClick={() => this.handleUrl(item)}
-                                style={{
-                                  borderBottom:
-                                    this.state.arrCateAdv.length - 1 === index
-                                      ? "none"
-                                      : "1px solid #e8e8e8",
-                                  padding: "12px 16px",
-                                  color: "#000",
-                                  fontSize: "15px",
-                                }}
-                              >
-                                {item.Title}
-                              </Link>
-                            ))}
-                        </div>
-                      </Popover>
-                      <PopupConfirm
-                        initialValue={initialValues}
-                        show={show}
-                        onHide={() => this.onHide()}
-                        onSubmit={(values) => this.onSubmit(values)}
-                        btnLoading={btnLoading}
-                      />
-                    </>
-                  ) : (
-                    <Link
-                      noLinkClass
-                      href="/shop/"
-                      className="page-toolbar-bottom__link js-toolbar-link"
+                {window?.GlobalConfig?.APP?.UIBase ? (
+                  <>
+                    <PickerMenuBase
+                      Options={this.state.arrCateAdv || []}
+                      handleUrl={this.handleUrl}
                     >
-                      <i className="las la-shopping-cart"></i>
-                    </Link>
-                  )}
-                </>
+                      {({ open }) => (
+                        <Link
+                          noLinkClass
+                          onClick={open}
+                          className="page-toolbar-bottom__link js-toolbar-link"
+                        >
+                          {/* <i className="las la-shopping-cart"></i> */}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            strokeWidth="1.5"
+                            stroke="currentColor"
+                            className="svg-toolbar"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                            />
+                          </svg>
+                          <div className="label-toolbar">Mua hàng</div>
+                        </Link>
+                      )}
+                    </PickerMenuBase>
+                    <PopupConfirm
+                      initialValue={initialValues}
+                      show={show}
+                      onHide={() => this.onHide()}
+                      onSubmit={(values) => this.onSubmit(values)}
+                      btnLoading={btnLoading}
+                    />
+                  </>
+                ) : (
+                  <Link
+                    noLinkClass
+                    href="/shop/"
+                    className="page-toolbar-bottom__link js-toolbar-link"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.5"
+                      stroke="currentColor"
+                      className="svg-toolbar"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                      />
+                    </svg>
+                    <div className="label-toolbar">Mua hàng</div>
+                  </Link>
+                )}
               </>
             )}
             {window?.GlobalConfig?.APP?.isSell ? (
@@ -820,6 +917,13 @@ export default class ToolBarCustom extends React.Component {
                   <div className="page-toolbar-bottom__link-inner">
                     <i className="las la-shopping-basket"></i>
                   </div>
+                  <div
+                    className="svg-toolbar"
+                    style={{
+                      height: "24px",
+                    }}
+                  ></div>
+                  <div className="label-toolbar">Mua hàng</div>
                 </Link>
               </>
             ) : (
@@ -833,6 +937,13 @@ export default class ToolBarCustom extends React.Component {
                     <div className="page-toolbar-bottom__link-inner">
                       <img src={iconBook} alt="Đặt lịch" />
                     </div>
+                    <div
+                      className="svg-toolbar"
+                      style={{
+                        height: "24px",
+                      }}
+                    ></div>
+                    <div className="label-toolbar">Đặt lịch</div>
                   </Link>
                 ) : (
                   <>
@@ -844,6 +955,13 @@ export default class ToolBarCustom extends React.Component {
                       <div className="page-toolbar-bottom__link-inner">
                         <img src={iconBook} alt="Đặt lịch" />
                       </div>
+                      <div
+                        className="svg-toolbar"
+                        style={{
+                          height: "24px",
+                        }}
+                      ></div>
+                      <div className="label-toolbar">Đặt lịch</div>
                     </Link>
                     <Popover
                       className="popover-book"
@@ -914,19 +1032,47 @@ export default class ToolBarCustom extends React.Component {
               href="/maps/"
               className="page-toolbar-bottom__link js-toolbar-link"
             >
-              <i className="las la-map-marked-alt"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="svg-toolbar"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"
+                />
+              </svg>
+              <div className="label-toolbar">Liên hệ</div>
             </Link>
             <Link
               noLinkClass
               href="/login/"
               className="page-toolbar-bottom__link js-toolbar-link"
             >
-              <i className="las la-user-circle"></i>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="svg-toolbar"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+              <div className="label-toolbar">Tài khoản</div>
             </Link>
-            <div className="page-toolbar-indicator">
+            {/* <div className="page-toolbar-indicator">
               <div className="page-toolbar-indicator__left"></div>
               <div className="page-toolbar-indicator__right"></div>
-            </div>
+            </div> */}
           </React.Fragment>
         );
     }

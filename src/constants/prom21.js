@@ -9,7 +9,7 @@ export const PHOTO_TO_SERVER = (_opt) => {
     maxheight: 1500,
     ext: "jpg",
     pref: "IMG",
-    server: `${(window?.SERVER || SERVER_APP)}/api/v3/file?cmd=upload&autn=AAAA&token=${getToken()}`,
+    server: `${window?.SERVER || SERVER_APP}/api/v3/file?cmd=upload&autn=AAAA&token=${getToken()}`,
   };
   opt = Object.assign(opt, _opt);
 
@@ -34,7 +34,7 @@ export const PHOTO_TO_SERVER = (_opt) => {
             server: opt.server,
             path: s.data,
             // token: 'neu_co',
-          })
+          }),
         )
           .then((s1) => {
             var rs = JSON.parse(s1.data);
@@ -99,16 +99,20 @@ export const SEND_TOKEN_FIREBASE = () => {
     return new Promise((resolve, reject) => {
       t.prom("KEY", JSON.stringify({ key: "FirebaseNotiToken" }))
         .then(({ data }) => {
-          if(data) {
+          if (data) {
             resolve({ Token: data });
-          }
-          else {
-            if(f7?.device?.os && f7?.device?.os.toUpperCase().indexOf("ANDROID") > -1) {
-              t.prom("GET_NOTI_TOKEN").then((rs) => {
-                resolve({ Token: rs?.data || rs });
-              }).catch(({ error }) => {
-                resolve({ Token: error });
-              })
+          } else {
+            if (
+              f7?.device?.os &&
+              f7?.device?.os.toUpperCase().indexOf("ANDROID") > -1
+            ) {
+              t.prom("GET_NOTI_TOKEN")
+                .then((rs) => {
+                  resolve({ Token: rs?.data || rs });
+                })
+                .catch(({ error }) => {
+                  resolve({ Token: error });
+                });
             }
           }
         })

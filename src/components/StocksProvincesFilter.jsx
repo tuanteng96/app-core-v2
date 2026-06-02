@@ -255,7 +255,7 @@ function StocksProvincesFilter({
                     </div>
                   ))}
               </div>
-              {window?.GlobalConfig?.APP?.isMulti && isChangeBrands && (
+              {/* {window?.GlobalConfig?.APP?.isMulti && isChangeBrands && (
                 <div
                   className="border-top bg-white text-center text-danger py-15px"
                   style={{
@@ -300,7 +300,7 @@ function StocksProvincesFilter({
                 >
                   Đổi chi nhánh
                 </div>
-              )}
+              )} */}
             </div>
           </motion.div>
         </>

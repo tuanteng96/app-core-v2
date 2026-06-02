@@ -263,7 +263,7 @@ export default class extends React.Component {
           if (data.errors && data.errors.length > 0) {
             this.setState({
               voucherList: this.state.voucherList.filter(
-                (o) => o.Code !== vcode
+                (o) => o.Code !== vcode,
               ),
             });
             vcode &&
@@ -466,7 +466,7 @@ export default class extends React.Component {
     obj = {
       ItemsEdit: null,
     },
-    callback
+    callback,
   ) => {
     const { ItemsEdit } = obj;
     const { deletedsOrder, editsOrder, items, VCode } = this.state;
@@ -578,7 +578,7 @@ export default class extends React.Component {
     if (window?.GlobalConfig?.APP?.ProdAddMax) {
       const infoUser = getUser();
       let index = window.GlobalConfig.APP.ProdAddMax.findIndex(
-        (x) => x.ID === item.ProdID
+        (x) => x.ID === item.ProdID,
       );
 
       if (index > -1) {
@@ -587,8 +587,7 @@ export default class extends React.Component {
 
           if (days <= window.GlobalConfig.APP.ProdAddMax[index].DaysCreated) {
             return true;
-          }
-          else {
+          } else {
             return item.Qty >= window.GlobalConfig.APP.ProdAddMax[index].Qty;
           }
         }
@@ -613,9 +612,9 @@ export default class extends React.Component {
       VDiscount,
       Preloaders,
       TotalOrder,
-      VItem
+      VItem,
     } = this.state;
-    
+
     return (
       <Page
         noToolbar
@@ -680,70 +679,132 @@ export default class extends React.Component {
                           "page-pay__list-item",
                           window?.GlobalConfig?.APP?.UIBase &&
                             items.length - 1 !== index &&
-                            "pb-15px mb-15px border-bottom"
+                            "pb-15px mb-15px border-bottom",
                         )}
                         key={index}
+                        style={{
+                          gap: "12px",
+                        }}
                       >
                         <div
-                          className={clsx(
-                            "image",
-                            window?.GlobalConfig?.APP?.UIBase && "d-none"
-                          )}
+                          className={clsx("image border-0")}
+                          style={{
+                            width: "55px",
+                          }}
                         >
-                          <img
-                            src={checkImageProduct(item.ProdThumb)}
-                            alt={item.ProdTitle}
-                          />
+                          <div
+                            className="d--f fd--c jc--c"
+                            style={{
+                              border: "1px solid #f3f4f6",
+                              borderRadius: "6px",
+                              overflow: "hidden",
+                              aspectRatio: "1",
+                            }}
+                          >
+                            <img
+                              src={checkImageProduct(item.ProdThumb)}
+                              alt={item.ProdTitle}
+                            />
+                          </div>
                         </div>
                         <div
-                          className={clsx(
-                            "info",
-                            window?.GlobalConfig?.APP?.UIBase && "pl-0 f--1"
-                          )}
+                          className={clsx("info pl-0 f--1 d--f jc--c fd--c")}
                         >
                           <h3>{item.ProdTitle}</h3>
-                          <div
-                            className={
-                              "info-price " +
-                              (item.PriceOrder !== item.Price ? "hasSale" : "")
-                            }
-                          >
-                            <p className="price-p">
-                              {formatPriceVietnamese(item.Price)}
-                              <b>₫</b>
-                            </p>
-                            <p className="price-s">
-                              {formatPriceVietnamese(item.PriceOrder)}
-                              <b>₫</b>
-                            </p>
-                          </div>
-                          <div className="qty-form">
-                            <button
-                              className="reduction"
-                              onClick={() => this.DecreaseItem(item.ID)}
-                              disabled={checkSLDisabled(item?.ProdID).Disabled}
-                            >
-                              -
-                            </button>
-                            <div className="qty-form__count">{item.Qty}</div>
-
-                            <button
-                              className="increase"
-                              onClick={() => this.IncrementItem(item.ID)}
-                              disabled={
-                                checkSLDisabled(item?.ProdID).Disabled ||
-                                this.checkMaxQty(item)
+                          <div className="d--f ai--c jc--sb mt-8px">
+                            <div
+                              className={
+                                "info-price mt-0 " +
+                                (item.PriceOrder !== item.Price
+                                  ? "hasSale"
+                                  : "")
                               }
                             >
-                              +
-                            </button>
+                              <p className="price-p">
+                                {formatPriceVietnamese(item.Price)}
+                                <b>₫</b>
+                              </p>
+                              <p className="price-s">
+                                {formatPriceVietnamese(item.PriceOrder)}
+                                <b>₫</b>
+                              </p>
+                            </div>
+                            <div
+                              className="d--f"
+                              style={{
+                                gap: "10px",
+                              }}
+                            >
+                              <div className="qty-form mt-0">
+                                <button
+                                  style={{
+                                    width: "28px",
+                                    background: "#f9fafb",
+                                    color: "#4b5563",
+                                    borderTopLeftRadius: "4px",
+                                    borderBottomLeftRadius: "4px",
+                                  }}
+                                  className="reduction"
+                                  onClick={() => this.DecreaseItem(item.ID)}
+                                  disabled={
+                                    checkSLDisabled(item?.ProdID).Disabled
+                                  }
+                                >
+                                  -
+                                </button>
+                                <div
+                                  className="qty-form__count"
+                                  style={{
+                                    width: "40px",
+                                    height: "26px",
+                                    lineHeight: "26px",
+                                  }}
+                                >
+                                  {item.Qty}
+                                </div>
+
+                                <button
+                                  style={{
+                                    width: "28px",
+                                    background: "#f9fafb",
+                                    color: "#4b5563",
+                                    borderTopRightRadius: "4px",
+                                    borderBottomRightRadius: "4px",
+                                  }}
+                                  className="increase"
+                                  onClick={() => this.IncrementItem(item.ID)}
+                                  disabled={
+                                    checkSLDisabled(item?.ProdID).Disabled ||
+                                    this.checkMaxQty(item)
+                                  }
+                                >
+                                  +
+                                </button>
+                              </div>
+                              <div
+                                className="delete"
+                                onClick={() => this.onDelete(item.ID)}
+                                style={{
+                                  color: "#9ca3af",
+                                }}
+                              >
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  strokeWidth="1.5"
+                                  stroke="currentColor"
+                                  className="w-20px"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                                  />
+                                </svg>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                        <div
-                          className="delete"
-                          onClick={() => this.onDelete(item.ID)}
-                        >
-                          <AiOutlineClose />
                         </div>
                       </div>
                     ))
@@ -822,7 +883,7 @@ export default class extends React.Component {
                               ? () => this.setPopupOpen()
                               : () =>
                                   this.setErr(
-                                    "Giỏ hàng trống. Vui lòng đặt hàng."
+                                    "Giỏ hàng trống. Vui lòng đặt hàng.",
                                   )
                           }
                         >
@@ -847,7 +908,7 @@ export default class extends React.Component {
                                 ? () => this.setPopupOpen()
                                 : () =>
                                     this.setErr(
-                                      "Giỏ hàng trống. Vui lòng đặt hàng."
+                                      "Giỏ hàng trống. Vui lòng đặt hàng.",
                                     )
                             }
                           >
@@ -1003,7 +1064,7 @@ export default class extends React.Component {
                               <span>
                                 {item.Discount > 100
                                   ? `${formatPriceVietnamese(
-                                      item.Discount
+                                      item.Discount,
                                     )} Vnd`
                                   : `${item.Discount} %`}
                               </span>

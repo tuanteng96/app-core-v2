@@ -10,6 +10,7 @@ import {
   Button,
   Searchbar,
   Subnavbar,
+  f7,
 } from "framework7-react";
 import ShopDataService from "./../../service/shop.service";
 import ReactHtmlParser from "react-html-parser";
@@ -23,6 +24,7 @@ import axios from "axios";
 import PickerDetail from "./components/PickerDetail";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { debounce } from "lodash-es";
+import { getCssVar, hexToLightColor } from "../../constants/helpers";
 
 const CancelToken = axios.CancelToken;
 let cancel;
@@ -70,7 +72,7 @@ export default class extends React.Component {
       "",
       {
         cancelToken: new CancelToken((c) => (cancel = c)),
-      }
+      },
     )
       .then(({ data }) => {
         const { lst, pcount, pi } = data;
@@ -213,7 +215,7 @@ export default class extends React.Component {
       stockid,
       Pi + 1,
       window?.GlobalConfig?.APP?.UIBase ? 6 : 4,
-      1
+      1,
     )
       .then(({ data }) => {
         const { lst, pcount, pi } = data;
@@ -243,7 +245,7 @@ export default class extends React.Component {
     } = this.state;
 
     const userInfo = getUser();
-    
+
     return (
       <Page
         name="shop-List"
@@ -271,7 +273,7 @@ export default class extends React.Component {
                           newHistoryChangeCate.length - 1
                         ],
                       },
-                      false
+                      false,
                     );
                   } else {
                     this.$f7router.back();
@@ -320,72 +322,115 @@ export default class extends React.Component {
                     {arrService &&
                       arrService.map((item, index) => (
                         <Fragment key={index}>
-                          <div className="page-shop__service-item">
-                            <div className="page-shop__service-item service-about">
-                              <div
-                                className={clsx(
-                                  "service-about__img",
-                                  window?.GlobalConfig?.APP?.UIBase && "d-none"
-                                )}
-                              >
-                                <img
-                                  onClick={() =>
-                                    this.setState({ idOpen: item.root.ID })
-                                  }
-                                  src={toAbsoluteUrl(
-                                    "/Upload/image/" + item.root.Thumbnail
-                                  )}
-                                  alt={item.root.Title}
-                                  onError={(e) => {
-                                    e.target.src = NoProduct;
+                          {window?.GlobalConfig?.APP?.UIBase ? (
+                            <PickerDetail item={item}>
+                              {({ open }) => (
+                                <div
+                                  className="page-shop__service-item service-about"
+                                  style={{
+                                    borderRadius: "12px",
                                   }}
-                                />
-                                <Link
-                                  href={
-                                    userInfo
-                                      ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                      : "/login/"
-                                  }
-                                  className="_btn"
                                 >
-                                  Đặt lịch ngay
-                                </Link>
-                              </div>
-                              <div
-                                className={clsx(
-                                  "service-about__title",
-                                  window?.GlobalConfig?.APP?.UIBase &&
-                                    "pb-20px pr-80px"
-                                )}
-                                onClick={() =>
-                                  this.setState({ idOpen: item.root.ID })
-                                }
-                              >
-                                {item.root.Title}
-                                {window?.GlobalConfig?.APP?.UIBase ? (
-                                  <Link
-                                    href={
-                                      userInfo
-                                        ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                        : "/login/"
-                                    }
-                                    className="_btn"
+                                  <div
+                                    className={clsx("d--f p-15px")}
+                                    style={{
+                                      gap: "15px",
+                                    }}
+                                    onClick={() => open()}
                                   >
-                                    Đặt lịch
-                                  </Link>
-                                ) : (
-                                  ""
-                                )}
-                              </div>
-                              {window.GlobalConfig.APP.Prod.IsDetailOriginal &&
-                              (item.root.Desc !== "" || item.root.Detail) ? (
-                                <div className="service-about__content">
-                                  {item.root.Desc && (
-                                    <div className="service-about__content-text">
-                                      {ReactHtmlParser(item.root.Desc)}
+                                    <div
+                                      className="d--f jc--c ai--c"
+                                      style={{
+                                        color: "var(--ezs-color)",
+                                        background: hexToLightColor(
+                                          getCssVar("--ezs-color"),
+                                          85,
+                                        ),
+                                        width: "35px",
+                                        height: "35px",
+                                        borderRadius: "100%",
+                                      }}
+                                    >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width={16}
+                                        height={16}
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth={2}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="lucide lucide-sparkles"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                                        <path d="M20 3v4" />
+                                        <path d="M22 5h-4" />
+                                        <path d="M4 17v2" />
+                                        <path d="M5 18H3" />
+                                      </svg>
                                     </div>
-                                  )}
-                                  <PickerDetail item={item}>
+                                    <div
+                                      className="f--1 fw-600 d--f ai--c"
+                                      style={{
+                                        color: "var(--ezs-color)",
+                                        textTransform: "uppercase",
+                                        fontSize: "15px",
+                                      }}
+                                    >
+                                      {item.root.Title}
+                                    </div>
+                                    <div>
+                                      <div
+                                        className="text-white d--f ai--c px-12px fw-600"
+                                        style={{
+                                          background: "var(--ezs-color)",
+                                          height: "30px",
+                                          whiteSpace: "nowrap",
+                                          borderRadius: "4px",
+                                          textTransform: "uppercase",
+                                          fontSize: "12px",
+                                        }}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          f7.views.main.router.navigate(
+                                            userInfo
+                                              ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
+                                              : "/login/",
+                                          );
+                                        }}
+                                      >
+                                        Đặt lịch
+                                      </div>
+                                    </div>
+                                  </div>
+                                  {window.GlobalConfig.APP.Prod
+                                    .IsDetailOriginal &&
+                                  (item.root.Desc !== "" ||
+                                    item.root.Detail) ? (
+                                    <div
+                                      className="service-about__content"
+                                      style={{
+                                        borderBottom: "1px solid #ebedf2",
+                                      }}
+                                    >
+                                      {item.root.Desc && (
+                                        <div className="pb-15px">
+                                          <div
+                                            className="service-about__content-text no-before"
+                                            style={{
+                                              height: "45px",
+                                              padding: "0 15px",
+                                              fontStyle: "italic",
+                                              color: "#475569",
+                                            }}
+                                          >
+                                            {ReactHtmlParser(item.root.Desc)}
+                                          </div>
+                                        </div>
+                                      )}
+                                      {/* <PickerDetail item={item}>
                                     {({ open }) => (
                                       <Button
                                         fill
@@ -396,8 +441,99 @@ export default class extends React.Component {
                                         <i className="las la-angle-right"></i>
                                       </Button>
                                     )}
-                                  </PickerDetail>
-                                  {/* <Sheet
+                                  </PickerDetail> */}
+                                    </div>
+                                  ) : (
+                                    ""
+                                  )}
+                                  <ShopListServiceItem
+                                    item={item}
+                                    f7router={this.$f7router}
+                                  />
+                                </div>
+                              )}
+                            </PickerDetail>
+                          ) : (
+                            <div className="page-shop__service-item">
+                              <div className="page-shop__service-item service-about">
+                                <div
+                                  className={clsx(
+                                    "service-about__img",
+                                    window?.GlobalConfig?.APP?.UIBase &&
+                                      "d-none",
+                                  )}
+                                >
+                                  <img
+                                    onClick={() =>
+                                      this.setState({ idOpen: item.root.ID })
+                                    }
+                                    src={toAbsoluteUrl(
+                                      "/Upload/image/" + item.root.Thumbnail,
+                                    )}
+                                    alt={item.root.Title}
+                                    onError={(e) => {
+                                      e.target.src = NoProduct;
+                                    }}
+                                  />
+                                  <Link
+                                    href={
+                                      userInfo
+                                        ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
+                                        : "/login/"
+                                    }
+                                    className="_btn"
+                                  >
+                                    Đặt lịch ngay
+                                  </Link>
+                                </div>
+                                <div
+                                  className={clsx(
+                                    "service-about__title",
+                                    window?.GlobalConfig?.APP?.UIBase &&
+                                      "pb-20px pr-80px",
+                                  )}
+                                  onClick={() =>
+                                    this.setState({ idOpen: item.root.ID })
+                                  }
+                                >
+                                  {item.root.Title}
+                                  {window?.GlobalConfig?.APP?.UIBase ? (
+                                    <Link
+                                      href={
+                                        userInfo
+                                          ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
+                                          : "/login/"
+                                      }
+                                      className="_btn"
+                                    >
+                                      Đặt lịch
+                                    </Link>
+                                  ) : (
+                                    ""
+                                  )}
+                                </div>
+                                {window.GlobalConfig.APP.Prod
+                                  .IsDetailOriginal &&
+                                (item.root.Desc !== "" || item.root.Detail) ? (
+                                  <div className="service-about__content">
+                                    {item.root.Desc && (
+                                      <div className="service-about__content-text">
+                                        {ReactHtmlParser(item.root.Desc)}
+                                      </div>
+                                    )}
+                                    <PickerDetail item={item}>
+                                      {({ open }) => (
+                                        <Button
+                                          fill
+                                          className="show-more"
+                                          onClick={open}
+                                        >
+                                          Chi tiết{" "}
+                                          <i className="las la-angle-right"></i>
+                                        </Button>
+                                      )}
+                                    </PickerDetail>
+                                    {/* <Sheet
                                     opened={Number(idOpen) === item.root.ID}
                                     className={`demo-sheet-${item.root.ID} sheet-detail`}
                                     style={{
@@ -432,16 +568,17 @@ export default class extends React.Component {
                                       </div>
                                     </PageContent>
                                   </Sheet> */}
-                                </div>
-                              ) : (
-                                ""
-                              )}
-                              <ShopListServiceItem
-                                item={item}
-                                f7router={this.$f7router}
-                              />
+                                  </div>
+                                ) : (
+                                  ""
+                                )}
+                                <ShopListServiceItem
+                                  item={item}
+                                  f7router={this.$f7router}
+                                />
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </Fragment>
                       ))}
                   </div>
@@ -473,7 +610,7 @@ export default class extends React.Component {
                                       checkSale(
                                         item.source.SaleBegin,
                                         item.source.SaleEnd,
-                                        item.source.PriceSale
+                                        item.source.PriceSale,
                                       ) === true
                                         ? "sale"
                                         : "")
@@ -495,13 +632,13 @@ export default class extends React.Component {
                                       <React.Fragment>
                                         <span className="price-to">
                                           {formatPriceVietnamese(
-                                            item.source.PriceProduct
+                                            item.source.PriceProduct,
                                           )}
                                           <b>đ</b>
                                         </span>
                                         <span className="price-sale">
                                           {formatPriceVietnamese(
-                                            item.source.PriceSale
+                                            item.source.PriceSale,
                                           )}
                                           <b>đ</b>
                                         </span>

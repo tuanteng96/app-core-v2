@@ -13,6 +13,10 @@ function PopupImages({ f7 }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const infoUser = getUser();
+    if (window.DOMAIN_GOBEAUTY && !infoUser) {
+      return;
+    }
     checkVQMM();
   }, []);
 
@@ -20,7 +24,7 @@ function PopupImages({ f7 }) {
     return NewsDataService.getBannerName("APP.POPUP").then(async ({ data }) => {
       if (window?.GlobalConfig?.vong_quay_may_man) {
         let PrizeJson = await httpCommon.get(
-          `/brand/minigame/assets/json/prize.json?` + new Date().getTime()
+          `/brand/minigame/assets/json/prize.json?` + new Date().getTime(),
         );
 
         if (data && data.data && data.data.length > 0) {
@@ -43,13 +47,13 @@ function PopupImages({ f7 }) {
                   setData(res);
                   setVisible(
                     f7.views.main.router?.currentRoute?.path?.includes(
-                      "/vong-quay/"
+                      "/vong-quay/",
                     ) ||
                       f7.views.main.router?.currentRoute?.path?.includes(
-                        "/hop-qua-may-man/"
+                        "/hop-qua-may-man/",
                       )
                       ? false
-                      : true
+                      : true,
                   );
                 } else {
                   localStorage.setItem("_vqmm", false);
@@ -59,13 +63,13 @@ function PopupImages({ f7 }) {
             setData(data.data[0]);
             setVisible(
               f7.views.main.router?.currentRoute?.path?.includes(
-                "/vong-quay/"
+                "/vong-quay/",
               ) ||
                 f7.views.main.router?.currentRoute?.path?.includes(
-                  "/hop-qua-may-man/"
+                  "/hop-qua-may-man/",
                 )
                 ? false
-                : true
+                : true,
             );
             localStorage.removeItem("_vqmm");
           }
@@ -76,7 +80,7 @@ function PopupImages({ f7 }) {
           setVisible(
             f7.views.main.router?.currentRoute?.path?.includes("/vong-quay/")
               ? false
-              : true
+              : true,
           );
           localStorage.removeItem("_vqmm");
         }
@@ -90,6 +94,8 @@ function PopupImages({ f7 }) {
     setVisible(false);
     // window.hasPopup = true;
   };
+
+  window.ClosePopupImages = onClose;
 
   const handleUrl = (item) => {
     if (!item) {
@@ -169,7 +175,7 @@ function PopupImages({ f7 }) {
         />
       </div>
     </div>,
-    document.getElementById("framework7-root")
+    document.getElementById("framework7-root"),
   );
 }
 

@@ -1,6 +1,9 @@
 /* Your app custom styles here */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Roboto:wght@100;300;400;500;700&display=swap');
+@use 'sass:math';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=TikTok+Sans:opsz,wght@12..36,300..900&display=swap');
+// @import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Roboto:wght@100;300;400;500;700&display=swap');
 ////////// abstracts
 @import './abstracts/variables';
 @import './components/variables';
@@ -699,10 +702,21 @@ figure {
 
 .desc-flash p {
     margin: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    word-wrap: break-word;
 }
+
+.desc-p-0 {
+    p {
+        margin: 0 !important;
+    }
+}
+
+.desc-p-0,
+.desc-p-0 p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 
 .bg-color-white > .page-content {
     background: #fff;
@@ -814,9 +828,9 @@ $size: 150px;
 }
 
 .present .left { transform: translateX(-50%) rotateY(-90deg); }
-.present .back { transform: translateZ(-$size / 2) rotateY(180deg) rotateX(0); }
+.present .back { transform: translateZ(-(math.div($size, 2))) rotateY(180deg) rotateX(0); }
 .present .right { transform: translateX(50%) rotateY(90deg); }
-.present .front { transform: translateZ($size / 2); }
+.present .front { transform: translateZ(math.div($size, 2)); }
 
 
 .present .lid {
@@ -867,9 +881,9 @@ $size: 150px;
 }
 
 .present .lid-left { transform: translateX(-50%) rotateY(-90deg); }
-.present .lid-back { transform: translateZ(-$size / 2 - 5px) rotateY(180deg); }
+.present .lid-back { transform: translateZ(-(math.div($size, 2)) - 5px) rotateY(180deg); }
 .present .lid-right { transform: translateX(50%) rotateY(90deg); }
-.present .lid-front { transform: translateZ($size / 2 + 5px); }
+.present .lid-front { transform: translateZ(math.div($size, 2) + 5px); }
 
 .present .present:hover {
 	.lid {
@@ -883,9 +897,9 @@ $size: 150px;
 	.instruction { opacity: 0; }
 	
 	.left { transform: translateX(-50%) rotateY(-90deg) rotateX(-90deg); }
-	.back { transform: translateZ(-$size / 2) rotateY(180deg) rotateX(-90deg); }
+	.back { transform: translateZ(-(math.div($size, 2))) rotateY(180deg) rotateX(-90deg); }
 	.right { transform: translateX(50%) rotateY(90deg) rotateX(-90deg); }
-	.front { transform: translateZ($size / 2) rotateX(-90deg); }
+	.front { transform: translateZ(math.div($size, 2)) rotateX(-90deg); }
 	
 	.lid {
 		animation: none;
@@ -964,4 +978,27 @@ $size: 150px;
 
 .news-list.page-with-subnavbar:not(.subnavbars) .page-content {
     padding-top: calc(var(--f7-page-navbar-offset, 0px) + var(--f7-page-toolbar-top-offset, 0px) + var(--f7-page-searchbar-offset, 0px) + var(--f7-page-content-extra-padding-top, 0px));
+}
+
+.no-before::before {
+    display: none;
+}
+
+.svg-toolbar {
+    margin-top: 3px;
+    margin-bottom: 2px;
+    width: 24px;
+}
+
+.label-toolbar {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.js-active {
+    .svg-toolbar,
+    .label-toolbar {
+        color: var(--ezs-color);
+        fill: none !important;
+    }
 }

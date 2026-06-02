@@ -196,7 +196,7 @@ export default class SelectStock extends React.Component {
               ))}
           </div>
         </ActionsGroup>
-        {window?.GlobalConfig?.APP?.isMulti && (
+        {/* {window?.GlobalConfig?.APP?.isMulti && (
           <ActionsGroup>
             <ActionsButton
               className="fw-400"
@@ -237,7 +237,7 @@ export default class SelectStock extends React.Component {
               Đổi chi nhánh
             </ActionsButton>
           </ActionsGroup>
-        )}
+        )} */}
 
         <ActionsGroup>
           <ActionsButton color="red">Đóng</ActionsButton>

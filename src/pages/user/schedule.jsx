@@ -264,30 +264,44 @@ export default class extends React.Component {
     });
   };
 
-  nextService = () => {
-    let { tabCurrent, DateTimeBook, ForbiddenTimes } = this.state;
-    if (tabCurrent === 0 && ForbiddenTimes && ForbiddenTimes.length > 0) {
-      let StocksBlock = ForbiddenTimes.find(
-        (x) => Number(x.StockID) === Number(DateTimeBook.stock),
+  validateForbiddenTime = () => {
+    const { DateTimeBook, ForbiddenTimes } = this.state;
+
+    if (!ForbiddenTimes || ForbiddenTimes.length === 0) {
+      return true;
+    }
+
+    const StocksBlock = ForbiddenTimes.find(
+      (x) => Number(x.StockID) === Number(DateTimeBook.stock),
+    );
+
+    if (!StocksBlock) {
+      return true;
+    }
+
+    const isValid = isTimeValid(
+      StocksBlock.ListDisable,
+      DateTimeBook.date,
+      DateTimeBook.time,
+    );
+
+    if (!isValid) {
+      toast.error(
+        `Thời gian ${DateTimeBook.time} ngày ${DateTimeBook.date} không được phép đặt lịch tại cơ sở đã chọn.`,
+        {
+          position: toast.POSITION.TOP_LEFT,
+          autoClose: 3000,
+        },
       );
-      if (StocksBlock) {
-        if (
-          !isTimeValid(
-            StocksBlock.ListDisable,
-            DateTimeBook.date,
-            DateTimeBook.time,
-          )
-        ) {
-          toast.error(
-            `Thời gian ${time} ngày ${date} không được phép đặt lịch tại cơ sở đã chọn.`,
-            {
-              position: toast.POSITION.TOP_LEFT,
-              autoClose: 3000,
-            },
-          );
-          return;
-        }
-      }
+    }
+
+    return isValid;
+  };
+
+  nextService = () => {
+    let { tabCurrent } = this.state;
+    if (tabCurrent === 0 && !this.validateForbiddenTime()) {
+      return;
     }
 
     this.nextStep();
@@ -315,6 +329,11 @@ export default class extends React.Component {
     if (!infoUser) {
       return false;
     }
+
+    if (!this.validateForbiddenTime()) {
+      return false;
+    }
+
     const dateSplit = DateTimeBook.date ? DateTimeBook.date.split("/") : "";
     const date =
       Array.isArray(dateSplit) && dateSplit.length > 0

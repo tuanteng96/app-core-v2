@@ -5,22 +5,22 @@ class UserService {
   login(username, password, deviceid = "") {
     return http.get(
       `/app/index.aspx?cmd=authen&USN=${username}&PWD=${encodeURIComponent(
-        password
+        password,
       )}&deviceid=${deviceid}&v=${
         window?.GlobalConfig?.APP?.DeviceCheck ? "2" : ""
-      }`
+      }`,
     );
   }
   QRCodeLogin(qrcode, deviceid = "") {
     return http.get(
       `/api/v3/qcode?cmd=login&token=${qrcode}&deviceid=${deviceid}&v=${
         window?.GlobalConfig?.APP?.DeviceCheck ? "2" : ""
-      }`
+      }`,
     );
   }
   register(fullname, password, phone, stock, gender = -1) {
     return http.get(
-      `/app/index.aspx?Fn=${fullname}&Phone=${phone}&NewPWD=${password}&cmd=reg&ByStock=${stock}&USN=${phone}&Gender=${gender}`
+      `/app/index.aspx?Fn=${fullname}&Phone=${phone}&NewPWD=${password}&cmd=reg&ByStock=${stock}&USN=${phone}&Gender=${gender}`,
     );
   }
   getInfo(Token, deviceid = "", prefetch = false) {
@@ -29,17 +29,17 @@ class UserService {
         Token || getToken()
       }&deviceid=${deviceid}&v=${
         window?.GlobalConfig?.APP?.DeviceCheck ? "2" : ""
-      }${prefetch ? `&createPresent=1` : ""}`
+      }${prefetch ? `&createPresent=1` : ""}`,
     );
   }
   getSubscribe(usn, isUser, token) {
     return http.get(
-      `/app/index.aspx?cmd=authen&USN=${usn}&token=${token}&IsUser=${isUser}`
+      `/app/index.aspx?cmd=authen&USN=${usn}&token=${token}&IsUser=${isUser}`,
     );
   }
   getListTagService(memberid, ismember) {
     return http.get(
-      `/services/preview.aspx?a=1&token=${getToken()}&cmd=loadOrderService&MemberID=${memberid}&IsMember=${ismember}&fromOrderAdd=0`
+      `/services/preview.aspx?a=1&token=${getToken()}&cmd=loadOrderService&MemberID=${memberid}&IsMember=${ismember}&fromOrderAdd=0`,
     );
   }
   getBarCode(memberid) {
@@ -88,7 +88,7 @@ class UserService {
   }
   getReviews(memberid, params = "") {
     return http.get(
-      `/api/v3/OrderService?cmd=get_service_unrate&mid=${memberid}${params}`
+      `/api/v3/OrderService?cmd=get_service_unrate&mid=${memberid}${params}`,
     );
   }
   getAff(data, token = "") {
@@ -99,7 +99,7 @@ class UserService {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      }
+      },
     );
   }
   getPoints(data, token = "") {
@@ -154,12 +154,12 @@ class UserService {
   postReviews(memberid, data) {
     return http.post(
       `/api/v3/OrderService?cmd=get_service_unrate&mid=${memberid}`,
-      data
+      data,
     );
   }
   getListProductMember(memberid, Ps) {
     return http.get(
-      `/api/v3/member23?cmd=da_mua&memberid=${memberid}&ps=${Ps}`
+      `/api/v3/member23?cmd=da_mua&memberid=${memberid}&ps=${Ps}`,
     );
   }
   getNotification(acctype, accid, offset, next, refresh, reload) {
@@ -171,7 +171,7 @@ class UserService {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      }
+      },
     );
   }
   getNotiDetail(Id) {
@@ -184,7 +184,7 @@ class UserService {
   confirmBook(data) {
     return http.post(
       `/api/v3/MemberBookClient@AppConfirm`,
-      JSON.stringify(data)
+      JSON.stringify(data),
     );
   }
   deleteNotification(data) {
@@ -195,7 +195,7 @@ class UserService {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
-      }
+      },
     );
   }
   readedNotification(data) {
@@ -207,7 +207,7 @@ class UserService {
   }
   getOrderAll(memberID) {
     return http.get(
-      `/services/preview.aspx?cmd=search_order&key=kh:${memberID}&getitems=1`
+      `/services/preview.aspx?cmd=search_order&key=kh:${memberID}&getitems=1`,
     );
   }
   getOrderAll2() {
@@ -227,18 +227,18 @@ class UserService {
   }
   authSendTokenFirebase({ Token, Type, ID }) {
     return http.get(
-      `/api/v3/apptoken?cmd=call&token=${Token}&accid=${ID}&acctype=${Type}`
+      `/api/v3/apptoken?cmd=call&token=${Token}&accid=${ID}&acctype=${Type}`,
     );
   }
   authRemoveFirebase({ Token, Type, ID }) {
     return http.get(
-      `/api/v3/apptoken?cmd=call&token=${Token}&accid=${ID}&acctype=${Type}&logout=1`
+      `/api/v3/apptoken?cmd=call&token=${Token}&accid=${ID}&acctype=${Type}&logout=1`,
     );
   }
   updateInfo(data) {
     return http.post(
       `/api/v3/in4@edit?token=${getToken()}`,
-      JSON.stringify(data)
+      JSON.stringify(data),
     );
   }
   sendStringee(body) {
@@ -251,7 +251,7 @@ class UserService {
   }
   existPhone(phone) {
     return http.get(
-      `/api/gl/select2?cmd=member&q=${phone}&CurrentStockID=&member=`
+      `/api/gl/select2?cmd=member&q=${phone}&CurrentStockID=&member=`,
     );
   }
   checkAuthenVQMM(body) {
@@ -259,7 +259,7 @@ class UserService {
   }
   historyService(memberid) {
     return http.get(
-      `/services/preview.aspx?a=1&token=${getToken()}&cmd=loadOrderService&MemberID=${memberid}&IsMember=0&fromOrderAdd=0`
+      `/services/preview.aspx?a=1&token=${getToken()}&cmd=loadOrderService&MemberID=${memberid}&IsMember=0&fromOrderAdd=0`,
     );
   }
   getCoach(body) {
@@ -273,8 +273,22 @@ class UserService {
   }
   getMemberGroups(body) {
     return http.get(
-      `api/v3/membergroup?${new URLSearchParams(body).toString()}`
+      `api/v3/membergroup?${new URLSearchParams(body).toString()}`,
     );
+  }
+  getTopMemberBook(data) {
+    return http.post(`/api/v5/Auth@TopMemberBook`, data, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+  }
+  getTopOrderService(data) {
+    return http.post(`/api/v5/Auth@TopOrderService`, data, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
   }
 }
 

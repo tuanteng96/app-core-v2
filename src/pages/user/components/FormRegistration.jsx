@@ -165,7 +165,6 @@ const PickerPolicy = ({ children, onAgree, accepted }) => {
                         className="fw-500"
                         style={{
                           color: "#2d2d2d",
-                          fontFamily: "Archivo Narrow",
                           fontSize: "15px",
                           lineHeight: "19px",
                         }}
@@ -609,7 +608,6 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                         <div
                           style={{
                             color: "#2d2d2d",
-                            fontFamily: "Archivo Narrow",
                           }}
                         >
                           Tôi đồng ý với các

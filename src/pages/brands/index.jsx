@@ -30,7 +30,7 @@ const brandSchema = Yup.object().shape({
   Domain: Yup.string()
     .matches(
       /((https?):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
-      "Tên miền không hợp lệ"
+      "Tên miền không hợp lệ",
     )
     .required("Vui lòng nhập mật tên miền."),
 });
@@ -56,8 +56,140 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
         } = formikProps;
 
         return (
-          <Form className="h-100">
-            {configs?.select && (
+          <Form
+            className="h-100 d--f ai--c jc--c fd--c"
+            style={{
+              background: "#FAF7F2",
+              padding: "0 32px",
+            }}
+          >
+            <div
+              className="d--f ai--c jc--c bg-white"
+              style={{
+                width: "96px",
+                height: "96px",
+                borderRadius: "9999px",
+                color: "#fb7185",
+                boxShadow: "0 0 #0000, 0 0 #0000, 0 8px 30px rgb(0,0,0,0.04)",
+                border: "1px solid rgb(255 241 242 / 1)",
+                marginBottom: "24px",
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={40}
+                height={40}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-sparkles"
+                aria-hidden="true"
+              >
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                <path d="M20 3v4" />
+                <path d="M22 5h-4" />
+                <path d="M4 17v2" />
+                <path d="M5 18H3" />
+              </svg>
+            </div>
+            <div
+              className="text-uppercase fw-600"
+              style={{
+                fontSize: "20px",
+              }}
+            >
+              Go Beauty
+            </div>
+            <div
+              className="mt-5px"
+              style={{
+                color: "#78716c",
+                marginBottom: "48px",
+              }}
+            >
+              App quản lý dành cho khách hàng
+            </div>
+            <div
+              onClick={onQRDomain}
+              className="text-center w-100 d--f jc--c ai--c fd--c"
+              style={{
+                boxSizing: "border-box",
+                padding: "32px",
+                background: "#fb7185",
+                borderRadius: "32px",
+                boxShadow:
+                  "0 20px 25px -5px rgb(254 205 211 / 0.5), 0 8px 10px -6px rgb(254 205 211 / 0.5)",
+              }}
+            >
+              <div
+                className="d--f jc--c ai--c text-white mb-20px"
+                style={{
+                  width: "80px",
+                  height: "80px",
+                  background: "rgb(255 255 255 / 20%)",
+                  borderRadius: "24px",
+                  backdropFilter: "blur(4px)",
+                }}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={40}
+                  height={40}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="lucide lucide-qr-code"
+                  aria-hidden="true"
+                >
+                  <rect width={5} height={5} x={3} y={3} rx={1} />
+                  <rect width={5} height={5} x={16} y={3} rx={1} />
+                  <rect width={5} height={5} x={3} y={16} rx={1} />
+                  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+                  <path d="M21 21v.01" />
+                  <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+                  <path d="M3 12h.01" />
+                  <path d="M12 3h.01" />
+                  <path d="M12 16v.01" />
+                  <path d="M16 12h1" />
+                  <path d="M21 12v.01" />
+                  <path d="M12 21v-1" />
+                </svg>
+              </div>
+              <div
+                className="text-white mb-3 fw-500 mb-3px"
+                style={{
+                  fontSize: "18px",
+                }}
+              >
+                Quét mã đăng nhập
+              </div>
+              <div
+                className="fw-300"
+                style={{
+                  color: "#ffe4e6",
+                }}
+              >
+                Nhanh chóng tại quầy
+              </div>
+            </div>
+            <div
+              className="fw-500"
+              style={{
+                marginTop: "42px",
+                color: "#78716c",
+                fontSize: "15px",
+              }}
+              onClick={() => f7.views.main.router.navigate(`/brands-login/`)}
+            >
+              Đăng nhập bằng tài khoản & mật khẩu
+            </div>
+            {/* {configs?.select && (
               <div className="h-100 bg-white d--f fd--c">
                 <div className="d--f fd--c ai--c jc--c pt-15px">
                   <img
@@ -95,7 +227,7 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
                             },
                             () => {
                               setFieldValue("Domain", "");
-                            }
+                            },
                           );
                         }}
                       >
@@ -326,7 +458,7 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
                   </div>
                 </div>
               </div>
-            )}
+            )} */}
           </Form>
         );
       }}
@@ -412,8 +544,8 @@ export default class Report extends React.Component {
 
       axios
         .get(QRDomain + "/brand/global/Global.json")
-        .then(({ data }) => {
-          let datars = data;
+        .then((rs) => {
+          let datars = rs?.data;
 
           httpCommon.defaults.baseURL = QRDomain;
 
@@ -425,7 +557,7 @@ export default class Report extends React.Component {
                     if (data.error === "Thiết bị chưa được cấp phép") {
                       f7.dialog.close();
                       f7.dialog.alert(
-                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                       );
                     } else {
                       toast.error(
@@ -435,7 +567,7 @@ export default class Report extends React.Component {
                         {
                           position: toast.POSITION.TOP_LEFT,
                           autoClose: 3000,
-                        }
+                        },
                       );
                       f7.dialog.close();
                     }
@@ -444,7 +576,11 @@ export default class Report extends React.Component {
                   } else {
                     setUserStorage(data.token, data);
                     data?.ByStockID && setStockIDStorage(data.ByStockID);
-                    data?.StockName && setStockNameStorage(data.StockName);
+                    let ByStockJSON = data?.ByStockJSON
+                      ? JSON.parse(data?.ByStockJSON)
+                      : null;
+                    ByStockJSON?.Title &&
+                      setStockNameStorage(ByStockJSON?.Title);
                     SEND_TOKEN_FIREBASE().then(async ({ error, Token }) => {
                       if (!error && Token) {
                         userService
@@ -456,7 +592,7 @@ export default class Report extends React.Component {
                           .then(() => {
                             set(
                               ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                              null
+                              null,
                             ).then(() => {
                               if (data?.acc_type === "M") {
                                 setUserLoginStorage(data?.MobilePhone, null);
@@ -480,7 +616,7 @@ export default class Report extends React.Component {
                             .then(() => {
                               set(
                                 ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                                null
+                                null,
                               ).then(() => {
                                 this.setGlobal({ data: datars, QRDomain });
                                 f7.dialog.close();
@@ -541,16 +677,7 @@ export default class Report extends React.Component {
 
   render() {
     return (
-      <Page name="employee-service">
-        <Navbar>
-          <div className="page-navbar">
-            <div className="page-navbar__back"></div>
-            <div className="page-navbar__title">
-              <span className="title">Chọn chi nhánh gần bạn</span>
-            </div>
-            <div className="page-navbar__noti"></div>
-          </div>
-        </Navbar>
+      <Page name="CHOOSE_GOBEAUTY" noNavbar noToolbar>
         <FormSubmit onQRDomain={this.onQRDomain} onSubmit={this.onSubmit} />
       </Page>
     );

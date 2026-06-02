@@ -28,10 +28,29 @@ const queryClient = new QueryClient({
     queries: {
       refetchOnWindowFocus: false,
     },
-  }
+  },
 });
 
 window.timeOutForce = null;
+
+const navigateMainAndWait = (url, callback, options = {}) => {
+  const router = f7?.views?.main?.router;
+
+  if (!router) return;
+
+  if (router.currentRoute?.url === url) {
+    if (callback) callback(router.currentRoute, router.previousRoute, router);
+    return;
+  }
+
+  router.once("routeChanged", (to, from, changedRouter) => {
+    if (to?.url === url && callback) {
+      callback(to, from, changedRouter);
+    }
+  });
+
+  router.navigate(url, options);
+};
 
 export default class extends React.Component {
   constructor() {
@@ -165,7 +184,7 @@ export default class extends React.Component {
 
                                 location.reload();
                               });
-                            }
+                            },
                           );
                         }
                       },
@@ -181,7 +200,22 @@ export default class extends React.Component {
             }
             //console.log("Lần đầu mở App");
           },
-          pageInit: function () {},
+          pageInit: function ({ name }) {
+            const infoUser = getUser();
+            if (window.DOMAIN_GOBEAUTY) {
+              if (
+                name !== "CHOOSE_GOBEAUTY" &&
+                name !== "CHOOSE_GOBEAUTY_LOGIN"
+              ) {
+                if (!infoUser) {
+                  localStorage.removeItem("DOMAIN");
+                  navigateMainAndWait("/brands/", () => {
+                    //Callback
+                  });
+                }
+              }
+            }
+          },
         },
         view: {
           allowDuplicateUrls: true,
@@ -258,7 +292,7 @@ export default class extends React.Component {
     document.body.addEventListener("noti_click.art_id", this.notiArtID);
     document.body.addEventListener(
       "noti_click.cate_prod_id",
-      this.notiCateProdID
+      this.notiCateProdID,
     );
     document.body.addEventListener("noti_click.voucher_id", this.notiVoucher);
     //
@@ -294,7 +328,7 @@ export default class extends React.Component {
               iOS() && REMOVE_BADGE();
 
               window.hasReport = false;
-              
+
               let CrDomain = localStorage.getItem("DOMAIN");
 
               await localStorage.clear();
@@ -319,11 +353,11 @@ export default class extends React.Component {
     document.body.removeEventListener("noti_click.art_id", this.notiArtID);
     document.body.removeEventListener(
       "noti_click.cate_prod_id",
-      this.notiCateProdID
+      this.notiCateProdID,
     );
     document.body.removeEventListener(
       "noti_click.voucher_id",
-      this.notiVoucher
+      this.notiVoucher,
     );
     //
     document.removeEventListener("onAppForceIn", this.onAppForceIn);

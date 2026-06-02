@@ -22,6 +22,7 @@ import clsx from "clsx";
 import { toast } from "react-toastify";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { debounce } from "lodash-es";
+import { getCssVar, hexToLightColor } from "../../constants/helpers";
 
 const ButtonCart = ({ item, f7, f7router }) => {
   const [loading, setLoading] = useState(false);
@@ -76,15 +77,37 @@ const ButtonCart = ({ item, f7, f7router }) => {
   };
 
   return (
-    <div className="w-55px d--f jc--c ai--c">
+    <div className="d--f jc--c ai--c">
       <div
         className={clsx(
-          "cursor-pointer btn-shopping btn-shopping-sm",
-          loading && "loading"
+          "cursor-pointer btn-shopping btn-shopping-sm overflow-hidden",
+          loading && "loading",
         )}
+        style={{
+          color: "var(--ezs-color)",
+          background: hexToLightColor(getCssVar("--ezs-color"), 85),
+        }}
         onClick={orderSubmit}
       >
-        <i className="las la-plus"></i>
+        {!loading && (
+          <svg
+            className="position-relative"
+            xmlns="http://www.w3.org/2000/svg"
+            width={16}
+            height={16}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx={8} cy={21} r={1} />
+            <circle cx={19} cy={21} r={1} />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+        )}
       </div>
     </div>
   );
@@ -135,7 +158,7 @@ export default class extends React.Component {
       stockid,
       this.state.currentId !== "hot" || this.$f7route.params.cateId !== "hot"
         ? ""
-        : "3"
+        : "3",
     )
       .then((response) => {
         const { lst, pcount, pi } = response.data.data;
@@ -219,7 +242,7 @@ export default class extends React.Component {
       tag,
       keys,
       stockid,
-      this.$f7route.params.cateId === "hot" ? "3" : ""
+      this.$f7route.params.cateId === "hot" ? "3" : "",
     )
       .then(({ data }) => {
         const { lst, pcount, pi } = data.data;
@@ -315,7 +338,8 @@ export default class extends React.Component {
   };
 
   render() {
-    const { arrCateList, CateID, currentId, loading, HistoryChangeCate } = this.state;
+    const { arrCateList, CateID, currentId, loading, HistoryChangeCate } =
+      this.state;
     return (
       <Page
         name="shop-List"
@@ -341,7 +365,7 @@ export default class extends React.Component {
                           newHistoryChangeCate.length - 1
                         ],
                       },
-                      false
+                      false,
                     );
                   } else {
                     this.$f7router.back();
@@ -388,15 +412,13 @@ export default class extends React.Component {
         <div
           className={clsx(
             "page-render page-render-shop p-0",
-            window?.GlobalConfig?.APP?.UIBase ? "bg-white" : "no-bg"
+            window?.GlobalConfig?.APP?.UIBase ? "bg-white" : "no-bg",
           )}
         >
           <div
             className={clsx(
               "page-shop",
-              window?.GlobalConfig?.APP?.UIBase
-                ? "bg-white px-15px"
-                : "no-bg p-15px"
+              window?.GlobalConfig?.APP?.UIBase ? "bg-white" : "no-bg p-15px",
             )}
           >
             <div className="page-shop__list">
@@ -408,9 +430,57 @@ export default class extends React.Component {
                         <Fragment key={index}>
                           {window?.GlobalConfig?.APP?.UIBase ? (
                             <Col width="100">
-                              <div className="border-bottom d-flex">
-                                <div className="page-shop__list-text h-auto ai--fs text-left py-15px f--1">
-                                  <h3 className="p-0">{item.title}</h3>
+                              <div
+                                className="border-bottom d-flex"
+                                style={{
+                                  gap: "16px",
+                                  padding: "16px",
+                                }}
+                              >
+                                <div
+                                  className="d--f ai--c jc--c"
+                                  style={{
+                                    width: "64px",
+                                    height: "64px",
+                                    background: "#f3f4f6",
+                                    border: "1px solid #e5e7eb",
+                                    borderRadius: "12px",
+                                    color: "#9ca3af",
+                                  }}
+                                >
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={28}
+                                    height={28}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="lucide lucide-package text-gray-400 stroke-[1.5]"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                                    <path d="M12 22V12" />
+                                    <polyline points="3.29 7 12 12 20.71 7" />
+                                    <path d="m7.5 4.27 9 5.15" />
+                                  </svg>
+                                </div>
+                                <div className="page-shop__list-text h-auto ai--fs text-left py-0 f--1">
+                                  <h3
+                                    className="p-0"
+                                    style={{
+                                      fontSize: "15px",
+                                    }}
+                                  >
+                                    <TruncateLines
+                                      lines={2}
+                                      ellipsis={<span>...</span>}
+                                    >
+                                      {item.title}
+                                    </TruncateLines>
+                                  </h3>
                                   <div
                                     className={
                                       "page-shop__list-price jc--fs " +
@@ -418,7 +488,7 @@ export default class extends React.Component {
                                       checkSale(
                                         item.source.SaleBegin,
                                         item.source.SaleEnd,
-                                        item.pricesale
+                                        item.pricesale,
                                       ) === true
                                         ? "sale"
                                         : "")
@@ -435,7 +505,7 @@ export default class extends React.Component {
                                         <span className="price-sale">
                                           <b>₫</b>
                                           {formatPriceVietnamese(
-                                            item.pricesale
+                                            item.pricesale,
                                           )}
                                         </span>
                                       </React.Fragment>
@@ -458,7 +528,7 @@ export default class extends React.Component {
                                 <div className="page-shop__list-img">
                                   <img
                                     src={toAbsoluteUrl(
-                                      "/Upload/image/" + item.photo
+                                      "/Upload/image/" + item.photo,
                                     )}
                                     alt={item.title}
                                   />
@@ -482,7 +552,7 @@ export default class extends React.Component {
                                       checkSale(
                                         item.source.SaleBegin,
                                         item.source.SaleEnd,
-                                        item.pricesale
+                                        item.pricesale,
                                       ) === true
                                         ? "sale"
                                         : "")
@@ -499,7 +569,7 @@ export default class extends React.Component {
                                         <span className="price-sale">
                                           <b>₫</b>
                                           {formatPriceVietnamese(
-                                            item.pricesale
+                                            item.pricesale,
                                           )}
                                         </span>
                                       </React.Fragment>

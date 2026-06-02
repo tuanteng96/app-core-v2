@@ -62,7 +62,7 @@ export default class extends React.Component {
   componentDidMount() {
     const stockName = getStockNameStorage();
     const userCurent = getUser();
-    
+
     if (userCurent && userCurent.RequirePwd && userCurent.acc_type === "M") {
       this.setState({
         opened: true,
@@ -209,8 +209,12 @@ export default class extends React.Component {
               <div className="home-page__header">
                 <div
                   className="top"
+                  // style={{
+                  //   background: `url(${bgHeaderTop}) center bottom/cover no-repeat white`,
+                  // }}
                   style={{
-                    background: `url(${bgHeaderTop}) center bottom/cover no-repeat white`,
+                    background: "#d3d3d3",
+                    clipPath: "ellipse(90% 100% at 50% 0%)",
                   }}
                 >
                   <div className="top-content">
@@ -233,7 +237,7 @@ export default class extends React.Component {
                   </div>
                 </div>
                 <div className="body">
-                  <div className="body-search">
+                  <div className="body-search position-relative">
                     <button type="button">
                       <img src={IconSearch} />
                     </button>
@@ -296,30 +300,24 @@ export default class extends React.Component {
                 f7={this.$f7}
               />
 
-              {window.GlobalConfig.APP?.Home?.Slidernail ? (
-                <CardImageGallery />
+              {window.GlobalConfig.APP.Home?.SliderFull ? (
+                <SlideList
+                  className="banner-main bg-white"
+                  BannerName="APP.MAINSALE"
+                  autoplaySpeed={4500}
+                  OpenStock={this.handleStock}
+                  f7router={this.$f7router}
+                  f7={this.$f7}
+                />
               ) : (
-                <>
-                  {window.GlobalConfig.APP.Home?.SliderFull ? (
-                    <SlideList
-                      className="banner-main bg-white"
-                      BannerName="APP.MAINSALE"
-                      autoplaySpeed={4500}
-                      OpenStock={this.handleStock}
-                      f7router={this.$f7router}
-                      f7={this.$f7}
-                    />
-                  ) : (
-                    <SlideListCenter
-                      className="mb-8px px-15px pb-15px pt-12px"
-                      BannerName="APP.MAINSALE"
-                      autoplaySpeed={4500}
-                      OpenStock={this.handleStock}
-                      f7router={this.$f7router}
-                      f7={this.$f7}
-                    />
-                  )}
-                </>
+                <SlideListCenter
+                  className="mb-8px px-15px pb-15px pt-12px"
+                  BannerName="APP.MAINSALE"
+                  autoplaySpeed={4500}
+                  OpenStock={this.handleStock}
+                  f7router={this.$f7router}
+                  f7={this.$f7}
+                />
               )}
 
               {/* <SlideList

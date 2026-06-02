@@ -1,5 +1,5 @@
 import HomeIndex from "../pages/home/homeIndex";
-import HomeNail from "../pages/home/homeNail.jsx";
+import homeGoBeauty from "../pages/home/homeGoBeauty.jsx";
 import SlideDetail from "../pages/home/components/BannerSlide/SlideDetail";
 
 //import NewsPage from '../pages/news/news.jsx';
@@ -43,6 +43,7 @@ import EditEmailPage from "../pages/user/editEmail";
 import EditPasswordPage from "../pages/user/editPassword";
 
 import BrandsPage from "../pages/brands";
+import BrandsLoginPage from "../pages/brands/BrandLogin";
 
 //Employee - Nhân viên
 
@@ -102,7 +103,7 @@ const checkRouterHome = () => {
   const ACC_TYPE = infoUser && infoUser.acc_type;
 
   let DOMAIN = localStorage.getItem("DOMAIN");
-  if (window?.GlobalConfig?.APP?.isMulti && !DOMAIN) {
+  if (window.DOMAIN_GOBEAUTY && !DOMAIN) {
     return BrandsPage;
   }
 
@@ -110,8 +111,8 @@ const checkRouterHome = () => {
     return window?.GlobalConfig?.APP?.v2Login ? LoginV2Page : LoginPage;
   }
   if (ACC_TYPE === "M") {
-    if (window?.GlobalConfig?.APP?.Home?.Slidernail) {
-      return HomeNail;
+    if (window.DOMAIN_GOBEAUTY) {
+      return homeGoBeauty;
     }
     return HomeIndex;
   }
@@ -133,9 +134,6 @@ const checkRouterHome = () => {
       }
     }
   }
-  if (window?.GlobalConfig?.APP?.Home?.Slidernail) {
-    return HomeNail;
-  }
   return HomeIndex;
 };
 
@@ -150,6 +148,13 @@ var routes = [
   {
     path: "/brands/",
     asyncComponent: () => BrandsPage,
+    options: {
+      transition: "f7-cover",
+    },
+  },
+  {
+    path: "/brands-login/",
+    asyncComponent: () => BrandsLoginPage,
     options: {
       transition: "f7-cover",
     },
@@ -180,8 +185,7 @@ var routes = [
   },
   {
     path: "/news/",
-    asyncComponent: () =>
-      window?.GlobalConfig?.APP?.Home?.Slidernail ? HomeNail : HomeIndex,
+    asyncComponent: () => (window.DOMAIN_GOBEAUTY ? homeGoBeauty : HomeIndex),
     options: {
       transition: "f7-cover",
     },

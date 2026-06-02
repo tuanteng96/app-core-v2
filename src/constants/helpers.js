@@ -159,3 +159,22 @@ export const fixedContentDomain = (content) => {
 
   return result;
 };
+
+
+export const getCssVar = (name) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+export const hexToLightColor = (hex, percent = 85) => {
+  hex = hex.replace("#", "");
+
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+
+  const lightR = Math.round(r + (255 - r) * (percent / 100));
+  const lightG = Math.round(g + (255 - g) * (percent / 100));
+  const lightB = Math.round(b + (255 - b) * (percent / 100));
+
+  return `rgb(${lightR}, ${lightG}, ${lightB})`;
+};
+
