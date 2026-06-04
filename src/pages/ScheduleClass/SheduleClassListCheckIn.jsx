@@ -265,7 +265,7 @@ export default class extends React.Component {
 
       let QRValue = value?.data || "";
       let QRSplit = QRValue.split('"');
-      if (iOS()) {
+      if (iOS() && QRValue.includes("Optional")) {
         QRValue = QRSplit[1];
       }
       let timeStamp =

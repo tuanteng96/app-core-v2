@@ -65,6 +65,13 @@ export const CALL_PHONE = (phone) => {
   }
 };
 
+export const SMS_PHONE = (sms) => {
+  var t = window.app21 || {};
+  if (typeof t.prom !== "undefined") {
+    t.prom("SEND_SMS", sms);
+  }
+};
+
 export const OPEN_LINK = (link) => {
   var t = window.app21 || {};
   if (typeof t.prom !== "undefined") {

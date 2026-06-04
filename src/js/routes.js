@@ -26,6 +26,8 @@ import LoginOTPPage from "../pages/user/loginOTP";
 import RegistrationPage from "../pages/user/registration";
 import ForgotPage from "../pages/user/forgot";
 import ForgotChangePage from "../pages/user/forgot-change";
+import ForgotSMSPage from "../pages/user/forgot-sms";
+import ForgotSMSSendingPage from "../pages/user/forgot-sms-sending";
 import NotificationPage from "../pages/user/Notification";
 import NotificationDetailPage from "../pages/user/NotificationDetail";
 import ProfilePage from "../pages/user/profile";
@@ -348,6 +350,22 @@ var routes = [
     options: {
       transition: "f7-cover-v",
     },
+  },
+  {
+    path: "/forgot-sms/",
+    asyncComponent: () => ForgotSMSPage,
+    options: {
+      transition: "f7-cover",
+    },
+    routes: [
+      {
+        path: ":phone/",
+        asyncComponent: () => ForgotSMSSendingPage,
+        options: {
+          transition: "f7-cover",
+        },
+      },
+    ],
   },
   {
     path: "/profile/",

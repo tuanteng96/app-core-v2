@@ -526,7 +526,7 @@ export default class Report extends React.Component {
       let QRToken = "";
       let QRStocks = "";
 
-      if (iOS()) {
+      if (iOS() && QRValue.includes("Optional")) {
         QRValue = QRSplit[1];
       }
 

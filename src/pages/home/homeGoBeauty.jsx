@@ -73,7 +73,7 @@ export default class extends React.Component {
   }
 
   getUser = () => {
-    UserService.getInfo().then(({ data }) => {
+    UserService.getInfo(getUser()?.token, "", true).then(({ data }) => {
       this.setState({
         User: data,
       });

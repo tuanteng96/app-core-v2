@@ -270,7 +270,7 @@ function FormLoginSMS({ f7, f7router }) {
     OPEN_QRCODE().then((value) => {
       let QRValue = value?.data || "";
       let QRSplit = QRValue.split('"');
-      if (iOS()) {
+      if (iOS() && QRValue.includes("Optional")) {
         QRValue = QRSplit[1];
       }
 

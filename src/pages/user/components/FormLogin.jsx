@@ -13,7 +13,11 @@ import {
 import clsx from "clsx";
 import { useMutation } from "react-query";
 import UserService from "../../../service/user.service";
-import { OPEN_QRCODE, SEND_TOKEN_FIREBASE } from "../../../constants/prom21";
+import {
+  OPEN_QRCODE,
+  SEND_TOKEN_FIREBASE,
+  SMS_PHONE,
+} from "../../../constants/prom21";
 import { setSubscribe } from "../../../constants/subscribe";
 import { toast } from "react-toastify";
 import { ref, set } from "firebase/database";
@@ -59,7 +63,7 @@ function FormLogin({ f7, f7router }) {
                 if (data.error === "Thiết bị chưa được cấp phép") {
                   f7.preloader.hide();
                   f7.dialog.alert(
-                    "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                    "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                   );
                 } else {
                   setErrors({
@@ -105,7 +109,7 @@ function FormLogin({ f7, f7router }) {
                               transition: "f7-flip",
                             });
                           },
-                        }
+                        },
                       );
                     } else {
                       setSubscribe(data, () => {
@@ -123,7 +127,7 @@ function FormLogin({ f7, f7router }) {
                                 transition: "f7-flip",
                               });
                             },
-                          }
+                          },
                         );
                       });
                     }
@@ -133,7 +137,7 @@ function FormLogin({ f7, f7router }) {
                 }
               }
             },
-          }
+          },
         );
       },
     });
@@ -141,16 +145,18 @@ function FormLogin({ f7, f7router }) {
 
   const onLoginQR = () => {
     OPEN_QRCODE().then((value) => {
+      f7.dialog.preloader(`Đang xử lý ...`);
+
       let QRValue = value?.data || "";
       let QRSplit = QRValue.split('"');
-      if (iOS()) {
+
+      if (iOS() && QRValue.includes("Optional")) {
         QRValue = QRSplit[1];
       }
 
       const QRToken = QRValue.split("&")[0];
       const QRStocks = QRValue.split("&")[1];
 
-      f7.dialog.preloader(`Đang xử lý ...`);
       DeviceHelpers.get({
         success: ({ deviceId }) => {
           loginQRMutation.mutate(
@@ -161,7 +167,7 @@ function FormLogin({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.dialog.close();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                     );
                   } else {
                     toast.error(
@@ -171,7 +177,7 @@ function FormLogin({ f7, f7router }) {
                       {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 3000,
-                      }
+                      },
                     );
                     f7.dialog.close();
                   }
@@ -191,7 +197,7 @@ function FormLogin({ f7, f7router }) {
                           onSettled: () => {
                             set(
                               ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                              null
+                              null,
                             ).then(() => {
                               if (data?.acc_type === "M") {
                                 setUserLoginStorage(data?.MobilePhone, null);
@@ -203,13 +209,13 @@ function FormLogin({ f7, f7router }) {
                               });
                             });
                           },
-                        }
+                        },
                       );
                     } else {
                       setSubscribe(data, () => {
                         set(
                           ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                          null
+                          null,
                         ).then(() => {
                           f7.dialog.close();
                           f7router.navigate("/", {
@@ -224,7 +230,7 @@ function FormLogin({ f7, f7router }) {
                   window.Subscribe && window.Subscribe();
                 }
               },
-            }
+            },
           );
         },
       });
@@ -260,7 +266,7 @@ function FormLogin({ f7, f7router }) {
                     "input-customs",
                     errors.username &&
                       touched.username &&
-                      "is-invalid solid-invalid"
+                      "is-invalid solid-invalid",
                   )}
                   type="text"
                   value={values.username}
@@ -296,7 +302,7 @@ function FormLogin({ f7, f7router }) {
                     "input-customs",
                     errors.password &&
                       touched.password &&
-                      "is-invalid solid-invalid"
+                      "is-invalid solid-invalid",
                   )}
                   type="password"
                   value={values.password}
@@ -329,7 +335,7 @@ function FormLogin({ f7, f7router }) {
                 type="submit"
                 className={clsx(
                   "btn-login btn-me",
-                  loginMutation.isLoading && "loading"
+                  loginMutation.isLoading && "loading",
                 )}
               >
                 <span>Đăng nhập</span>
@@ -355,12 +361,16 @@ function FormLogin({ f7, f7router }) {
                     window?.GlobalConfig?.SMSOTP &&
                       !window?.GlobalConfig?.APP?.OnlyStaff
                       ? "jc--sb"
-                      : "jc--c"
+                      : "jc--c",
                   )}
                 >
                   {!window?.GlobalConfig?.APP?.OnlyStaff && (
                     <div>
-                      <Link href="/forgot/">Quên mật khẩu?</Link>
+                      {window?.GlobalConfig?.APP?.ForgotSMS ? (
+                        <Link href="/forgot-sms/">Quên mật khẩu?</Link>
+                      ) : (
+                        <Link href="/forgot/">Quên mật khẩu?</Link>
+                      )}
                     </div>
                   )}
                   {window?.GlobalConfig?.SMSOTP && (
