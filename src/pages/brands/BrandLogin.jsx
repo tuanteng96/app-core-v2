@@ -266,7 +266,6 @@ export default class Report extends React.Component {
                   f7.dialog.close();
                 } else {
                   // Set New Brands
-
                   if (data && data.APP && data.APP.Css) {
                     for (const key in data.APP.Css) {
                       document.documentElement.style.setProperty(
@@ -301,39 +300,31 @@ export default class Report extends React.Component {
                   const userData = rs?.data;
                   const token = userData.token;
                   setUserStorage(token, userData);
+                  
                   SEND_TOKEN_FIREBASE().then(async (response) => {
-                    if (!response.error && response.Token) {
-                      await userService.authSendTokenFirebase({
-                        Token: response.Token,
-                        ID: userData.ID,
-                        Type: userData.acc_type,
-                      });
-                      setTimeout(() => {
-                        f7.dialog.close();
-                        f7.views.main.router.navigate("/", {
-                          animate: true,
-                          transition: "f7-flip",
+                    
+                    await new Promise(async (resolve, reject) => {
+                      if (!response.error && response.Token) {
+                        
+                        await userService.authSendTokenFirebase({
+                          Token: response.Token,
+                          ID: userData.ID,
+                          Type: userData.acc_type,
                         });
-                      }, 300);
-                    } else {
-                      setSubscribe(userData, () => {
-                        userService
-                          .authSendTokenFirebase({
+                        resolve();
+                      } else {
+                        console.log("Vào 2", userData)
+                        setSubscribe(userData, async () => {
+                          await userService.authSendTokenFirebase({
                             Token: f7?.device?.os || "BROWSER_NOT_SPECIFIED",
                             ID: userData.ID,
                             Type: userData.acc_type,
-                          })
-                          .then(() => {
-                            setTimeout(() => {
-                              f7.dialog.close();
-                              f7.views.main.router.navigate("/", {
-                                animate: true,
-                                transition: "f7-flip",
-                              });
-                            }, 300);
                           });
-                      });
-                    }
+                        });
+                        resolve();
+                      }
+                    });
+                    
                     userData?.ByStockID &&
                       setStockIDStorage(userData.ByStockID);
                     userData?.StockName &&
@@ -342,6 +333,16 @@ export default class Report extends React.Component {
 
                     localStorage.setItem("_Subscribe", true);
                     window.Subscribe && window.Subscribe();
+
+                    setTimeout(() => {
+                      f7.dialog.close();
+                      f7.views.main.router.navigate("/", {
+                        animate: true,
+                        transition: "f7-flip",
+                      });
+                    }, 300);
+                  }).catch((e) => {
+                    console.log("SEND_TOKEN_FIREBASE", e)
                   });
                 }
               });

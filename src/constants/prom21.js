@@ -121,6 +121,11 @@ export const SEND_TOKEN_FIREBASE = () => {
                   resolve({ Token: error });
                 });
             }
+            else {
+              resolve({
+                Token: "SIMULATOR"
+              })
+            }
           }
         })
         .catch(({ error }) => {
