@@ -67,12 +67,13 @@ export default class extends React.Component {
       });
       if (cates?.list && cates?.list?.length > 0) {
         newCates = findNodeHasChildren(cates?.list, Id);
-        if (!newCates?.Children || newCates?.Children.length === 0) {
+        let Childrens = newCates?.Children
+          ? newCates?.Children.filter((x) => x.IsPublic)
+          : [];
+        if (!Childrens || Childrens.length <= 1) {
           showCate = false;
         }
-        newCates = [{ ID: Id, Title: "Tất cả" }].concat(
-          newCates?.Children || [],
-        );
+        newCates = [{ ID: Id, Title: "Tất cả" }].concat(Childrens || []);
       }
     } else {
       newCates = this.state.cates || [];

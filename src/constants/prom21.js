@@ -105,7 +105,7 @@ export const SEND_TOKEN_FIREBASE = () => {
   if (typeof t.prom !== "undefined" && window?.GlobalConfig?.APP?.Version > 1) {
     return new Promise((resolve, reject) => {
       t.prom("KEY", JSON.stringify({ key: "FirebaseNotiToken" }))
-        .then(({ data }) => {
+        .then(({ data, ...arg }) => {
           if (data) {
             resolve({ Token: data });
           } else {
