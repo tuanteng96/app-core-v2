@@ -260,6 +260,27 @@ export default class extends React.Component {
                               <div className="text-muted">
                                 {k.ProdService || k.ProdService2}
                               </div>
+                              {(() => {
+                                let SalaryJSON = k.SalaryJSON
+                                  ? JSON.parse(k.SalaryJSON)
+                                  : null;
+                                if (
+                                  SalaryJSON?.salaryList &&
+                                  SalaryJSON?.salaryList.length > 0
+                                ) {
+                                  return (
+                                    <div className="mt-5px">
+                                      Nhân viên thực hiện :
+                                      <span className="text-black pl-3px">
+                                        {SalaryJSON?.salaryList
+                                          .map((x) => x.UserFullName)
+                                          .join(", ")}
+                                      </span>
+                                    </div>
+                                  );
+                                }
+                                return <></>;
+                              })()}
                             </div>
                             {(k.Rate || k.Rate == 0) && (
                               <div className="border-top pt-10px mt-10px">
@@ -270,7 +291,7 @@ export default class extends React.Component {
                                         "mr-5px",
                                         v > k.Rate
                                           ? "text-muted"
-                                          : "text-warning"
+                                          : "text-warning",
                                       )}
                                       key={i}
                                       style={{
