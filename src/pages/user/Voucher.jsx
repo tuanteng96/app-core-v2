@@ -523,23 +523,30 @@ export default class extends React.Component {
                                           </div>
                                         </div>
                                       </div>
-                                      {item.aff &&
-                                        item.Voucher.VoucherMeta?.Perc > 0 && (
-                                          <div className="item-sub">
-                                            <div className="item-sub__box">
-                                              <h5>Hoa hồng giới thiệu</h5>
-                                              <div className="price">
-                                                {item.Voucher.VoucherMeta
-                                                  ?.Perc > 100
-                                                  ? `${formatPriceVietnamese(
-                                                      item.Voucher.VoucherMeta
-                                                        ?.Perc,
-                                                    )}`
-                                                  : `${item.Voucher.VoucherMeta?.Perc}%`}
-                                              </div>
+                                      
+                                      {item.Voucher.VoucherMeta?.Perc !== 0 && (
+                                        <div className="item-sub">
+                                          <div className="item-sub__box">
+                                            <h5>Hoa hồng giới thiệu</h5>
+                                            <div className="price">
+                                              {item.Voucher.VoucherMeta?.Perc <
+                                              0 ? (
+                                                <>Tích điểm</>
+                                              ) : (
+                                                <>
+                                                  {item.Voucher.VoucherMeta
+                                                    ?.Perc > 100
+                                                    ? `${formatPriceVietnamese(
+                                                        item.Voucher.VoucherMeta
+                                                          ?.Perc,
+                                                      )}`
+                                                    : `${item.Voucher.VoucherMeta?.Perc}%`}
+                                                </>
+                                              )}
                                             </div>
                                           </div>
-                                        )}
+                                        </div>
+                                      )}
                                       {item?.Voucher?.Desc && (
                                         <div className="item-sub">
                                           <div className="item-sub__box">
