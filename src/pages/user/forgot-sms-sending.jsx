@@ -22,7 +22,7 @@ export default class extends React.Component {
     SMS_PHONE(
       JSON.stringify({
         phone: "0779262853",
-        text: `Matkhau${window.DOMAIN.replace("https://", "").replace(".", "_")}`,
+        text: `Matkhau${window.DOMAIN.replace("https://", "").replace(".", "-")}`,
         callback: "CloseF7",
       }),
     );
