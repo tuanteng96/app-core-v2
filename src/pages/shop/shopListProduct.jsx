@@ -398,10 +398,8 @@ export default class ShopListProductPage extends React.Component {
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="svg-toolbar"
                   style={{
-                    width: "20px",
-                    height: "20px",
+                    width: "22px",
                   }}
                 >
                   <path
