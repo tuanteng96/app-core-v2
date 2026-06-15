@@ -388,6 +388,7 @@ export default class ShopListProductPage extends React.Component {
               <Link
                 style={{
                   minWidth: "40px",
+                  padding: "0",
                 }}
                 href={infoUser ? "/pay/" : "/login/"}
                 className="w-40px icon-cart-toolbar"

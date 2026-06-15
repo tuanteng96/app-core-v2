@@ -293,6 +293,7 @@ export default class ShopListServicePage extends React.Component {
                 className="w-40px icon-cart-toolbar"
                 style={{
                   minWidth: "40px",
+                  padding: "0",
                 }}
               >
                 <svg
