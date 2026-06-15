@@ -23,9 +23,11 @@ import { toast } from "react-toastify";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { debounce } from "lodash-es";
 import { getCssVar, hexToLightColor } from "../../constants/helpers";
+import { CartContext, useCart } from "../../contexts/CartContext";
 
 const ButtonCart = ({ item, f7, f7router }) => {
   const [loading, setLoading] = useState(false);
+  const { refetchCountOrder } = useCart();
 
   const orderSubmit = () => {
     const infoUser = getUser();
@@ -66,7 +68,8 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
-              f7router.navigate("/pay/");
+              refetchCountOrder();
+              // f7router.navigate("/pay/");
             }
           }
         })
@@ -113,7 +116,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
   );
 };
 
-export default class extends React.Component {
+export default class ShopListProductPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -340,6 +343,9 @@ export default class extends React.Component {
   render() {
     const { arrCateList, CateID, currentId, loading, HistoryChangeCate } =
       this.state;
+
+    const infoUser = getUser();
+
     return (
       <Page
         name="shop-List"
@@ -378,8 +384,52 @@ export default class extends React.Component {
             <div className="page-navbar__title">
               <span className="title">{this.state.titlePage}</span>
             </div>
-            <div className="page-navbar__noti search">
-              <Link searchbarEnable=".searchbar-product">
+            <div className="page-navbar__noti search d--f">
+              <Link
+                style={{
+                  minWidth: "40px",
+                }}
+                href={infoUser ? "/pay/" : "/login/"}
+                className="w-40px icon-cart-toolbar"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                  className="svg-toolbar"
+                  style={{
+                    width: "20px",
+                    height: "20px",
+                  }}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                  />
+                </svg>
+                {this.context?.countOrder > 0 ? (
+                  <span
+                    style={{
+                      fontSize: "10px",
+                    }}
+                    className="count"
+                  >
+                    {this.context?.countOrder}
+                  </span>
+                ) : (
+                  ""
+                )}
+              </Link>
+              <Link
+                style={{
+                  minWidth: "38px",
+                  width: "38px",
+                }}
+                searchbarEnable=".searchbar-product"
+              >
                 <i className="las la-search"></i>
               </Link>
             </div>
@@ -622,3 +672,5 @@ export default class extends React.Component {
     );
   }
 }
+
+ShopListProductPage.contextType = CartContext;

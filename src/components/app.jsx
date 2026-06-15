@@ -22,6 +22,11 @@ import { ref, onValue, set } from "firebase/database";
 import { database } from "../firebase/firebase";
 import { QueryClient, QueryClientProvider } from "react-query";
 import DeviceHelpers from "../constants/DeviceHelpers";
+import {
+  CartProvider,
+  emitCartRefetch,
+  emitCartReset,
+} from "../contexts/CartContext";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -100,6 +105,7 @@ export default class extends React.Component {
                     let CrDomain = localStorage.getItem("DOMAIN");
 
                     await localStorage.clear();
+                    emitCartReset();
 
                     if (CrDomain) {
                       localStorage.setItem("DOMAIN", CrDomain);
@@ -127,6 +133,7 @@ export default class extends React.Component {
                       window.hasReport = false;
 
                       await localStorage.clear();
+                      emitCartReset();
 
                       window.UnSubscribe && window.UnSubscribe();
 
@@ -138,11 +145,14 @@ export default class extends React.Component {
                     });
                   } else if (data?.error && data?.error.indexOf("TOKEN") > -1) {
                     removeUserStorage();
+                    emitCartReset();
                     window.UnSubscribe && window.UnSubscribe();
                   } else if (data?.token_renew) {
                     setUserStorage(data.token_renew, data);
+                    emitCartRefetch();
                   } else if (data?.token) {
                     setUserStorage(data.token, data);
+                    emitCartRefetch();
                   } else {
                     // Không phải lỗi Token
                   }
@@ -175,6 +185,7 @@ export default class extends React.Component {
                                 let CrDomain = localStorage.getItem("DOMAIN");
 
                                 await localStorage.clear();
+                                emitCartReset();
 
                                 window.UnSubscribe && window.UnSubscribe();
 
@@ -232,10 +243,12 @@ export default class extends React.Component {
   render() {
     return (
       <QueryClientProvider client={queryClient}>
-        <App params={this.state.f7params}>
-          {/* Your main view, should have "view-main" class */}
-          <View id="main-view" main className="safe-areas" url="/" />
-        </App>
+        <CartProvider>
+          <App params={this.state.f7params}>
+            {/* Your main view, should have "view-main" class */}
+            <View id="main-view" main className="safe-areas" url="/" />
+          </App>
+        </CartProvider>
       </QueryClientProvider>
     );
   }
@@ -332,6 +345,7 @@ export default class extends React.Component {
               let CrDomain = localStorage.getItem("DOMAIN");
 
               await localStorage.clear();
+              emitCartReset();
 
               if (CrDomain) {
                 localStorage.setItem("DOMAIN", CrDomain);

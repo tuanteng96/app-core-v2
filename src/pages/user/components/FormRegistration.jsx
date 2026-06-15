@@ -21,6 +21,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import NewsDataService from "../../../service/news.service";
 import { fixedContentDomain } from "../../../constants/helpers";
+import { emitCartRefetch } from "../../../contexts/CartContext";
 
 const PickerPolicy = ({ children, onAgree, accepted }) => {
   const [visible, setVisible] = useState(false);
@@ -389,6 +390,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                 f7.dialog.close();
               } else {
                 setUserStorage(data.token, data);
+                emitCartRefetch();
                 setUserLoginStorage(values.username, values.password);
                 data?.ByStockID && setStockIDStorage(data.ByStockID);
                 data?.StockName && setStockNameStorage(data.StockName);

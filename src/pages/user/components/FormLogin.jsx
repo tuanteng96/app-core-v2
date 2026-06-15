@@ -24,6 +24,7 @@ import { ref, set } from "firebase/database";
 import { database } from "../../../firebase/firebase";
 import DeviceHelpers from "../../../constants/DeviceHelpers";
 import { checkDevices, iOS } from "../../../constants/helpers";
+import { emitCartRefetch } from "../../../contexts/CartContext";
 
 const loginSchema = Yup.object().shape({
   username: Yup.string()
@@ -90,6 +91,7 @@ function FormLogin({ f7, f7router }) {
                   f7.preloader.hide();
                 } else {
                   setUserStorage(data.token, data);
+                  emitCartRefetch();
                   setUserLoginStorage(values.username, values.password);
                   data?.ByStockID && setStockIDStorage(data.ByStockID);
                   data?.StockName && setStockNameStorage(data.StockName);
@@ -183,6 +185,7 @@ function FormLogin({ f7, f7router }) {
                   }
                 } else {
                   setUserStorage(data.token, data);
+                  emitCartRefetch();
                   data?.ByStockID && setStockIDStorage(data.ByStockID);
                   data?.StockName && setStockNameStorage(data.StockName);
                   SEND_TOKEN_FIREBASE().then(async ({ error, Token }) => {

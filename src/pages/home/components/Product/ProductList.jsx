@@ -7,9 +7,11 @@ import SkeletonProduct from "../../components/Product/SkeletonProduct";
 import { checkSale, formatPriceVietnamese } from "../../../../constants/format";
 import clsx from "clsx";
 import { toast } from "react-toastify";
+import { useCart } from "../../../../contexts/CartContext";
 
 const ButtonCart = ({ item, f7, f7router }) => {
   const [loading, setLoading] = useState(false);
+  const { refetchCountOrder } = useCart();
 
   const orderSubmit = () => {
     const infoUser = getUser();
@@ -50,6 +52,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
+              refetchCountOrder();
               f7router.navigate("/pay/");
             }
           }

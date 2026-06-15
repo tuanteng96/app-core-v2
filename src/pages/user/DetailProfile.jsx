@@ -24,6 +24,7 @@ import {
   SET_BADGE,
 } from "../../constants/prom21";
 import { iOS } from "../../constants/helpers";
+import { emitCartRefetch, emitCartReset } from "../../contexts/CartContext";
 
 export default class extends React.Component {
   constructor() {
@@ -54,6 +55,7 @@ export default class extends React.Component {
             memberInfo: memberInfo,
           });
           setUserStorage(memberInfo.token, memberInfo);
+          emitCartRefetch();
         }
       })
       .catch((err) => console.log(err));
@@ -85,6 +87,7 @@ export default class extends React.Component {
             let CrDomain = localStorage.getItem("DOMAIN");
 
             await localStorage.clear();
+            emitCartReset();
 
             if (CrDomain) {
               localStorage.setItem("DOMAIN", CrDomain);
@@ -178,6 +181,7 @@ export default class extends React.Component {
               let CrDomain = localStorage.getItem("DOMAIN");
 
               await localStorage.clear();
+              emitCartReset();
 
               if (CrDomain) {
                 localStorage.setItem("DOMAIN", CrDomain);

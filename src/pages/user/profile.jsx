@@ -7,6 +7,7 @@ import UserService from "../../service/user.service";
 import { REMOVE_BADGE, SEND_TOKEN_FIREBASE } from "../../constants/prom21";
 import { iOS } from "../../constants/helpers";
 import clsx from "clsx";
+import { emitCartRefetch, emitCartReset } from "../../contexts/CartContext";
 
 export default class extends React.Component {
   constructor() {
@@ -46,6 +47,7 @@ export default class extends React.Component {
             let CrDomain = localStorage.getItem("DOMAIN");
 
             await localStorage.clear();
+            emitCartReset();
 
             if (CrDomain) {
               localStorage.setItem("DOMAIN", CrDomain);
@@ -131,6 +133,7 @@ export default class extends React.Component {
           });
 
           setUserStorage(data.token, data);
+          emitCartRefetch();
         }
       })
       .catch((err) => console.log(err));
@@ -159,6 +162,7 @@ export default class extends React.Component {
           let CrDomain = localStorage.getItem("DOMAIN");
 
           await localStorage.clear();
+          emitCartReset();
 
           if (CrDomain) {
             localStorage.setItem("DOMAIN", CrDomain);

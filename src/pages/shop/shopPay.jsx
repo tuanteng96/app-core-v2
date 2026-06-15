@@ -18,8 +18,9 @@ import clsx from "clsx";
 import userService from "../../service/user.service";
 import moment from "moment";
 import { debounce } from "lodash-es";
+import { CartContext } from "../../contexts/CartContext";
 
-export default class extends React.Component {
+export default class ShopPayPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -348,6 +349,7 @@ export default class extends React.Component {
             voucherList: data.vouchers,
             TotalOrder: data.order?.ToPay,
           });
+          this.context.setCountOrder((data.items || []).length);
           if (data.errors && data.errors.length > 0) {
             toast.error(data.errors.join(", "), {
               position: toast.POSITION.TOP_LEFT,
@@ -396,6 +398,7 @@ export default class extends React.Component {
               ? contactMiniGame.filter((x) => x.Status !== 0)
               : [],
           });
+          this.context.setCountOrder((data.items || []).length);
           if (data.errors && data.errors.length > 0) {
             toast.error(data.errors.join(", "), {
               position: toast.POSITION.TOP_LEFT,
@@ -450,6 +453,7 @@ export default class extends React.Component {
               TotalOrder: data.order?.ToPay,
               VCode: "",
             });
+            this.context.setCountOrder((data.items || []).length);
           } else {
             this.$f7router.navigate("/pay-info/");
           }
@@ -501,6 +505,7 @@ export default class extends React.Component {
             TotalOrder: data.order?.ToPay,
             VCode: data?.order?.VoucherCode || "",
           });
+          this.context.setCountOrder((data.items || []).length);
           if (data.errors && data.errors.length > 0) {
             toast.error(data.errors.join(", "), {
               position: toast.POSITION.TOP_LEFT,
@@ -1147,3 +1152,5 @@ export default class extends React.Component {
     );
   }
 }
+
+ShopPayPage.contextType = CartContext;

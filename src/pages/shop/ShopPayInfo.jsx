@@ -9,8 +9,9 @@ import { FaShippingFast } from "react-icons/fa";
 import SkeletonPayInfo from "./components/Pay/SkeletonPayInfo";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../constants/assetPath";
+import { CartContext } from "../../contexts/CartContext";
 
-export default class extends React.Component {
+export default class ShopPayInfoPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -58,6 +59,7 @@ export default class extends React.Component {
             order: data.order,
             isLoading: false,
           });
+          this.context.setCountOrder((data.items || []).length);
         }
       })
       .catch((er) => console.log(er));
@@ -98,6 +100,7 @@ export default class extends React.Component {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
+            this.context.refetchCountOrder();
             if (data.order.ToPay > 0) {
               this.$f7router.navigate(
                 "/pay-success/" + data.order.ID + `/?money=${data.order.ToPay}`
@@ -377,3 +380,5 @@ export default class extends React.Component {
     );
   }
 }
+
+ShopPayInfoPage.contextType = CartContext;

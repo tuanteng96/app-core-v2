@@ -1,45 +1,10 @@
 import React from "react";
 import { Link } from "framework7-react";
 import { getUser } from "../constants/user";
-import ShopDataService from "../service/shop.service";
 import { GrCart } from "react-icons/gr";
+import { CartContext } from "../contexts/CartContext";
 
 export default class CartToolBar extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      countOrder: 0,
-    };
-  }
-  componentDidMount() {
-    this.getOrder();
-  }
-  getOrder = () => {
-    const infoUser = getUser();
-    if (!infoUser || infoUser.acc_type !== "M") {
-      return false;
-    }
-
-    const data = {
-      order: {
-        ID: 0,
-        SenderID: infoUser.ID,
-        VCode: null,
-      },
-      addProps: "ProdTitle",
-    };
-    ShopDataService.getUpdateOrder(data)
-      .then((response) => {
-        const { items } = response.data.data;
-        if (items && items.length > 0) {
-          this.setState({
-            countOrder: items.length,
-          });
-        }
-      })
-      .catch((er) => console.log(er));
-  };
-
   handleCart = () => {
     const _this = this;
     const infoUser = getUser();
@@ -56,7 +21,7 @@ export default class CartToolBar extends React.Component {
   };
 
   render() {
-    const { countOrder } = this.state;
+    const { countOrder } = this.context;
     if (countOrder < 1) return "";
     return (
       <Link
@@ -70,3 +35,5 @@ export default class CartToolBar extends React.Component {
     );
   }
 }
+
+CartToolBar.contextType = CartContext;

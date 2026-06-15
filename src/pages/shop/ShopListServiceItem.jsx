@@ -6,9 +6,11 @@ import { getStockIDStorage, getUser } from "../../constants/user";
 import ShopDataService from "../../service/shop.service";
 import { toast } from "react-toastify";
 import { TruncateLines } from "react-truncate-lines";
+import { useCart } from "../../contexts/CartContext";
 
 const ButtonCart = ({ item, f7, f7router }) => {
   const [loading, setLoading] = useState(false);
+  const { refetchCountOrder } = useCart();
 
   const orderSubmit = () => {
     const infoUser = getUser();
@@ -49,7 +51,8 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
-              f7router.navigate("/pay/");
+              refetchCountOrder();
+              // f7router.navigate("/pay/");
             }
           }
         })

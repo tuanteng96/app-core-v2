@@ -21,6 +21,7 @@ import PickerVerify from "./PickerVerify";
 import NumberFormat from "react-number-format";
 import DeviceHelpers from "../../../constants/DeviceHelpers";
 import { iOS } from "../../../constants/helpers";
+import { emitCartRefetch } from "../../../contexts/CartContext";
 
 const phoneRegExp = /((09|03|07|08|05)+([0-9]{8})\b)/g;
 
@@ -131,6 +132,7 @@ function FormLoginSMS({ f7, f7router }) {
                                     }
                                   } else {
                                     setUserStorage(login?.token, login);
+                                    emitCartRefetch();
                                     login?.ByStockID &&
                                       setStockIDStorage(login?.ByStockID);
                                     login?.StockName &&
@@ -224,6 +226,7 @@ function FormLoginSMS({ f7, f7router }) {
                   }
                 } else {
                   setUserStorage(data.token, data);
+                  emitCartRefetch();
                   setUserLoginStorage(values.username, values.password);
                   data?.ByStockID && setStockIDStorage(data.ByStockID);
                   data?.StockName && setStockNameStorage(data.StockName);
@@ -304,6 +307,7 @@ function FormLoginSMS({ f7, f7router }) {
                   }
                 } else {
                   setUserStorage(data.token, data);
+                  emitCartRefetch();
                   data?.ByStockID && setStockIDStorage(data.ByStockID);
                   data?.StockName && setStockNameStorage(data.StockName);
                   SEND_TOKEN_FIREBASE().then(async ({ error, Token }) => {

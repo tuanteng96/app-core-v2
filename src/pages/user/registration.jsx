@@ -15,6 +15,7 @@ import { setSubscribe } from "../../constants/subscribe";
 import DeviceHelpers from "../../constants/DeviceHelpers";
 import { FormRegistration } from "./components";
 import { toAbsoluteUrl } from "../../constants/assetPath";
+import { emitCartRefetch } from "../../contexts/CartContext";
 
 export default class extends React.Component {
   constructor() {
@@ -108,6 +109,7 @@ export default class extends React.Component {
               const userData = data;
               const token = userData.token;
               setUserStorage(token, userData);
+              emitCartRefetch();
               SEND_TOKEN_FIREBASE().then(async (response) => {
                 if (!response.error && response.Token) {
                   await UserService.authSendTokenFirebase({

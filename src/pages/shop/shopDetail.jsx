@@ -25,8 +25,9 @@ import { OPEN_LINK } from "../../constants/prom21";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import Slider from "react-slick";
 import moment from "moment";
+import { CartContext } from "../../contexts/CartContext";
 
-export default class extends React.Component {
+export default class ShopDetailPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -349,6 +350,7 @@ export default class extends React.Component {
                 autoClose: 3000,
               });
             }
+            this.context.refetchCountOrder();
             this.$f7router.navigate("/pay/");
           }
         })
@@ -400,6 +402,7 @@ export default class extends React.Component {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
+            this.context.refetchCountOrder();
             this.$f7router.navigate("/pay/");
           }
         })
@@ -1260,3 +1263,5 @@ export default class extends React.Component {
     );
   }
 }
+
+ShopDetailPage.contextType = CartContext;
