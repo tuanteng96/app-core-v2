@@ -97,7 +97,26 @@ export default class extends React.Component {
               <span className="title">Mã giảm giá</span>
             </div>
             <div className="page-navbar__noti">
-              <NotificationIcon />
+              <Link href="/voucher/change-code" noLinkClass>
+                <svg
+                  style={{
+                    marginTop: "2px",
+                  }}
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={24}
+                  height={24}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2 9a2 2 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a2 2 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                  <path d="M8 5v14" strokeDasharray="3 3" />
+                  <path d="M15 9l1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2-1.5-1.5 2-.5z" />
+                </svg>
+              </Link>
             </div>
           </div>
         </Navbar>
@@ -523,7 +542,7 @@ export default class extends React.Component {
                                           </div>
                                         </div>
                                       </div>
-                                      
+
                                       {item.Voucher.VoucherMeta?.Perc !== 0 && (
                                         <div className="item-sub">
                                           <div className="item-sub__box">

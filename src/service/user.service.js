@@ -74,6 +74,23 @@ class UserService {
   getVoucher(memberid) {
     return http.post(`/app/index.aspx?cmd=voucherandaff&mid=${memberid}`);
   }
+  recheckVoucher(code) {
+    return http.get(`/api/v3/voucherApp@getcode?vcode=${code}`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+  }
+  getVoucherReCheck({ Code, MemberID, CrMemberID }) {
+    return http.get(
+      `/api/v3/voucherApp@vencode?vcode=${Code}&id1=${MemberID}&id2=${CrMemberID}`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      },
+    );
+  }
   getWallet(data) {
     return http.post(`/services/preview.aspx?cmd=list_money`, data);
   }

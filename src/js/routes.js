@@ -36,6 +36,7 @@ import CardServicePage from "../pages/user/cardService"; //Thẻ dịch vụ
 import SchedulePage from "../pages/user/schedule"; //Đặt lịch
 import ScheduleManagePage from "../pages/user/SchedulesManage"; // Quản lí đặt lịch
 import VoucherPage from "../pages/user/Voucher"; // Mã giảm giá
+import VoucherChangeCodePage from "../pages/user/VoucherChangeCode"; // Mã giảm giá
 import WalletPage from "../pages/user/Wallet"; // Ví điện tử
 import DiaryPage from "../pages/user/Diary"; // Nhật ký
 import RatingListPage from "../pages/user/RatingList";
@@ -471,6 +472,10 @@ var routes = [
   {
     path: "/voucher/", // Mã giảm giá
     asyncComponent: () => VoucherPage,
+  },
+  {
+    path: "/voucher/change-code", // Mã giảm giá
+    asyncComponent: () => VoucherChangeCodePage,
   },
   {
     path: "/aff/", // Mã giảm giá
