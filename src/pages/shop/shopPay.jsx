@@ -533,17 +533,79 @@ export default class ShopPayPage extends React.Component {
       });
   };
 
-  onSearchVoucher = (e) => {
+  onSearchVoucher = async (e) => {
     const { order, voucherSearch } = this.state;
     e.preventDefault();
+
+    if (!voucherSearch) {
+      toast.error("Vui lòng nhập mã giảm giá.", {
+        position: toast.POSITION.TOP_LEFT,
+        autoClose: 2000,
+      });
+      return false;
+    }
+
     this.setState({
       loadingBtn: true,
     });
+
     const dataSubmit = {
       orderId: order.ID,
       vcode: voucherSearch,
     };
-    ShopDataService.searchVoucher(dataSubmit)
+
+    if (voucherSearch.includes("-")) {
+      let rs = await ShopDataService.orderVdeCode(voucherSearch);
+      if (rs?.data?.Item1) {
+        dataSubmit.vcode = `${rs?.data?.Item1}-${rs?.data?.Item2}`;
+      } else {
+        toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+          position: toast.POSITION.TOP_LEFT,
+          autoClose: 2000,
+        });
+        this.setState({
+          loadingBtn: false,
+        });
+        return false;
+      }
+    } else {
+      if (Number(GlobalConfig?.Admin?.voucherSkip2) === 1) {
+        let rs = await ShopDataService.orderGetCode(voucherSearch);
+        if (rs?.data?.Code && !rs?.data?.Context?.ReCode) {
+        } else {
+          toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+            position: toast.POSITION.TOP_LEFT,
+            autoClose: 2000,
+          });
+          this.setState({
+            loadingBtn: false,
+          });
+          return false;
+        }
+      }
+
+      if (Number(GlobalConfig?.Admin?.voucherSkip2) === 2) {
+        let rs = await ShopDataService.orderGetCode(voucherSearch);
+
+        if (rs?.data?.Code) {
+          dataSubmit.vcode = rs?.data?.Context?.ReCode || rs?.data?.Code;
+        } else {
+          toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+            position: toast.POSITION.TOP_LEFT,
+            autoClose: 2000,
+          });
+          this.setState({
+            loadingBtn: false,
+          });
+          return false;
+        }
+      }
+    }
+
+    ShopDataService.searchVoucher({
+      ...dataSubmit,
+      vcode: voucherSearch,
+    })
       .then(({ data }) => {
         if (data.error) {
           toast.error(data.error, {
@@ -555,7 +617,8 @@ export default class ShopPayPage extends React.Component {
           });
           return false;
         }
-        this.handleVcode({ Code: voucherSearch });
+
+        this.handleVcode({ Code: dataSubmit.vcode });
         this.setState({
           loadingBtn: false,
         });

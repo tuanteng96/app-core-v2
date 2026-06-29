@@ -445,48 +445,6 @@ export default class extends React.Component {
                                           </div>
                                         </div>
                                       </div>
-                                      {item.aff && (
-                                        <div className="item-sub">
-                                          <div className="item-sub__box">
-                                            <h5>Mã dùng chia sẻ cho bạn bè</h5>
-                                            <div className="price flex-share">
-                                              <div>{item.ma_chia_se}</div>
-                                              <CopyToClipboard
-                                                text={item.ma_chia_se}
-                                                onCopy={() => {
-                                                  this.setState({
-                                                    copied: true,
-                                                  });
-                                                  setTimeout(() => {
-                                                    toast.success(
-                                                      "Copy mã thành công !",
-                                                      {
-                                                        position:
-                                                          toast.POSITION
-                                                            .TOP_LEFT,
-                                                        autoClose: 1000,
-                                                      },
-                                                    );
-                                                    this.setState({
-                                                      copied: false,
-                                                    });
-                                                  }, 1000);
-                                                }}
-                                              >
-                                                <div
-                                                  className={`code ${
-                                                    copied && "btn-no-click"
-                                                  }`}
-                                                >
-                                                  {copied
-                                                    ? "Đang Copy ..."
-                                                    : "Copy mã"}
-                                                </div>
-                                              </CopyToClipboard>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      )}
 
                                       <div className="item-sub">
                                         <div className="item-sub__box">
