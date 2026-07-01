@@ -554,53 +554,53 @@ export default class ShopPayPage extends React.Component {
       vcode: voucherSearch,
     };
 
-    if (voucherSearch.includes("-")) {
-      let rs = await ShopDataService.orderVdeCode(voucherSearch);
-      if (rs?.data?.Item1) {
-        dataSubmit.vcode = `${rs?.data?.Item1}-${rs?.data?.Item2}`;
-      } else {
-        toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
-          position: toast.POSITION.TOP_LEFT,
-          autoClose: 2000,
-        });
-        this.setState({
-          loadingBtn: false,
-        });
-        return false;
-      }
-    } else {
-      if (Number(GlobalConfig?.Admin?.voucherSkip2) === 1) {
-        let rs = await ShopDataService.orderGetCode(voucherSearch);
-        if (rs?.data?.Code && !rs?.data?.Context?.ReCode) {
-        } else {
-          toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
-            position: toast.POSITION.TOP_LEFT,
-            autoClose: 2000,
-          });
-          this.setState({
-            loadingBtn: false,
-          });
-          return false;
-        }
-      }
+    // if (voucherSearch.includes("-")) {
+    //   let rs = await ShopDataService.orderVdeCode(voucherSearch);
+    //   if (rs?.data?.Item1) {
+    //     dataSubmit.vcode = `${rs?.data?.Item1}-${rs?.data?.Item2}`;
+    //   } else {
+    //     toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+    //       position: toast.POSITION.TOP_LEFT,
+    //       autoClose: 2000,
+    //     });
+    //     this.setState({
+    //       loadingBtn: false,
+    //     });
+    //     return false;
+    //   }
+    // } else {
+    //   if (Number(GlobalConfig?.Admin?.voucherSkip2) === 1) {
+    //     let rs = await ShopDataService.orderGetCode(voucherSearch);
+    //     if (rs?.data?.Code && !rs?.data?.Context?.ReCode) {
+    //     } else {
+    //       toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+    //         position: toast.POSITION.TOP_LEFT,
+    //         autoClose: 2000,
+    //       });
+    //       this.setState({
+    //         loadingBtn: false,
+    //       });
+    //       return false;
+    //     }
+    //   }
 
-      if (Number(GlobalConfig?.Admin?.voucherSkip2) === 2) {
-        let rs = await ShopDataService.orderGetCode(voucherSearch);
+    //   if (Number(GlobalConfig?.Admin?.voucherSkip2) === 2) {
+    //     let rs = await ShopDataService.orderGetCode(voucherSearch);
 
-        if (rs?.data?.Code) {
-          dataSubmit.vcode = rs?.data?.Context?.ReCode || rs?.data?.Code;
-        } else {
-          toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
-            position: toast.POSITION.TOP_LEFT,
-            autoClose: 2000,
-          });
-          this.setState({
-            loadingBtn: false,
-          });
-          return false;
-        }
-      }
-    }
+    //     if (rs?.data?.Code) {
+    //       dataSubmit.vcode = rs?.data?.Context?.ReCode || rs?.data?.Code;
+    //     } else {
+    //       toast.error("Mã giảm giá không hợp lệ hoặc đã hết hạn.", {
+    //         position: toast.POSITION.TOP_LEFT,
+    //         autoClose: 2000,
+    //       });
+    //       this.setState({
+    //         loadingBtn: false,
+    //       });
+    //       return false;
+    //     }
+    //   }
+    // }
 
     ShopDataService.searchVoucher({
       ...dataSubmit,
