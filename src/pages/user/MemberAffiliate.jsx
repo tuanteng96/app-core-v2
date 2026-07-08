@@ -93,10 +93,15 @@ export default class extends React.Component {
           let MyCodes = data
             ? data.filter((x) => Number(x.MemberID) === memberid)
             : [];
-          let Items = data ? data.filter((x) => Number(x.MemberID) === -1) : [];
-          Items = Items.filter(
-            (x) => MyCodes.findIndex((k) => k.Code === x.Title) !== -1,
-          );
+
+          const myTitles = new Set(MyCodes.map((x) => x.Title));
+
+          let Items = data
+            ? data
+                .filter((x) => Number(x.MemberID) === -1)
+                .filter((x) => !myTitles.has(x.Code))
+            : [];
+
           this.setState({
             Items,
             MyCodes,
@@ -260,121 +265,61 @@ export default class extends React.Component {
                   Có sẵn {Items?.length} mã
                 </span>
               </div>
-              {Items.map((item, index) => (
-                <div
-                  key={index}
-                  style={{
-                    position: "relative",
-                    backgroundColor: "rgba(248,250,252,0.5)",
-                    border: "1px solid #f1f5f9",
-                    borderRadius: 16,
-                    padding: 14,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    overflow: "hidden",
-                    transition: "all 300ms",
-                    marginBottom: 12,
-                  }}
-                >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 12,
+                }}
+              >
+                {Items.map((item, index) => (
                   <div
+                    key={index}
                     style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 4,
-                      backgroundColor: "#6366f1",
-                    }}
-                  />
-                  <div
-                    style={{
+                      position: "relative",
+                      backgroundColor: "rgba(248,250,252,0.5)",
+                      border: "1px solid #f1f5f9",
+                      borderRadius: 16,
+                      padding: 14,
                       display: "flex",
                       alignItems: "center",
-                      gap: 12,
-                      paddingLeft: 6,
-                      zIndex: 10,
+                      justifyContent: "space-between",
+                      overflow: "hidden",
+                      transition: "all 300ms",
                     }}
                   >
                     <div
                       style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: 12,
-                        backgroundColor: "#eef2ff",
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 4,
+                        backgroundColor: "#6366f1",
+                      }}
+                    />
+                    <div
+                      style={{
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
-                        color: "#4f46e5",
-                        flexShrink: 0,
+                        gap: 12,
+                        paddingLeft: 6,
+                        zIndex: 10,
                       }}
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width={24}
-                        height={24}
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        data-lucide="percent"
-                        aria-hidden="true"
-                        style={{ width: 20, height: 20 }}
-                      >
-                        <line x1={19} x2={5} y1={5} y2={19} />
-                        <circle cx="6.5" cy="6.5" r="2.5" />
-                        <circle cx="17.5" cy="17.5" r="2.5" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h5
+                      <div
                         style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: "#1e293b",
-                          margin: 0,
-                        }}
-                      >
-                        Người sử dụng:{" "}
-                        {item?.ValueType === 2 ? "Đồng giá" : "Giảm tối đa"}{" "}
-                        {item?.Discount > 100
-                          ? formatPriceVietnamese(item?.Discount)
-                          : `${item?.Discount}%`}
-                      </h5>
-                      <p
-                        style={{
-                          fontSize: 11,
-                          color: "#64748b",
-                          margin: "2px 0 0 0",
-                        }}
-                      >
-                        Hoa hồng nhận:{" "}
-                        <strong style={{ color: "#1e293b", fontWeight: 600 }}>
-                          {item?.VoucherMeta?.Perc < 0
-                            ? "Tích điểm"
-                            : `${item?.VoucherMeta?.Perc > 100 ? formatPriceVietnamese(item?.VoucherMeta?.Perc) : `${item?.VoucherMeta?.Perc}%`}`}
-                        </strong>
-                      </p>
-                      <Button
-                        sheetOpen={`.demo-sheet2-${item.ID}`}
-                        style={{
-                          fontSize: 10,
-                          color: "#059669",
-                          fontWeight: 600,
-                          marginTop: 2,
+                          width: 40,
+                          height: 40,
+                          borderRadius: 12,
+                          backgroundColor: "#eef2ff",
                           display: "flex",
                           alignItems: "center",
-                          gap: 2,
-                          background: "transparent",
-                          border: 0,
-                          padding: 0,
-                          cursor: "pointer",
-                          justifyContent: "start",
+                          justifyContent: "center",
+                          color: "#4f46e5",
+                          flexShrink: 0,
                         }}
                       >
-                        Chi tiết{" "}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={24}
@@ -385,196 +330,267 @@ export default class extends React.Component {
                           strokeWidth={2}
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          data-lucide="chevron-right"
+                          data-lucide="percent"
                           aria-hidden="true"
-                          style={{ width: 12, height: 12 }}
+                          style={{ width: 20, height: 20 }}
                         >
-                          <path d="m9 18 6-6-6-6" />
+                          <line x1={19} x2={5} y1={5} y2={19} />
+                          <circle cx="6.5" cy="6.5" r="2.5" />
+                          <circle cx="17.5" cy="17.5" r="2.5" />
                         </svg>
-                      </Button>
+                      </div>
+                      <div>
+                        <h5
+                          style={{
+                            fontSize: 12,
+                            fontWeight: 700,
+                            color: "#1e293b",
+                            margin: 0,
+                          }}
+                        >
+                          Người sử dụng:{" "}
+                          {item?.ValueType === 2 ? "Đồng giá" : "Giảm tối đa"}{" "}
+                          {item?.Discount > 100
+                            ? formatPriceVietnamese(item?.Discount)
+                            : `${item?.Discount}%`}
+                        </h5>
+                        <p
+                          style={{
+                            fontSize: 11,
+                            color: "#64748b",
+                            margin: "2px 0 0 0",
+                          }}
+                        >
+                          Hoa hồng nhận:{" "}
+                          <strong style={{ color: "#1e293b", fontWeight: 600 }}>
+                            {item?.VoucherMeta?.Perc < 0
+                              ? "Tích điểm"
+                              : `${item?.VoucherMeta?.Perc > 100 ? formatPriceVietnamese(item?.VoucherMeta?.Perc) : `${item?.VoucherMeta?.Perc}%`}`}
+                          </strong>
+                        </p>
+                        <Button
+                          sheetOpen={`.demo-sheet2-${item.ID}`}
+                          style={{
+                            fontSize: 10,
+                            color: "#059669",
+                            fontWeight: 600,
+                            marginTop: 2,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                            background: "transparent",
+                            border: 0,
+                            padding: 0,
+                            cursor: "pointer",
+                            justifyContent: "start",
+                          }}
+                        >
+                          Chi tiết{" "}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={24}
+                            height={24}
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            data-lucide="chevron-right"
+                            aria-hidden="true"
+                            style={{ width: 12, height: 12 }}
+                          >
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </Button>
 
-                      <Sheet
-                        className={`sheet-swipe-product sheet-swipe-voucher sheet-swipe-service demo-sheet2-${item.ID}`}
-                        style={{
-                          height: "auto",
-                          "--f7-sheet-bg-color": "#fff",
-                        }}
-                        swipeToClose
-                        swipeToStep
-                        backdrop
-                      >
-                        <div className="sheet-modal-swipe-step">
-                          <div className="sheet-modal-swipe__close"></div>
-                          <div className="sheet-swipe-product__content sheet-swipe-service__content">
-                            <div className="sheet-pay-head sheet-service-header">
-                              <div className="title">
-                                <b>{item.Code}</b>
+                        <Sheet
+                          className={`sheet-swipe-product sheet-swipe-voucher sheet-swipe-service demo-sheet2-${item.ID}`}
+                          style={{
+                            height: "auto",
+                            "--f7-sheet-bg-color": "#fff",
+                          }}
+                          swipeToClose
+                          swipeToStep
+                          backdrop
+                        >
+                          <div className="sheet-modal-swipe-step">
+                            <div className="sheet-modal-swipe__close"></div>
+                            <div className="sheet-swipe-product__content sheet-swipe-service__content">
+                              <div className="sheet-pay-head sheet-service-header">
+                                <div className="title">
+                                  <b>{item.Code}</b>
+                                </div>
                               </div>
-                            </div>
-                            <div className="sheet-service-lst">
-                              <div className="sheet-service-lst__item">
-                                <div className="item-sub">
-                                  <div className="item-sub__box">
-                                    <h5>Bắt đầu - Kết thúc</h5>
-                                    <div className="price">
-                                      {item?.EndDate === null
-                                        ? "Không giới hạn"
-                                        : `${moment(item?.BeginDate).format(
-                                            "HH:mm DD/MM/YYYY",
-                                          )} - ${moment(item?.EndDate).format(
-                                            "HH:mm DD/MM/YYYY",
-                                          )}`}
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="item-sub">
-                                  <div className="item-sub__box">
-                                    <h5>
-                                      {item?.ValueType === 2
-                                        ? "Đồng giá"
-                                        : "Giá trị giảm giá"}
-                                    </h5>
-                                    <div className="price">
-                                      {item?.ValueType === 2 ? (
-                                        <>
-                                          {formatPriceVietnamese(item.Discount)}{" "}
-                                          VND
-                                        </>
-                                      ) : (
-                                        <>
-                                          {item?.Discount > 100
-                                            ? `${formatPriceVietnamese(
-                                                item?.Discount,
-                                              )} VND`
-                                            : `${item?.Discount}%`}
-                                        </>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="item-sub">
-                                  <div className="item-sub__box">
-                                    <h5>Số lần sử dụng tối đa</h5>
-                                    <div className="price">
-                                      {item?.MemberUseMax === -1
-                                        ? "Không giới hạn"
-                                        : item?.MemberUseMax}
-                                    </div>
-                                  </div>
-                                </div>
-                                <div className="item-sub">
-                                  <div className="item-sub__box">
-                                    <h5>
-                                      Giới hạn SL trên mỗi SP-DV / Giới hạn SL
-                                      SP-DV trên cả đơn hàng
-                                    </h5>
-                                    <div className="price">
-                                      {item?.OrderItemQtyMax ||
-                                        "Không giới hạn"}
-                                      <span style={{ padding: "0 3px" }}>
-                                        /
-                                      </span>
-                                      {item?.OrderQtyMax || "Không giới hạn"}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                <div className="item-sub">
-                                  <div className="item-sub__box">
-                                    <h5>Điều kiện áp dụng</h5>
-                                    <div className="price cates">
-                                      {item.Apply === "NG"
-                                        ? "Không áp dụng kèm chương trình ưu đãi."
-                                        : "Áp dụng kèm chương trình ưu đãi."}
-                                      {item.ForCatesText && (
-                                        <div>
-                                          Nhóm :{" "}
-                                          <span>{item.ForCatesText}</span>
-                                        </div>
-                                      )}
-                                      {item.ForProdsText && (
-                                        <div>
-                                          Sản phẩm lẻ :{" "}
-                                          <span>{item.ForProdsText}</span>
-                                        </div>
-                                      )}
-
-                                      {item.MemberGroup?.Title && (
-                                        <div>
-                                          Nhóm khách hàng :{" "}
-                                          <span>{item.MemberGroup?.Title}</span>
-                                        </div>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                {item.VoucherMeta?.Perc !== 0 && (
+                              <div className="sheet-service-lst">
+                                <div className="sheet-service-lst__item">
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>Hoa hồng giới thiệu</h5>
+                                      <h5>Bắt đầu - Kết thúc</h5>
                                       <div className="price">
-                                        {item.VoucherMeta?.Perc < 0 ? (
-                                          <>Tích điểm</>
+                                        {item?.EndDate === null
+                                          ? "Không giới hạn"
+                                          : `${moment(item?.BeginDate).format(
+                                              "HH:mm DD/MM/YYYY",
+                                            )} - ${moment(item?.EndDate).format(
+                                              "HH:mm DD/MM/YYYY",
+                                            )}`}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className="item-sub">
+                                    <div className="item-sub__box">
+                                      <h5>
+                                        {item?.ValueType === 2
+                                          ? "Đồng giá"
+                                          : "Giá trị giảm giá"}
+                                      </h5>
+                                      <div className="price">
+                                        {item?.ValueType === 2 ? (
+                                          <>
+                                            {formatPriceVietnamese(
+                                              item.Discount,
+                                            )}{" "}
+                                            VND
+                                          </>
                                         ) : (
                                           <>
-                                            {item.VoucherMeta?.Perc > 100
+                                            {item?.Discount > 100
                                               ? `${formatPriceVietnamese(
-                                                  item.VoucherMeta?.Perc,
-                                                )}`
-                                              : `${item.VoucherMeta?.Perc}%`}
+                                                  item?.Discount,
+                                                )} VND`
+                                              : `${item?.Discount}%`}
                                           </>
                                         )}
                                       </div>
                                     </div>
                                   </div>
-                                )}
-                                {item?.Desc && (
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>Mô tả</h5>
-                                      <div
-                                        className="price"
-                                        dangerouslySetInnerHTML={{
-                                          __html: item?.Desc.replaceAll(
-                                            "\n",
-                                            "<br />",
-                                          ),
-                                        }}
-                                      ></div>
+                                      <h5>Số lần sử dụng tối đa</h5>
+                                      <div className="price">
+                                        {item?.MemberUseMax === -1
+                                          ? "Không giới hạn"
+                                          : item?.MemberUseMax}
+                                      </div>
                                     </div>
                                   </div>
-                                )}
+                                  <div className="item-sub">
+                                    <div className="item-sub__box">
+                                      <h5>
+                                        Giới hạn SL trên mỗi SP-DV / Giới hạn SL
+                                        SP-DV trên cả đơn hàng
+                                      </h5>
+                                      <div className="price">
+                                        {item?.OrderItemQtyMax ||
+                                          "Không giới hạn"}
+                                        <span style={{ padding: "0 3px" }}>
+                                          /
+                                        </span>
+                                        {item?.OrderQtyMax || "Không giới hạn"}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="item-sub">
+                                    <div className="item-sub__box">
+                                      <h5>Điều kiện áp dụng</h5>
+                                      <div className="price cates">
+                                        {item.Apply === "NG"
+                                          ? "Không áp dụng kèm chương trình ưu đãi."
+                                          : "Áp dụng kèm chương trình ưu đãi."}
+                                        {item.ForCatesText && (
+                                          <div>
+                                            Nhóm :{" "}
+                                            <span>{item.ForCatesText}</span>
+                                          </div>
+                                        )}
+                                        {item.ForProdsText && (
+                                          <div>
+                                            Sản phẩm lẻ :{" "}
+                                            <span>{item.ForProdsText}</span>
+                                          </div>
+                                        )}
+
+                                        {item.MemberGroup?.Title && (
+                                          <div>
+                                            Nhóm khách hàng :{" "}
+                                            <span>
+                                              {item.MemberGroup?.Title}
+                                            </span>
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {item.VoucherMeta?.Perc !== 0 && (
+                                    <div className="item-sub">
+                                      <div className="item-sub__box">
+                                        <h5>Hoa hồng giới thiệu</h5>
+                                        <div className="price">
+                                          {item.VoucherMeta?.Perc < 0 ? (
+                                            <>Tích điểm</>
+                                          ) : (
+                                            <>
+                                              {item.VoucherMeta?.Perc > 100
+                                                ? `${formatPriceVietnamese(
+                                                    item.VoucherMeta?.Perc,
+                                                  )}`
+                                                : `${item.VoucherMeta?.Perc}%`}
+                                            </>
+                                          )}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                  {item?.Desc && (
+                                    <div className="item-sub">
+                                      <div className="item-sub__box">
+                                        <h5>Mô tả</h5>
+                                        <div
+                                          className="price"
+                                          dangerouslySetInnerHTML={{
+                                            __html: item?.Desc.replaceAll(
+                                              "\n",
+                                              "<br />",
+                                            ),
+                                          }}
+                                        ></div>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </Sheet>
+                        </Sheet>
+                      </div>
+                    </div>
+                    <div style={{ zIndex: 10, flexShrink: 0 }}>
+                      <button
+                        style={{
+                          backgroundColor: "#4f46e5",
+                          color: "#ffffff",
+                          fontWeight: 700,
+                          fontSize: 10,
+                          padding: "10px 14px",
+                          borderRadius: 12,
+                          border: 0,
+                          transition: "all 150ms",
+                          boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+                          cursor: "pointer",
+                        }}
+                        onClick={() => {
+                          this.onRegisterCode(item);
+                        }}
+                      >
+                        ĐĂNG KÝ MÃ
+                      </button>
                     </div>
                   </div>
-                  <div style={{ zIndex: 10, flexShrink: 0 }}>
-                    <button
-                      style={{
-                        backgroundColor: "#4f46e5",
-                        color: "#ffffff",
-                        fontWeight: 700,
-                        fontSize: 10,
-                        padding: "10px 14px",
-                        borderRadius: 12,
-                        border: 0,
-                        transition: "all 150ms",
-                        boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => {
-                        this.onRegisterCode(item);
-                      }}
-                    >
-                      ĐĂNG KÝ MÃ
-                    </button>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
           {MyCodes && MyCodes.length > 0 && (
