@@ -346,9 +346,12 @@ export default class ShopPayPage extends React.Component {
             VItem: data.order?.Voucher,
             VDiscount: data.order?.Voucher?.Discount,
             WalletMe: data.mm,
-            voucherList: data.vouchers,
+            voucherList: data.vouchers
+              ? data.vouchers.filter((x) => x?.VoucherMeta?.Perc !== 0)
+              : [],
             TotalOrder: data.order?.ToPay,
           });
+
           this.context.setCountOrder((data.items || []).length);
           if (data.errors && data.errors.length > 0) {
             toast.error(data.errors.join(", "), {
@@ -556,6 +559,7 @@ export default class ShopPayPage extends React.Component {
 
     // if (voucherSearch.includes("-")) {
     //   let rs = await ShopDataService.orderVdeCode(voucherSearch);
+
     //   if (rs?.data?.Item1) {
     //     dataSubmit.vcode = `${rs?.data?.Item1}-${rs?.data?.Item2}`;
     //   } else {

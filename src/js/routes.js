@@ -90,6 +90,7 @@ import ReportSuckMilkPage2 from "../pages/report-suck-milk/index2.jsx";
 import SuckMilkChartPage from "../pages/report-suck-milk/SuckMilkChart.jsx";
 import SuckMilkChartPage2 from "../pages/report-suck-milk/SuckMilkChart2.jsx";
 import MemberGroupsPage from "../pages/user/MemberGroups.jsx";
+import MemberAffiliatePage from "../pages/user/MemberAffiliate.jsx";
 
 function checkAuth(to, from, resolve, reject) {
   var router = this;
@@ -476,6 +477,10 @@ var routes = [
   {
     path: "/voucher/change-code", // Mã giảm giá
     asyncComponent: () => VoucherChangeCodePage,
+  },
+  {
+    path: "/member-affiliate",
+    asyncComponent: () => MemberAffiliatePage,
   },
   {
     path: "/aff/", // Mã giảm giá

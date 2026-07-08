@@ -56,7 +56,9 @@ export default class extends React.Component {
         if (response.data.data) {
           const { danh_sach, tot_nhat, contactMiniGame } = response.data.data;
           this.setState({
-            VoucherAll: danh_sach,
+            VoucherAll: danh_sach
+              ? danh_sach.filter((x) => x?.Voucher?.VoucherMeta?.Perc !== 0)
+              : [],
             VoucherGood: tot_nhat,
             contactMiniGame: contactMiniGame
               ? contactMiniGame.filter((x) => x.Status !== 3)
@@ -83,7 +85,7 @@ export default class extends React.Component {
 
   render() {
     const { VoucherAll, loading, copied, contactMiniGame } = this.state;
-
+    
     return (
       <Page name="voucher" ptr onPtrRefresh={this.loadMore.bind(this)}>
         <Navbar>
@@ -317,9 +319,9 @@ export default class extends React.Component {
                                     <React.Fragment>
                                       Còn{" "}
                                       <b>
-                                        {checkDateDiff(item.ngay.To) === 0
+                                        {checkDateDiff(item?.ngay?.To) === 0
                                           ? "1"
-                                          : checkDateDiff(item.ngay.To)}
+                                          : checkDateDiff(item?.ngay?.To)}
                                       </b>{" "}
                                       ngày
                                     </React.Fragment>
@@ -360,14 +362,15 @@ export default class extends React.Component {
                                         <div className="item-sub__box">
                                           <h5>Bắt đầu - Kết thúc</h5>
                                           <div className="price">
-                                            {item.ngay === null
+                                            
+                                            {item?.ngay === null
                                               ? "Không giới hạn"
                                               : `${moment(
-                                                  item.ngay.From,
+                                                  item?.ngay?.From,
                                                 ).format(
                                                   "HH:mm DD/MM/YYYY",
                                                 )} - ${moment(
-                                                  item.ngay.To,
+                                                  item?.ngay?.To,
                                                 ).format("HH:mm DD/MM/YYYY")}`}
                                           </div>
                                         </div>

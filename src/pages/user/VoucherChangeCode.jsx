@@ -51,17 +51,27 @@ export default class extends React.Component {
     f7.dialog.preloader("Đang thực hiện ...");
     UserService.recheckVoucher(this.state.code).then((rs) => {
       let isExpired = false;
-      if (rs?.data?.EndDate) {
-        isExpired = moment().isAfter(moment(rs?.data?.EndDate));
+
+      if (rs?.data?.voucher?.EndDate) {
+        isExpired = moment().isAfter(moment(rs?.data?.voucher?.EndDate));
       }
+
       if (
-        rs?.data?.MemberID > 0 &&
-        rs?.data?.VoucherMeta?.Perc > 0 &&
+        rs?.data?.voucher?.MemberID > 0 &&
+        rs?.data?.voucher?.VoucherMeta?.Perc !== 0 &&
         !isExpired
       ) {
+        if (
+          Number(rs?.data?.voucher?.MemberID) === -1 ||
+          Number(rs?.data?.voucher?.MemberID) === getUser()?.ID
+        ) {
+          f7.dialog.close();
+          toast.error("Mã quà tặng không hợp lệ.");
+          return;
+        }
         UserService.getVoucherReCheck({
           Code: this.state.code,
-          MemberID: rs?.data?.MemberID,
+          MemberID: rs?.data?.voucher?.MemberID,
           CrMemberID: getUser()?.ID,
         }).then((lst) => {
           f7.dialog.close();
@@ -69,7 +79,7 @@ export default class extends React.Component {
             code: "",
           });
           this.pickerAlertCodeRef.current?.open({
-            Code: rs?.data,
+            Code: rs?.data?.voucher,
             Vcode: lst?.data?.vcard,
           });
         });
