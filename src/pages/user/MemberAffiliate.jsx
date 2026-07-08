@@ -90,11 +90,16 @@ export default class extends React.Component {
     })
       .then(({ data }) => {
         if (data) {
+          let MyCodes = data
+            ? data.filter((x) => Number(x.MemberID) === memberid)
+            : [];
+          let Items = data ? data.filter((x) => Number(x.MemberID) === -1) : [];
+          Items = Items.filter(
+            (x) => MyCodes.findIndex((k) => k.Code === x.Title) !== -1,
+          );
           this.setState({
-            Items: data ? data.filter((x) => Number(x.MemberID) === -1) : [],
-            MyCodes: data
-              ? data.filter((x) => Number(x.MemberID) === memberid)
-              : [],
+            Items,
+            MyCodes,
             loading: false,
           });
         } else {
@@ -123,6 +128,7 @@ export default class extends React.Component {
         let rs = await UserService.addDupVoucher({
           MemberID: memberid,
           ID: rowData?.ID,
+          Title: rowData?.Code,
         });
 
         if (rs?.data?.to) {

@@ -318,22 +318,6 @@ export default class extends React.Component {
               }}
             >
               <Link
-                href="/member-affiliate/"
-                noLinkClass
-                className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
-              >
-                <div>Chương trình affiliate</div>
-                <div
-                  className="d--f ai--c"
-                  style={{
-                    fontSize: "18px",
-                    color: "#999",
-                  }}
-                >
-                  <i className="las la-angle-right"></i>
-                </div>
-              </Link>
-              <Link
                 href="/barcode/"
                 noLinkClass
                 className={clsx(
@@ -597,6 +581,22 @@ export default class extends React.Component {
                 borderRadius: "8px",
               }}
             >
+              <Link
+                href="/member-affiliate/"
+                noLinkClass
+                className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
+              >
+                <div>Chương trình affiliate</div>
+                <div
+                  className="d--f ai--c"
+                  style={{
+                    fontSize: "18px",
+                    color: "#999",
+                  }}
+                >
+                  <i className="las la-angle-right"></i>
+                </div>
+              </Link>
               <Link
                 href="/diary/"
                 noLinkClass
