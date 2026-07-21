@@ -50,9 +50,102 @@ export default class extends React.Component {
         if (!data?.error) {
           this.setState({
             countSv: data.length || 0,
-            cardSv: data ? data.filter((item) => item.TabIndex === 0) : [],
-            insuranceSV: data ? data.filter((item) => item.TabIndex === 1) : [],
-            excessiveSv: data ? data.filter((item) => item.TabIndex === 2) : [],
+            cardSv: data
+              ? data
+                  .filter((item) => item.TabIndex === 0)
+                  .map((item) => {
+                    let obj = {
+                      ...item,
+                      Services: item.Services
+                        ? item.Services.map((sv) => {
+                            let newSv = { ...sv };
+                            if (newSv?.SalaryJSON) {
+                              let SalaryJSON = JSON.parse(newSv.SalaryJSON);
+                              if (
+                                SalaryJSON?.salaryList &&
+                                SalaryJSON?.salaryList.length > 0
+                              ) {
+                                newSv.Staffs = SalaryJSON?.salaryList.map(
+                                  (k) => ({
+                                    ...k,
+                                    Avatar: "",
+                                    FullName: k?.UserFullName,
+                                  }),
+                                );
+                              }
+                            }
+                            return newSv;
+                          })
+                        : [],
+                    };
+
+                    return obj;
+                  })
+              : [],
+            insuranceSV: data
+              ? data
+                  .filter((item) => item.TabIndex === 1)
+                  .map((item) => {
+                    let obj = {
+                      ...item,
+                      Services: item.Services
+                        ? item.Services.map((sv) => {
+                            let newSv = { ...sv };
+                            if (newSv?.SalaryJSON) {
+                              let SalaryJSON = JSON.parse(newSv.SalaryJSON);
+                              if (
+                                SalaryJSON?.salaryList &&
+                                SalaryJSON?.salaryList.length > 0
+                              ) {
+                                newSv.Staffs = SalaryJSON?.salaryList.map(
+                                  (k) => ({
+                                    ...k,
+                                    Avatar: "",
+                                    FullName: k?.UserFullName,
+                                  }),
+                                );
+                              }
+                            }
+                            return newSv;
+                          })
+                        : [],
+                    };
+
+                    return obj;
+                  })
+              : [],
+            excessiveSv: data
+              ? data
+                  .filter((item) => item.TabIndex === 2)
+                  .map((item) => {
+                    let obj = {
+                      ...item,
+                      Services: item.Services
+                        ? item.Services.map((sv) => {
+                            let newSv = { ...sv };
+                            if (newSv?.SalaryJSON) {
+                              let SalaryJSON = JSON.parse(newSv.SalaryJSON);
+                              if (
+                                SalaryJSON?.salaryList &&
+                                SalaryJSON?.salaryList.length > 0
+                              ) {
+                                newSv.Staffs = SalaryJSON?.salaryList.map(
+                                  (k) => ({
+                                    ...k,
+                                    Avatar: "",
+                                    FullName: k?.UserFullName,
+                                  }),
+                                );
+                              }
+                            }
+                            return newSv;
+                          })
+                        : [],
+                    };
+
+                    return obj;
+                  })
+              : [],
             loading: false,
           });
         } else {
@@ -93,7 +186,7 @@ export default class extends React.Component {
       let obj = {
         ...x,
         ServicesNew: x.Services.filter((x) => x.Status === "done").sort(
-          (a, b) => new Date(b.BookDate) - new Date(a.BookDate)
+          (a, b) => new Date(b.BookDate) - new Date(a.BookDate),
         ),
       };
       return {
