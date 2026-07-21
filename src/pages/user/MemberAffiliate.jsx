@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import React, { Fragment, useState } from "react";
 import {
   Page,
   Link,
@@ -31,6 +31,8 @@ import moment from "moment";
 import "moment/locale/vi";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../constants/assetPath";
+import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
 moment.locale("vi");
 
 function copyText(text) {
@@ -63,6 +65,124 @@ function copyText(text) {
       document.body.removeChild(textarea);
     }
   });
+}
+
+const containerStyle = {
+  position: "relative",
+  display: "flex",
+  justifyContent: "center",
+  padding: "1.25rem 1rem", // py-5 px-4
+  fontSize: "1.25rem", // text-xl
+  fontWeight: 600, // font-semibold
+  textAlign: "center",
+};
+
+const iconContainerLeft = {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "3rem", // w-12
+  height: "100%", // h-full
+  cursor: "pointer",
+};
+
+const iconContainerRight = {
+  ...iconContainerLeft,
+  left: "auto",
+  right: 0,
+};
+
+const svgStyle = {
+  width: "1.5rem", // w-6
+  height: "1.5rem",
+};
+
+function PickerView({ children }) {
+  let [visible, setVisible] = useState(false);
+
+  return (
+    <>
+      {children({
+        open: () => setVisible(true),
+      })}
+      {createPortal(
+        <AnimatePresence>
+          {visible && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.4 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  background: "#000",
+                  zIndex: 10000,
+                }}
+                onClick={() => setVisible(false)}
+              />
+              <motion.div
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: "100%", opacity: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                style={{
+                  position: "fixed",
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  background: "#fff",
+                  borderTopLeftRadius: "20px",
+                  borderTopRightRadius: "20px",
+                  zIndex: 10001,
+                }}
+              >
+                <div
+                  className="position-relative bg-white"
+                  style={{
+                    borderTopRightRadius: "20px",
+                    borderTopLeftRadius: "20px",
+                  }}
+                >
+                  <div style={containerStyle}>Chính sách & Điều khoản</div>
+                  <div
+                    className="px-15px"
+                    style={{
+                      maxHeight: "65vh",
+                      overflow: "auto",
+                    }}
+                  >
+                    {window?.GlobalConfig?.APP?.quy_dinh_aff}
+                  </div>
+                  <div className="p-15px" style={{ gap: "12px" }}>
+                    <div
+                      style={{
+                        background: "#e3e3e3",
+                        height: "48px",
+                        borderRadius: "24px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: "600",
+                      }}
+                      onClick={() => setVisible(false)}
+                    >
+                      Đóng
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.getElementById("framework7-root"),
+      )}
+    </>
+  );
 }
 
 export default class extends React.Component {
@@ -205,6 +325,14 @@ export default class extends React.Component {
           className="page-render page-voucher"
           style={{ background: "#f8fafc" }}
         >
+          {window?.GlobalConfig?.APP?.quy_dinh_aff && (
+            <PickerView data={window?.GlobalConfig?.APP?.quy_dinh_aff}>
+              {({ open }) => (
+                <div className="text-center text-primary fw-600 mb-20px mt-8px text-underline" onClick={open}>Chính sách & Điều khoản chương trình</div>
+              )}
+            </PickerView>
+          )}
+
           <div
             style={{
               backgroundColor: "rgb(238 242 255 / 0.7)",
