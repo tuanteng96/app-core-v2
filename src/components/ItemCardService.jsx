@@ -103,7 +103,7 @@ export default class ItemCardService extends React.Component {
                   sub.Staffs.map((user, x) => (
                     <Link noLinkClass className="link-avatar">
                       <span key={x} className="avatar">
-                        <img src={checkAvt2(user.Avatar)} alt={user.FullName} />
+                        <img src={toAbsoluteUrl("/app2021/images/avatar-null.png")} alt={user.FullName} />
                       </span>
                     </Link>
                   ))}
