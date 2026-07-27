@@ -137,7 +137,12 @@ function ScheduleService({
                 //   </p>
                 // }
               >
-                <div className="service-me__list">
+                <div
+                  className="service-me__list"
+                  style={{
+                    paddingTop: "2px",
+                  }}
+                >
                   {listService && listService.length > 0 ? (
                     listService.map((item, index) => (
                       <div

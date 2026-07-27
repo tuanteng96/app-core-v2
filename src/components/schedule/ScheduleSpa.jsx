@@ -221,224 +221,6 @@ export default class ScheduleSpa extends React.Component {
     return AmountPeople;
   };
 
-  // checkScheduled = (data) => {
-  //   if (!data || !data?.Configs || data?.Configs.length === 0)
-  //     return {
-  //       isOver: false,
-  //       MaxBook: 0,
-  //       unlimited: true,
-  //     };
-
-  //   let { Configs, Books, Date, DateBook } = data;
-
-  //   if (moment(Date).format("DD/MM/YYYY") !== DateBook)
-  //     return {
-  //       isOver: false,
-  //       MaxBook: 0,
-  //       unlimited: true,
-  //     };
-
-  //   let newBooks = [...Books]
-  //     .map((x) => ({
-  //       BookDate: x.BookDate,
-  //       RootMinutes: x.RootMinutes,
-  //       Status: x.Status || "",
-  //       addToday: x.addToday || false,
-  //     }))
-  //     .sort((left, right) =>
-  //       moment.utc(left.BookDate).diff(moment.utc(right.BookDate)),
-  //     );
-
-  //   newBooks.push({
-  //     BookDate: moment(Date).format("YYYY-MM-DD HH:mm"),
-  //     RootMinutes:
-  //       window?.GlobalConfig?.Admin?.SettingBookOnlineExpectedMinutes || 60,
-  //     addToday: true,
-  //   });
-
-  //   if (Configs && Configs.length > 0) {
-  //     let newConfigs = Configs.filter((x) =>
-  //       moment(
-  //         moment(Date).format("YYYY-MM-DD HH:mm"),
-  //         "YYYY-MM-DD HH:mm",
-  //       ).isBetween(
-  //         moment(x.Config.from, "YYYY-MM-DD HH:mm"),
-  //         moment(x.Config.to, "YYYY-MM-DD HH:mm"),
-  //         undefined,
-  //         "[)",
-  //       ),
-  //     );
-
-  //     if (newConfigs.length === 0)
-  //       return {
-  //         isOver: true,
-  //         MaxBook: 0,
-  //         unlimited: true,
-  //       };
-
-  //     let MaxBook = Math.max(...newConfigs.map((x) => x.Config.MaxBook));
-  //     // let Resources = Array.from({ length: MaxBook }, (_, i) => ({
-  //     //   id: i + 1,
-  //     //   title: i + 1,
-  //     // }));
-  //     // let Lists = [];
-
-  //     // for (let book of newBooks) {
-  //     //   let crList = Lists.filter(
-  //     //     (x) =>
-  //     //       moment(x.start, "YYYY-MM-DD HH:mm").isBetween(
-  //     //         moment(book.BookDate, "YYYY-MM-DD HH:mm"),
-  //     //         moment(
-  //     //           moment(book.BookDate, "YYYY-MM-DD HH:mm")
-  //     //             .add(book.RootMinutes || 60, "minutes")
-  //     //             .subtract(
-  //     //               window?.GlobalConfig?.Admin?.SettingBookOnlineMinutes || 0,
-  //     //               "minutes",
-  //     //             )
-  //     //             .format("YYYY-MM-DD HH:mm"),
-  //     //           "YYYY-MM-DD HH:mm",
-  //     //         ),
-  //     //         null,
-  //     //         "[)",
-  //     //       ) ||
-  //     //       moment(book.BookDate, "YYYY-MM-DD HH:mm").isBetween(
-  //     //         moment(x.start, "YYYY-MM-DD HH:mm"),
-  //     //         moment(
-  //     //           moment(x.end, "YYYY-MM-DD HH:mm")
-  //     //             .subtract(
-  //     //               window?.GlobalConfig?.Admin?.SettingBookOnlineMinutes || 0,
-  //     //               "minutes",
-  //     //             )
-  //     //             .format("YYYY-MM-DD HH:mm"),
-  //     //           "YYYY-MM-DD HH:mm",
-  //     //         ),
-  //     //         null,
-  //     //         "[)",
-  //     //       ),
-  //     //   );
-
-  //     //   if (crList && crList.length > 0) {
-  //     //     let ArrMaxBook = Math.max(...crList.map((x) => x.resourceIds[0]));
-
-  //     //     let missNumber = missingItems(
-  //     //       crList.map((x) => x.resourceIds[0]),
-  //     //       Resources.length,
-  //     //     );
-
-  //     //     let resourceId = ArrMaxBook + 1;
-
-  //     //     if (missNumber && missNumber.length > 0) {
-  //     //       resourceId = missNumber[0];
-  //     //     }
-
-  //     //     let newObj;
-  //     //     if (
-  //     //       ArrMaxBook < Resources.length &&
-  //     //       missNumber &&
-  //     //       missNumber.length > 0
-  //     //     ) {
-  //     //       newObj = {
-  //     //         start: moment(book.BookDate, "YYYY-MM-DD HH:mm").toDate(),
-  //     //         end: moment(book.BookDate, "YYYY-MM-DD HH:mm")
-  //     //           .add(book.RootMinutes || 60, "minutes")
-  //     //           .toDate(),
-  //     //         resourceIds: [resourceId],
-  //     //         addToday: book?.addToday || false,
-  //     //       };
-  //     //     } else {
-  //     //       //add thêm resources nếu quá chiều dài max
-  //     //       Resources.push({
-  //     //         id: resourceId,
-  //     //         title: resourceId,
-  //     //       });
-  //     //       newObj = {
-  //     //         start: moment(book.BookDate, "YYYY-MM-DD HH:mm").toDate(),
-  //     //         end: moment(book.BookDate, "YYYY-MM-DD HH:mm")
-  //     //           .add(book.RootMinutes || 60, "minutes")
-  //     //           .toDate(),
-  //     //         resourceIds: [resourceId],
-  //     //         addToday: book?.addToday || false,
-  //     //       };
-  //     //     }
-  //     //     Lists.push(newObj);
-  //     //   } else {
-  //     //     let newObj = {
-  //     //       start: moment(book.BookDate, "YYYY-MM-DD HH:mm").toDate(),
-  //     //       end: moment(book.BookDate, "YYYY-MM-DD HH:mm")
-  //     //         .add(book.RootMinutes || 60, "minutes")
-  //     //         .toDate(),
-  //     //       resourceIds: [1],
-  //     //       addToday: book?.addToday || false,
-  //     //     };
-  //     //     Lists.push(newObj);
-  //     //   }
-  //     // }
-
-  //     // let ToDate = Lists.findIndex((x) => x.addToday);
-  //     // let currentBook = Lists[ToDate]?.resourceIds?.[0] || 0;
-
-  //     // // số lượng đang dùng trước khi thêm booking mới
-  //     // let currentUsed = currentBook > 0 ? currentBook - 1 : 0;
-
-  //     // // còn lại trước khi thêm booking mới
-  //     // let remainBook = MaxBook - currentUsed;
-
-  //     // // số vượt
-  //     // let OverBook = currentBook - MaxBook;
-
-  //     // return {
-  //     //   isOver: currentBook > MaxBook,
-  //     //   MaxBook: OverBook > 0 ? OverBook : 0,
-  //     //   RemainBook: remainBook > 0 ? remainBook : 0,
-  //     //   CurrentBook: currentUsed,
-  //     //   unlimited: false,
-  //     // };
-
-  //     //
-
-  //     const currentDate = moment(DateBook, "HH:mm DD-MM-YYYY");
-
-  //     const currentUsed = newBooks.filter((x) => {
-  //       const start = moment(x.start);
-  //       const end = moment(x.end);
-
-  //       // phải còn hiệu lực tại thời điểm đặt
-  //       if (!currentDate.isBetween(start, end, null, "[)")) return false;
-
-  //       // đã chạy được bao nhiêu phút tính từ lúc bắt đầu
-  //       const usedMinutes = currentDate.diff(start, "minutes");
-
-  //       return usedMinutes >= window?.GlobalConfig?.Admin?.SettingBookOnlineMinutes;
-  //     }).length;
-
-  //     const currentBook = currentUsed + 1;
-
-  //     const RemainBookBefore = Math.max(0, MaxBook - currentUsed);
-  //     const RemainBook = Math.max(0, MaxBook - currentBook);
-
-  //     console.log({
-  //       isOver: currentBook > MaxBook,
-  //       CurrentUsed: currentUsed,
-  //       CurrentBook: currentBook,
-  //       RemainBookBefore,
-  //       RemainBook,
-  //       MaxBook,
-  //     });
-  //     return {
-  //       isOver: RemainBookBefore > MaxBook,
-  //       RemainBook: currentBook,
-  //       CurrentBook: currentBook,
-  //       unlimited: false,
-  //     };
-  //   } else {
-  //     return {
-  //       isOver: false,
-  //       MaxBook: 0,
-  //       unlimited: true,
-  //     };
-  //   }
-  // };
-
   checkScheduled = (data) => {
     if (!data || !data?.Configs || data?.Configs.length === 0) {
       return {
@@ -511,7 +293,7 @@ export default class ScheduleSpa extends React.Component {
     const currentBook = currentUsed + 1;
     const remainBookBefore = Math.max(0, MaxBook - currentUsed);
     const overBook = Math.max(0, currentBook - MaxBook);
-    
+
     return {
       isOver: currentBook > MaxBook,
       MaxBook: overBook,
@@ -1105,6 +887,45 @@ export default class ScheduleSpa extends React.Component {
           <div className="text-danger bg-white p-15px font-size-xs line-height-sm">
             (*) Nếu khung giờ bạn chọn đã kín lịch, chúng tôi sẽ liên hệ trực
             tiếp để thông báo.
+          </div>
+        )}
+        {window?.GlobalConfig?.Admin?.isMultipleMembersBook && (
+          <div
+            className="page-schedule__time"
+            style={{
+              borderTop: "1px solid #f1f1f1",
+            }}
+          >
+            <h5>3. Số lượng khách</h5>
+            <div className="mt-12px">
+              <Select
+                isOptionDisabled={(option) => option.isDisabled}
+                isClearable
+                classNamePrefix="select"
+                options={Array(10)
+                  .fill()
+                  .map((_, x) => ({
+                    label: x + 1 + " khách",
+                    value: x + 1,
+                    isDisabled: DateTimeBook?.maxPeople?.unlimited
+                      ? !DateTimeBook?.maxPeople?.unlimited
+                      : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
+                  }))}
+                placeholder="Chọn số khách"
+                value={this.props.AmountPeople}
+                onChange={(value) => this.props.onAmountPeople(value)}
+                blurInputOnSelect={true}
+                noOptionsMessage={() => "Không có dữ liệu."}
+                menuPortalTarget={document.body}
+                menuPosition="fixed"
+                styles={{
+                  menuPortal: (base) => ({
+                    ...base,
+                    zIndex: 9999,
+                  }),
+                }}
+              />
+            </div>
           </div>
         )}
       </div>

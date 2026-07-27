@@ -32,6 +32,7 @@ import Select, { components } from "react-select";
 import staffService from "../../service/staff.service";
 import ReactStars from "react-rating-stars-component";
 import { isTimeValid } from "../../constants/format";
+import PickerConfirmBook from "./components/PickerConfirmBook";
 
 moment.locale("vi");
 
@@ -419,6 +420,11 @@ export default class extends React.Component {
         },
       ],
     };
+
+    if (window?.GlobalConfig?.Admin?.isMultipleMembersBook) {
+      dataSubmit.booking[0].InfoMore["Clients"] = DateTimeBook.Clients || null;
+    }
+
     if (
       this.$f7route.params.ID &&
       Number(this.$f7route.params.ID) > 0 &&
@@ -689,6 +695,8 @@ export default class extends React.Component {
                   onForbiddenTimes={(times) =>
                     this.setState({ ForbiddenTimes: times })
                   }
+                  AmountPeople={AmountPeople}
+                  onAmountPeople={(val) => this.setState({ AmountPeople: val })}
                 />
               </Animated>
             </Tab>
@@ -727,7 +735,26 @@ export default class extends React.Component {
             </Tab>
           </Tabs>
         </div>
-        <Sheet
+        <PickerConfirmBook
+          sheetOpened={sheetOpened}
+          onSheetClosed={this.closeSheet}
+          DateTimeBook={DateTimeBook}
+          selectedService={selectedService}
+          setParentState={(nextState, cb) =>
+            this.setState(nextState, () => {
+              cb && cb(this.state);
+            })
+          }
+          StaffSelected={StaffSelected}
+          options={options}
+          CustomOption={CustomOption}
+          submitBooks={this.submitBooks}
+          isLoading={isLoading}
+          serviceNote={serviceNote}
+          handleNote={this.handleNote}
+          AmountPeople={AmountPeople}
+        />
+        {/* <Sheet
           className="sheet-swipe-product sheet-swipe-service"
           style={{ height: "auto", "--f7-sheet-bg-color": "#fff" }}
           opened={sheetOpened}
@@ -790,6 +817,7 @@ export default class extends React.Component {
                       ))}
                   </div>
                 </div>
+                {console.log(this.state)}
                 {window.GlobalConfig?.APP?.Booking?.AtHome && (
                   <div className="sheet-service-body__athome">
                     <div>
@@ -838,37 +866,44 @@ export default class extends React.Component {
                     />
                   </div>
                 )}
-                {window.GlobalConfig?.APP?.SL_khach && (
-                  <div className="sheet-service-body__content">
-                    <div className="fw-500 mb-5px font-size-xs">
-                      Số lượng khách
+                {!window?.GlobalConfig?.Admin?.isMultipleMembersBook &&
+                  window.GlobalConfig?.APP?.SL_khach && (
+                    <div className="sheet-service-body__content">
+                      <div className="fw-500 mb-5px font-size-xs">
+                        Số lượng khách
+                      </div>
+                      <Select
+                        //isSearchable
+                        isOptionDisabled={(option) => option.isDisabled}
+                        isClearable
+                        classNamePrefix="select"
+                        options={Array(10)
+                          .fill()
+                          .map((_, x) => ({
+                            label: x + 1 + " khách",
+                            value: x + 1,
+                            isDisabled: DateTimeBook?.maxPeople?.unlimited
+                              ? !DateTimeBook?.maxPeople?.unlimited
+                              : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
+                          }))}
+                        placeholder="Chọn số khách"
+                        value={AmountPeople}
+                        onChange={(value) =>
+                          this.setState({ AmountPeople: value })
+                        }
+                        blurInputOnSelect={true}
+                        noOptionsMessage={() => "Không có dữ liệu."}
+                        menuPortalTarget={document.body}
+                        menuPosition="fixed"
+                        styles={{
+                          menuPortal: (base) => ({
+                            ...base,
+                            zIndex: 9999,
+                          }),
+                        }}
+                      />
                     </div>
-                    <Select
-                      //isSearchable
-                      isOptionDisabled={(option) => option.isDisabled}
-                      isClearable
-                      classNamePrefix="select"
-                      options={Array(10)
-                        .fill()
-                        .map((_, x) => ({
-                          label: x + 1 + " khách",
-                          value: x + 1,
-                          isDisabled: DateTimeBook?.maxPeople?.unlimited
-                            ? !DateTimeBook?.maxPeople?.unlimited
-                            : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
-                        }))}
-                      placeholder="Chọn số khách"
-                      value={AmountPeople}
-                      onChange={(value) =>
-                        this.setState({ AmountPeople: value })
-                      }
-                      blurInputOnSelect={true}
-                      noOptionsMessage={() => "Không có nhân viên."}
-                      //menuIsOpen
-                      //menuPosition="fixed"
-                    />
-                  </div>
-                )}
+                  )}
                 <div className="sheet-service-body__note">
                   <textarea
                     onChange={this.handleNote}
@@ -896,7 +931,7 @@ export default class extends React.Component {
               </div>
             </div>
           </div>
-        </Sheet>
+        </Sheet> */}
 
         <Toolbar tabbar position="bottom">
           {this.controlsStep()}
