@@ -889,45 +889,6 @@ export default class ScheduleSpa extends React.Component {
             tiếp để thông báo.
           </div>
         )}
-        {window?.GlobalConfig?.Admin?.isMultipleMembersBook && (
-          <div
-            className="page-schedule__time"
-            style={{
-              borderTop: "1px solid #f1f1f1",
-            }}
-          >
-            <h5>3. Số lượng khách</h5>
-            <div className="mt-12px">
-              <Select
-                isOptionDisabled={(option) => option.isDisabled}
-                isClearable
-                classNamePrefix="select"
-                options={Array(10)
-                  .fill()
-                  .map((_, x) => ({
-                    label: x + 1 + " khách",
-                    value: x + 1,
-                    isDisabled: DateTimeBook?.maxPeople?.unlimited
-                      ? !DateTimeBook?.maxPeople?.unlimited
-                      : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
-                  }))}
-                placeholder="Chọn số khách"
-                value={this.props.AmountPeople}
-                onChange={(value) => this.props.onAmountPeople(value)}
-                blurInputOnSelect={true}
-                noOptionsMessage={() => "Không có dữ liệu."}
-                menuPortalTarget={document.body}
-                menuPosition="fixed"
-                styles={{
-                  menuPortal: (base) => ({
-                    ...base,
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </div>
-          </div>
-        )}
       </div>
     );
   }

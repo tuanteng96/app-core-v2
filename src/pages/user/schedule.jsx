@@ -378,7 +378,9 @@ export default class extends React.Component {
     let newDesc =
       window.GlobalConfig?.APP?.SL_khach && AmountPeople
         ? `Số lượng khách: ${
-            AmountPeople.value
+            window?.GlobalConfig?.Admin?.isMultipleMembersBook
+              ? 1
+              : AmountPeople.value
           }. \nTags: ${Tags.toString()} \nGhi chú: ${
             (serviceNote ? serviceNote.replaceAll("\n", "</br>") : "") +
             (OldBook

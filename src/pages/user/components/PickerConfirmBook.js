@@ -32,27 +32,27 @@ function PickerConfirmBook({
       const services = Array.isArray(selectedService) ? selectedService : [];
 
       newMultipleMembers = Array.from({ length: amountPeople }, (_, index) => {
-        if (services.length === amountPeople) {
-          let sv = services[index];
-          return {
-            GroupTitle: "Khách " + (index + 1),
-            Index: index,
-            Items: services
-              ? [
-                  {
-                    Index: index,
-                    RootIdS: {
-                      ...sv,
-                      label: sv.Title,
-                      value: sv.ID,
-                    },
-                    UserServiceIDs: null,
-                    Room: null,
-                  },
-                ]
-              : [],
-          };
-        }
+        // if (services.length === amountPeople) {
+        //   let sv = services[index];
+        //   return {
+        //     GroupTitle: "Khách " + (index + 1),
+        //     Index: index,
+        //     Items: services
+        //       ? [
+        //           {
+        //             Index: index,
+        //             RootIdS: {
+        //               ...sv,
+        //               label: sv.Title,
+        //               value: sv.ID,
+        //             },
+        //             UserServiceIDs: null,
+        //             Room: null,
+        //           },
+        //         ]
+        //       : [],
+        //   };
+        // }
         return {
           GroupTitle: "Khách " + (index + 1),
           Index: index,
@@ -74,12 +74,14 @@ function PickerConfirmBook({
       });
 
       setMultipleMembers(newMultipleMembers);
+    }
+  }, [sheetOpened, AmountPeople]);
 
-      if (amountPeople === services?.length || services?.length === 1) {
-        setIsAdvanced(false);
-      } else {
-        setIsAdvanced(true);
-      }
+  useEffect(() => {
+    if (sheetOpened && Number(AmountPeople?.value) > 1) {
+      setIsAdvanced(true);
+    } else {
+      setIsAdvanced(false);
     }
   }, [sheetOpened]);
 
@@ -194,6 +196,50 @@ function PickerConfirmBook({
                         </label>
                       </div>
                     )}
+
+                    {window.GlobalConfig?.APP?.SL_khach && (
+                      <div className="sheet-service-body__content">
+                        <div className="fw-500 mb-5px font-size-xs">
+                          Số lượng khách
+                        </div>
+                        <Select
+                          //isSearchable
+                          isOptionDisabled={(option) => option.isDisabled}
+                          isClearable={false}
+                          classNamePrefix="select"
+                          options={Array(10)
+                            .fill()
+                            .map((_, x) => ({
+                              label: x + 1 + " khách",
+                              value: x + 1,
+                              isDisabled: DateTimeBook?.maxPeople?.unlimited
+                                ? !DateTimeBook?.maxPeople?.unlimited
+                                : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
+                            }))}
+                          placeholder="Chọn số khách"
+                          value={AmountPeople}
+                          onChange={(value) => {
+                            setParentState({ AmountPeople: value });
+                            if (value?.value > 1) {
+                              setIsAdvanced(true);
+                            } else {
+                              setIsAdvanced(false);
+                            }
+                          }}
+                          blurInputOnSelect={true}
+                          noOptionsMessage={() => "Không có dữ liệu."}
+                          // menuPortalTarget={document.body}
+                          // menuPosition="fixed"
+                          // styles={{
+                          //   menuPortal: (base) => ({
+                          //     ...base,
+                          //     zIndex: 9999999,
+                          //   }),
+                          // }}
+                        />
+                      </div>
+                    )}
+
                     {window.GlobalConfig?.Admin?.dat_lich_nhan_vien === 1 && (
                       <div
                         className={clsx(
@@ -210,7 +256,7 @@ function PickerConfirmBook({
                           <div className="fw-500 font-size-xs">
                             Nhân viên thực hiện
                           </div>
-                          {window?.GlobalConfig?.Admin
+                          {/* {window?.GlobalConfig?.Admin
                             ?.isMultipleMembersBook && (
                             <div
                               onClick={() => setIsAdvanced(!isAdvanced)}
@@ -220,7 +266,7 @@ function PickerConfirmBook({
                                 ? "Cài đặt cơ bản"
                                 : "Cài đặt nâng cao"}
                             </div>
-                          )}
+                          )} */}
                         </div>
                         {!isAdvanced && (
                           <Select
@@ -237,56 +283,19 @@ function PickerConfirmBook({
                             components={{ Option: CustomOption }}
                             blurInputOnSelect={true}
                             noOptionsMessage={() => "Không có nhân viên."}
-                            menuPortalTarget={document.body}
-                            menuPosition="fixed"
-                            styles={{
-                              menuPortal: (base) => ({
-                                ...base,
-                                zIndex: 9999999,
-                              }),
-                            }}
+                            // menuPortalTarget={document.body}
+                            // menuPosition="fixed"
+                            // styles={{
+                            //   menuPortal: (base) => ({
+                            //     ...base,
+                            //     zIndex: 9999999,
+                            //   }),
+                            // }}
                           />
                         )}
                       </div>
                     )}
-                    {!window?.GlobalConfig?.Admin?.isMultipleMembersBook &&
-                      window.GlobalConfig?.APP?.SL_khach && (
-                        <div className="sheet-service-body__content">
-                          <div className="fw-500 mb-5px font-size-xs">
-                            Số lượng khách
-                          </div>
-                          <Select
-                            //isSearchable
-                            isOptionDisabled={(option) => option.isDisabled}
-                            isClearable
-                            classNamePrefix="select"
-                            options={Array(10)
-                              .fill()
-                              .map((_, x) => ({
-                                label: x + 1 + " khách",
-                                value: x + 1,
-                                isDisabled: DateTimeBook?.maxPeople?.unlimited
-                                  ? !DateTimeBook?.maxPeople?.unlimited
-                                  : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
-                              }))}
-                            placeholder="Chọn số khách"
-                            value={AmountPeople}
-                            onChange={(value) =>
-                              setParentState({ AmountPeople: value })
-                            }
-                            blurInputOnSelect={true}
-                            noOptionsMessage={() => "Không có dữ liệu."}
-                            menuPortalTarget={document.body}
-                            menuPosition="fixed"
-                            styles={{
-                              menuPortal: (base) => ({
-                                ...base,
-                                zIndex: 9999999,
-                              }),
-                            }}
-                          />
-                        </div>
-                      )}
+
                     {isAdvanced && (
                       <FieldArray
                         name="MultipleMembers"
@@ -439,14 +448,14 @@ function PickerConfirmBook({
                                               noOptionsMessage={() =>
                                                 "Không có nhân viên."
                                               }
-                                              menuPortalTarget={document.body}
-                                              menuPosition="fixed"
-                                              styles={{
-                                                menuPortal: (base) => ({
-                                                  ...base,
-                                                  zIndex: 9999999,
-                                                }),
-                                              }}
+                                              // menuPortalTarget={document.body}
+                                              // menuPosition="fixed"
+                                              // styles={{
+                                              //   menuPortal: (base) => ({
+                                              //     ...base,
+                                              //     zIndex: 9999999,
+                                              //   }),
+                                              // }}
                                             />
                                           </div>
                                         </div>
