@@ -106,7 +106,28 @@ const SubmitListener = ({ formik }) => {
             Pi: 1,
             Ps: 1000,
           });
-          let ListClass = rs?.data?.Items || [];
+
+          let ListClass =
+            rs?.data?.Items && rs?.data?.Items.length > 0
+              ? rs?.data?.Items.map((item) => {
+                  let newItem = { ...item };
+                  if (item?.TimeSlotCustom && item?.TimeSlotCustom.length > 0) {
+                    const TimeSlotActive = item?.TimeSlotCustom.find((item) =>
+                      moment(formik.values?.Date).isBetween(
+                        moment(item.DateFrom),
+                        moment(item.DateTo).endOf("day"),
+                        undefined,
+                        "[]",
+                      ),
+                    );
+                    if (TimeSlotActive) {
+                      newItem.TimeSlotPrev = newItem.TimeSlot;
+                      newItem.TimeSlot = TimeSlotActive?.TimeSlot || [];
+                    }
+                  }
+                  return newItem;
+                })
+              : [];
           let OsClass = data?.data?.Items || [];
 
           let Events = [];
