@@ -548,7 +548,7 @@ function FormScheduleClass(props) {
             moment(x.TimeBegin).format("DD-MM-YYYY HH:mm")
         );
       });
-
+      
       if (index === -1) {
         if (
           isDisabled({

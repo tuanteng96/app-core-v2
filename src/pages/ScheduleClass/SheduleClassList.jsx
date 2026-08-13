@@ -156,20 +156,7 @@ export default class extends React.Component {
                 let CrMemberIndex = newLists.findIndex(
                   (x) => Number(x.Member.MemberID) === Number(member.ID),
                 );
-                if (CrMemberIndex > -1 && newLists.length === 1) {
-                  let TimeEnd = moment(
-                    iClass.TimeBegin,
-                    "YYYY-MM-DD HH:mm",
-                  ).add(iClass?.Class?.Minutes, "minute");
 
-                  if (moment(TimeEnd).diff(moment(), "minutes") < 0) {
-                    f7.dialog.close();
-                    toast.success(
-                      "Bạn không thể huỷ lịch vì đã quá thời gian cho phép huỷ lịch.",
-                    );
-                    return false;
-                  }
-                }
                 let CrMember =
                   CrMemberIndex > -1 ? newLists[CrMemberIndex] : null;
                 newLists = newLists.filter(
@@ -341,6 +328,7 @@ export default class extends React.Component {
                 let CrMemberIndex = newLists.findIndex(
                   (x) => Number(x.Member.MemberID) === Number(member.ID),
                 );
+
                 let CrMember =
                   CrMemberIndex > -1 ? newLists[CrMemberIndex] : null;
                 newLists = newLists.filter(
@@ -609,12 +597,48 @@ export default class extends React.Component {
                           style={{
                             height: "35px",
                           }}
-                          onClick={() => this.onEditBook(item)}
+                          onClick={() => {
+                            if (
+                              moment(item.TimeBegin).diff(moment(), "minutes") >
+                              (Number(item?.Class?.HUY_LOP) > 0
+                                ? Number(item?.Class?.HUY_LOP)
+                                : window?.GlobalConfig?.Admin
+                                    ?.pt_huy_lich_phut || 0)
+                            ) {
+                              this.onEditBook(item);
+                            } else {
+                              this.getSheduleList({
+                                ...this.state.filters,
+                                Pi: 1,
+                              });
+                              toast.success(
+                                "Bạn không thể thay đổi lịch vì đã quá thời gian cho phép thay đổi.",
+                              );
+                            }
+                          }}
                         >
                           Thay đổi lịch
                         </button>
                         <button
-                          onClick={() => this.onCancelBook(item)}
+                          onClick={() => {
+                            if (
+                              moment(item.TimeBegin).diff(moment(), "minutes") >
+                              (Number(item?.Class?.HUY_LOP) > 0
+                                ? Number(item?.Class?.HUY_LOP)
+                                : window?.GlobalConfig?.Admin
+                                    ?.pt_huy_lich_phut || 0)
+                            ) {
+                              this.onCancelBook(item);
+                            } else {
+                              this.getSheduleList({
+                                ...this.state.filters,
+                                Pi: 1,
+                              });
+                              this.toast.success(
+                                "Bạn không thể huỷ lịch lịch vì đã quá thời gian cho phép huỷ lịch.",
+                              );
+                            }
+                          }}
                           className="bg-danger text-white border-0 rounded fw-500"
                           type="button"
                           style={{
