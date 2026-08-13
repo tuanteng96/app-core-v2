@@ -557,7 +557,15 @@ function FormScheduleClass(props) {
           })
         ) {
           toast.error(
-            `Bạn không thể đặt lịch cho lớp ${Books?.Class?.Title} lúc ${moment(Books?.DateFrom).format("DD-MM-YYYY HH:mm")} vì đã quá thời gian đăng ký.`,
+            `Bạn không thể đặt lịch cho lớp ${Books?.Class?.Title} lúc ${moment(
+              Books?.DateFrom,
+            )
+              .set({
+                hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
+                minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
+                second: moment(Books?.TimeFrom, "HH:mm").get("second"),
+              })
+              .format("DD-MM-YYYY HH:mm")} vì đã quá thời gian đăng ký.`,
           );
           f7.dialog.close();
           return;
