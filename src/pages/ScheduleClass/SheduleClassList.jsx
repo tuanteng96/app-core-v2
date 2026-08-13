@@ -156,6 +156,20 @@ export default class extends React.Component {
                 let CrMemberIndex = newLists.findIndex(
                   (x) => Number(x.Member.MemberID) === Number(member.ID),
                 );
+                if (CrMemberIndex > -1 && newLists.length === 1) {
+                  let TimeEnd = moment(
+                    iClass.TimeBegin,
+                    "YYYY-MM-DD HH:mm",
+                  ).add(iClass?.Class?.Minutes, "minute");
+
+                  if (moment(TimeEnd).diff(moment(), "minutes") < 0) {
+                    f7.dialog.close();
+                    toast.success(
+                      "Bạn không thể huỷ lịch vì đã quá thời gian cho phép huỷ lịch.",
+                    );
+                    return false;
+                  }
+                }
                 let CrMember =
                   CrMemberIndex > -1 ? newLists[CrMemberIndex] : null;
                 newLists = newLists.filter(

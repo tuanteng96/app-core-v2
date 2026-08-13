@@ -550,6 +550,18 @@ function FormScheduleClass(props) {
       });
 
       if (index === -1) {
+        if (
+          isDisabled({
+            ...Books,
+            ClassInfo: null,
+          })
+        ) {
+          toast.error(
+            `Bạn không thể đặt lịch cho lớp ${Books?.Class?.Title} lúc ${moment(Books?.DateFrom).format("DD-MM-YYYY HH:mm")} vì đã quá thời gian đăng ký.`,
+          );
+          f7.dialog.close();
+          return;
+        }
         let newValues = {
           ID: 0,
           StockID: StockID?.value,
