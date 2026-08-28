@@ -86,7 +86,7 @@ export default class ItemCardService extends React.Component {
                 <span className="count">{i + 1}</span>
                 <span className="hours">
                   <i className="las la-clock"></i>
-                  {sub.Minutes}p
+                  {sub?.RootMinutes || 0}p
                 </span>
                 {sub.Meta && sub.Meta.search("gift") > -1 && (
                   <span className="gift">

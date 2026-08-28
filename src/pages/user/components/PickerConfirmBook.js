@@ -219,6 +219,7 @@ function PickerConfirmBook({
                           placeholder="Chọn số khách"
                           value={AmountPeople}
                           onChange={(value) => {
+                            
                             setParentState({ AmountPeople: value });
                             if (value?.value > 1) {
                               setIsAdvanced(true);
