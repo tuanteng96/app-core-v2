@@ -1,5 +1,5 @@
 import React, { createRef } from "react";
-import { Page, Link, Navbar, Toolbar, PhotoBrowser } from "framework7-react";
+import { Page, Link, Navbar, Toolbar } from "framework7-react";
 import { getUser, getPassword } from "../../constants/user";
 import { groupbyDDHHMM } from "../../constants/format";
 import PageNoData from "../../components/PageNoData";
@@ -10,7 +10,7 @@ import NotificationIcon from "../../components/NotificationIcon";
 import moment from "moment";
 import "moment/locale/vi";
 import { SERVER_APP } from "../../constants/config";
-import Dom7 from "dom7";
+import { OPEN_LINK } from "../../constants/prom21";
 moment.locale("vi");
 
 export default class extends React.Component {
@@ -18,7 +18,6 @@ export default class extends React.Component {
     super();
     this.state = {
       arrDiary: [],
-      photos: [],
     };
     this.myRef = createRef();
   }
@@ -26,32 +25,40 @@ export default class extends React.Component {
     this.getDiary();
   }
 
-  componentDidUpdate(prevProps, prevState) {
-    if (this.state.arrDiary.toString() !== prevState.arrDiary.toString()) {
-      let $this = this;
-      if (this?.myRef?.current) {
-        let el = this?.myRef?.current;
-        let Photos = [];
-        Dom7(el)
-          .find("img")
-          .each(function (e) {
-            Photos.push({ url: Dom7(this).attr("src") });
-          });
-        this.setState({ photos: Photos });
+  handlePhotoClick = (event) => {
+    const image = event.target.closest("img");
+    if (!image || !this.myRef.current?.contains(image)) return;
 
-        Dom7(el)
-          .find("img")
-          .each(function (e) {
-            Dom7(this).click(function () {
-              let index = $this.state.photos.findIndex(
-                (x) => x.url === Dom7(this).attr("src")
-              );
-              $this.standalone.open(index);
-            });
-          });
-      }
-    }
-  }
+    const images = Array.from(this.myRef.current.querySelectorAll("img")).map(
+      (item) => ({ src: item.src, thumbSrc: item.src }),
+    );
+    const index = Array.from(this.myRef.current.querySelectorAll("img")).indexOf(image);
+    if (index < 0) return;
+
+    Fancybox.show(images, {
+      Carousel: {
+        Toolbar: {
+          items: {
+            downloadImage: {
+              tpl: '<button class="f-button"><svg tabindex="-1" width="24" height="24" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"></path></svg></button>',
+              click: (carouselInstance) => {
+                const current = images[carouselInstance.getPageIndex()];
+                const url =
+                  current?.src || current?.downloadSrc || current?.thumbSrc || "";
+                if (url) OPEN_LINK(url);
+              },
+            },
+          },
+          display: {
+            left: ["counter"],
+            middle: ["zoomIn", "zoomOut", "rotateCCW", "rotateCW"],
+            right: ["downloadImage", "close"],
+          },
+        },
+      },
+      startIndex: index,
+    });
+  };
 
   getDiary = () => {
     const infoUser = getUser();
@@ -84,7 +91,7 @@ export default class extends React.Component {
   }
 
   render() {
-    const { arrDiary, photos } = this.state;
+    const { arrDiary } = this.state;
     return (
       <Page
         ptr
@@ -108,7 +115,11 @@ export default class extends React.Component {
           </div>
         </Navbar>
         <div className="diary-box">
-          <div className="diary-box__list">
+          <div
+            className="diary-box__list"
+            ref={this.myRef}
+            onClick={this.handlePhotoClick}
+          >
             {arrDiary && arrDiary.length > 0 ? (
               arrDiary.map((item, index) => (
                 <div className="diary-box__list-item" key={index}>
@@ -116,7 +127,7 @@ export default class extends React.Component {
                     <span>{this.getStuff(item.dayFull)}</span>
                     <span>{this.getDate(item.dayFull)}</span>
                   </h4>
-                  <ul ref={this.myRef}>
+                  <ul>
                     {item.items.map((sub, i) => (
                       <li key={i}>
                         <div className="icon">
@@ -129,8 +140,8 @@ export default class extends React.Component {
                           {ReactHtmlParser(
                             sub.Content.replaceAll(
                               "/Upload/image/",
-                              (window.SERVER || SERVER_APP) + "/Upload/image/"
-                            )
+                              (window.SERVER || SERVER_APP) + "/Upload/image/",
+                            ),
                           )}
                         </div>
                       </li>
@@ -142,15 +153,6 @@ export default class extends React.Component {
               <PageNoData text="Bạn chưa có nhật ký !" />
             )}
           </div>
-          <PhotoBrowser
-            photos={photos}
-            ref={(el) => {
-              this.standalone = el;
-            }}
-            popupCloseLinkText="Đóng"
-            theme="light"
-            type="popup"
-          />
         </div>
         <Toolbar tabbar position="bottom">
           <ToolBarBottom />
