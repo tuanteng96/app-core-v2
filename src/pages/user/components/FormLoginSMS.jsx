@@ -70,8 +70,14 @@ function FormLoginSMS({ f7, f7router }) {
         { phone: values.phone },
         {
           onSettled: (rs) => {
-            if (rs && rs.length === 1) {
-              const MemberID = rs[0].id;
+            if (rs && rs.length > 0) {
+              let CrMember = rs.find((item) => item.suffix === values.phone);
+              if (!CrMember) {
+                f7.dialog.close();
+                setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+                return;
+              }
+              const MemberID = CrMember?.id;
               let TranOTP = {
                 TranOTP: {
                   MemberID,
@@ -116,7 +122,7 @@ function FormLoginSMS({ f7, f7router }) {
                                     ) {
                                       f7.preloader.hide();
                                       f7.dialog.alert(
-                                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                                       );
                                     } else {
                                       toast.error(
@@ -126,7 +132,7 @@ function FormLoginSMS({ f7, f7router }) {
                                         {
                                           position: toast.POSITION.TOP_LEFT,
                                           autoClose: 3000,
-                                        }
+                                        },
                                       );
                                       f7.preloader.hide();
                                     }
@@ -154,7 +160,7 @@ function FormLoginSMS({ f7, f7router }) {
                                                   transition: "f7-flip",
                                                 });
                                               },
-                                            }
+                                            },
                                           );
                                         } else {
                                           setSubscribe(login, () => {
@@ -174,17 +180,17 @@ function FormLoginSMS({ f7, f7router }) {
                                                     transition: "f7-flip",
                                                   });
                                                 },
-                                              }
+                                              },
                                             );
                                           });
                                         }
-                                      }
+                                      },
                                     );
                                     localStorage.setItem("_Subscribe", true);
                                     window.Subscribe && window.Subscribe();
                                   }
                                 },
-                              }
+                              },
                             );
                           },
                         });
@@ -198,7 +204,7 @@ function FormLoginSMS({ f7, f7router }) {
               setFieldError("phone", "Số điện thoại chưa được đăng ký.");
             }
           },
-        }
+        },
       );
     } else {
       f7.preloader.show();
@@ -212,7 +218,7 @@ function FormLoginSMS({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.preloader.hide();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                     );
                   } else {
                     setErrors({
@@ -246,7 +252,7 @@ function FormLoginSMS({ f7, f7router }) {
                               transition: "f7-flip",
                             });
                           },
-                        }
+                        },
                       );
                     } else {
                       setSubscribe(data, () => {
@@ -262,7 +268,7 @@ function FormLoginSMS({ f7, f7router }) {
                   window.Subscribe && window.Subscribe();
                 }
               },
-            }
+            },
           );
         },
       });
@@ -291,7 +297,7 @@ function FormLoginSMS({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.dialog.close();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác."
+                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
                     );
                   } else {
                     toast.error(
@@ -301,7 +307,7 @@ function FormLoginSMS({ f7, f7router }) {
                       {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 3000,
-                      }
+                      },
                     );
                     f7.dialog.close();
                   }
@@ -322,7 +328,7 @@ function FormLoginSMS({ f7, f7router }) {
                           onSettled: () => {
                             set(
                               ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                              null
+                              null,
                             ).then(() => {
                               if (data?.acc_type === "M") {
                                 setUserLoginStorage(data?.MobilePhone, null);
@@ -334,13 +340,13 @@ function FormLoginSMS({ f7, f7router }) {
                               });
                             });
                           },
-                        }
+                        },
                       );
                     } else {
                       setSubscribe(data, () => {
                         set(
                           ref(database, `/qrcode/${QRStocks}/${QRToken}`),
-                          null
+                          null,
                         ).then(() => {
                           f7.dialog.close();
                           f7router.navigate("/", {
@@ -355,7 +361,7 @@ function FormLoginSMS({ f7, f7router }) {
                   window.Subscribe && window.Subscribe();
                 }
               },
-            }
+            },
           );
         },
       });
@@ -395,7 +401,7 @@ function FormLoginSMS({ f7, f7router }) {
                         "input-customs",
                         errors.phone &&
                           touched.phone &&
-                          "is-invalid solid-invalid"
+                          "is-invalid solid-invalid",
                       )}
                       value={values.phone}
                       thousandSeparator={false}
@@ -427,7 +433,7 @@ function FormLoginSMS({ f7, f7router }) {
                     type="submit"
                     className={clsx(
                       "btn-login btn-me",
-                      loginMutation.isLoading && "loading"
+                      loginMutation.isLoading && "loading",
                     )}
                   >
                     <span>Đăng nhập</span>
@@ -448,7 +454,9 @@ function FormLoginSMS({ f7, f7router }) {
                   <div
                     className={clsx(
                       "d--f mt-25px",
-                      !window?.GlobalConfig?.APP?.OnlyStaff ? "jc--sb" : "jc--c"
+                      !window?.GlobalConfig?.APP?.OnlyStaff
+                        ? "jc--sb"
+                        : "jc--c",
                     )}
                   >
                     {!window?.GlobalConfig?.APP?.OnlyStaff && (

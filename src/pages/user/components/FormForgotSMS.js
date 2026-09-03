@@ -31,7 +31,7 @@ const validateEmail = (email) => {
   return String(email)
     .toLowerCase()
     .match(
-      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
     );
 };
 
@@ -79,8 +79,14 @@ function FormForgotSMS({ f7, f7router }) {
         { phone: values.phone },
         {
           onSuccess: (rs) => {
-            if (rs && rs.length === 1) {
-              const MemberID = rs[0].id;
+            if (rs && rs.length > 0) {
+              let CrMember = rs.find((item) => item.suffix === values.phone);
+              if (!CrMember) {
+                f7.dialog.close();
+                setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+                return;
+              }
+              const MemberID = CrMember?.id;
               let TranOTP = {
                 TranOTP: {
                   MemberID,
@@ -118,7 +124,7 @@ function FormForgotSMS({ f7, f7router }) {
                     }).then(({ login, code }) => {
                       if (login && code) {
                         f7router.navigate(
-                          `/forgot-change/?phone=${values.phone}&code=${code}`
+                          `/forgot-change/?phone=${values.phone}&code=${code}`,
                         );
                       }
                     });
@@ -130,7 +136,7 @@ function FormForgotSMS({ f7, f7router }) {
               setFieldError("phone", "Số điện thoại chưa được đăng ký.");
             }
           },
-        }
+        },
       );
     }
   };
@@ -170,7 +176,7 @@ function FormForgotSMS({ f7, f7router }) {
                         "input-customs",
                         errors.phone &&
                           touched.phone &&
-                          "is-invalid solid-invalid"
+                          "is-invalid solid-invalid",
                       )}
                       value={values.phone}
                       placeholder="Số điện thoại hoặc Email"
@@ -199,7 +205,7 @@ function FormForgotSMS({ f7, f7router }) {
                     type="submit"
                     className={clsx(
                       "btn-login btn-me",
-                      forgetMutation.isLoading && "loading"
+                      forgetMutation.isLoading && "loading",
                     )}
                   >
                     <span>Nhận mã</span>
