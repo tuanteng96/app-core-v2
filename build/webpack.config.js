@@ -41,6 +41,8 @@ module.exports = {
     devtool: env === 'production' ? 'source-map' : 'eval',
     devServer: {
         hot: true,
+        // Avoid SockJS registering an unload handler blocked by Permissions Policy.
+        transportMode: 'ws',
         open: true,
         compress: true,
         contentBase: '/www/',

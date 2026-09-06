@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { FieldArray, Form, Formik } from "formik";
 import { Col, Row, Sheet } from "framework7-react";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useState } from "react";
 import { BiCheckDouble } from "react-icons/bi";
 import { TiCalendarOutline, TiHeart, TiLocation, TiTime } from "react-icons/ti";
@@ -21,59 +21,70 @@ function PickerConfirmBook({
   serviceNote,
   handleNote,
   AmountPeople,
+  MultipleMembersPrev,
 }) {
   let [MultipleMembers, setMultipleMembers] = useState([]);
   let [isAdvanced, setIsAdvanced] = useState(false);
+  const previousSheetOpened = useRef(false);
 
   useEffect(() => {
+    const justOpened = sheetOpened && !previousSheetOpened.current;
+    previousSheetOpened.current = sheetOpened;
+
+    if (!sheetOpened) return;
+
     if (window?.GlobalConfig?.Admin?.isMultipleMembersBook) {
-      let newMultipleMembers = [];
-      const amountPeople = Number(AmountPeople?.value || 0);
-      const services = Array.isArray(selectedService) ? selectedService : [];
+      if (justOpened && Array.isArray(MultipleMembersPrev) && MultipleMembersPrev.length > 0) {
+        const membersByIndex = new Map();
 
-      newMultipleMembers = Array.from({ length: amountPeople }, (_, index) => {
-        // if (services.length === amountPeople) {
-        //   let sv = services[index];
-        //   return {
-        //     GroupTitle: "Khách " + (index + 1),
-        //     Index: index,
-        //     Items: services
-        //       ? [
-        //           {
-        //             Index: index,
-        //             RootIdS: {
-        //               ...sv,
-        //               label: sv.Title,
-        //               value: sv.ID,
-        //             },
-        //             UserServiceIDs: null,
-        //             Room: null,
-        //           },
-        //         ]
-        //       : [],
-        //   };
-        // }
-        return {
-          GroupTitle: "Khách " + (index + 1),
-          Index: index,
-          Items: services
-            ? services.map((sv) => ({
-                Index: index,
-                RootIdS: sv
-                  ? {
-                      ...sv,
-                      label: sv.Title,
-                      value: sv.ID,
-                    }
-                  : null,
-                UserServiceIDs: null,
-                Room: null,
-              }))
-            : [],
-        };
-      });
+        MultipleMembersPrev.forEach((item) => {
+          const index = Number(item.Index);
 
-      setMultipleMembers(newMultipleMembers);
+          if (!membersByIndex.has(index)) {
+            membersByIndex.set(index, {
+              GroupTitle: "Khách " + (index + 1),
+              Index: index,
+              Items: [],
+            });
+          }
+
+          membersByIndex.get(index).Items.push({ ...item, Index: index });
+        });
+
+        setMultipleMembers(
+          Array.from(membersByIndex.values()).sort((a, b) => a.Index - b.Index),
+        );
+      } else {
+        let newMultipleMembers = [];
+        const amountPeople = Number(AmountPeople?.value || 0);
+        const services = Array.isArray(selectedService) ? selectedService : [];
+
+        newMultipleMembers = Array.from(
+          { length: amountPeople },
+          (_, index) => {
+            return {
+              GroupTitle: "Khách " + (index + 1),
+              Index: index,
+              Items: services
+                ? services.map((sv) => ({
+                    Index: index,
+                    RootIdS: sv
+                      ? {
+                          ...sv,
+                          label: sv.Title,
+                          value: sv.ID,
+                        }
+                      : null,
+                    UserServiceIDs: null,
+                    Room: null,
+                  }))
+                : [],
+            };
+          },
+        );
+
+        setMultipleMembers(newMultipleMembers);
+      }
     }
   }, [sheetOpened, AmountPeople]);
 
@@ -219,7 +230,6 @@ function PickerConfirmBook({
                           placeholder="Chọn số khách"
                           value={AmountPeople}
                           onChange={(value) => {
-                            
                             setParentState({ AmountPeople: value });
                             if (value?.value > 1) {
                               setIsAdvanced(true);

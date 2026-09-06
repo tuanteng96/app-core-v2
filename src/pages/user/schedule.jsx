@@ -149,6 +149,7 @@ export default class extends React.Component {
             label: "1 khách",
             value: 1,
           };
+
           let descSplit = currentBook?.Desc?.split("\n");
           if (descSplit) {
             for (let i of descSplit) {
@@ -168,6 +169,19 @@ export default class extends React.Component {
                 }
               }
             }
+          }
+
+          if (
+            currentBook?.InfoMore?.Clients &&
+            currentBook?.InfoMore?.Clients.length > 0
+          ) {
+            AmountPeople = {
+              label:
+                new Set(currentBook?.InfoMore?.Clients.map((x) => x.Index))
+                  .size + " khách",
+              value: new Set(currentBook?.InfoMore?.Clients.map((x) => x.Index))
+                .size,
+            };
           }
 
           if (currentBook) {
@@ -194,6 +208,7 @@ export default class extends React.Component {
                     }))[0]
                   : "",
               prevBook: currentBook,
+              MultipleMembers: currentBook?.InfoMore?.Clients || [],
             });
           }
 
@@ -738,6 +753,7 @@ export default class extends React.Component {
           </Tabs>
         </div>
         <PickerConfirmBook
+          MultipleMembersPrev={this.state.MultipleMembers}
           sheetOpened={sheetOpened}
           onSheetClosed={this.closeSheet}
           DateTimeBook={DateTimeBook}
