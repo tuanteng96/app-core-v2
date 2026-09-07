@@ -656,6 +656,7 @@ function FormScheduleClass(props) {
             contact: {
               Fullname: member.FullName,
               Phone1: member.MobilePhone,
+              MemberID: member?.ID,
               Address: "",
               Email: "",
               Content: `${member.FullName} / ${
@@ -725,6 +726,7 @@ function FormScheduleClass(props) {
             contact: {
               Fullname: member.FullName,
               Phone1: member.MobilePhone,
+              MemberID: member?.ID,
               Address: "",
               Email: "",
               Content: `${member.FullName} / ${

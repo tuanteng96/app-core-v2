@@ -209,6 +209,7 @@ export default class extends React.Component {
                         StockID: item.Stock?.ID,
                         Fullname: member.FullName,
                         Phone1: member.MobilePhone,
+                        MemberID: member?.ID,
                         Address: "",
                         Email: "",
                         Content: `${member.FullName} / ${
@@ -383,6 +384,7 @@ export default class extends React.Component {
                         StockID: item.Stock?.ID,
                         Fullname: member.FullName,
                         Phone1: member.MobilePhone,
+                        MemberID: member?.ID,
                         Address: "",
                         Email: "",
                         Content: `${member.FullName} / ${
