@@ -53,11 +53,18 @@ export default class extends React.Component {
     this.setState({ loading: true });
     UserService.getVoucher(memberid)
       .then((response) => {
+        
         if (response.data.data) {
           const { danh_sach, tot_nhat, contactMiniGame } = response.data.data;
           this.setState({
             VoucherAll: danh_sach
-              ? danh_sach.filter((x) => x?.Voucher?.VoucherMeta?.Perc !== 0)
+              ? danh_sach.filter(
+                  (x) =>
+                    !(
+                      x?.Voucher?.VoucherMeta?.Perc > 0 &&
+                      x?.Voucher?.VoucherMeta?.MemberID > 0
+                    ),
+                )
               : [],
             VoucherGood: tot_nhat,
             contactMiniGame: contactMiniGame
@@ -85,7 +92,7 @@ export default class extends React.Component {
 
   render() {
     const { VoucherAll, loading, copied, contactMiniGame } = this.state;
-    
+
     return (
       <Page name="voucher" ptr onPtrRefresh={this.loadMore.bind(this)}>
         <Navbar>
@@ -362,7 +369,6 @@ export default class extends React.Component {
                                         <div className="item-sub__box">
                                           <h5>Bắt đầu - Kết thúc</h5>
                                           <div className="price">
-                                            
                                             {item?.ngay === null
                                               ? "Không giới hạn"
                                               : `${moment(
