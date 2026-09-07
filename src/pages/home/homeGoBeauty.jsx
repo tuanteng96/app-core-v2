@@ -265,14 +265,22 @@ export default class extends React.Component {
             }}
           >
             <div className="top-content">
-              <div className="location" onClick={() => this.handleStock()}>
+              <div
+                className="location"
+                onClick={() =>
+                  !window?.GlobalConfig?.APP?.khong_thay_doi_cs &&
+                  this.handleStock()
+                }
+              >
                 <FaMapMarkerAlt />
                 <div className="location-name">
                   {stockName && stockName ? stockName : "Bạn đang ở ?"}
                 </div>
-                <div className="down">
-                  <FaChevronDown />
-                </div>
+                {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
+                  <div className="down">
+                    <FaChevronDown />
+                  </div>
+                )}
               </div>
               <div className="menu">
                 <CartToolBar />

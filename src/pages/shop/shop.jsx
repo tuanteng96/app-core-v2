@@ -1,63 +1,63 @@
-import React from 'react'
-import { Page, Link, Toolbar, Navbar } from 'framework7-react'
-import AdvDataService from '../../service/adv.service'
-import NotificationIcon from '../../components/NotificationIcon'
-import ToolBarBottom from '../../components/ToolBarBottom'
-import SelectStock from '../../components/SelectStock'
-import ProductItemCategory from './components/Product/ProductItemCategory'
-import SkeletonItemCategory from './components/Product/SkeletonItemCategory'
-import CartToolBar from '../../components/CartToolBar'
+import React from "react";
+import { Page, Link, Toolbar, Navbar } from "framework7-react";
+import AdvDataService from "../../service/adv.service";
+import NotificationIcon from "../../components/NotificationIcon";
+import ToolBarBottom from "../../components/ToolBarBottom";
+import SelectStock from "../../components/SelectStock";
+import ProductItemCategory from "./components/Product/ProductItemCategory";
+import SkeletonItemCategory from "./components/Product/SkeletonItemCategory";
+import CartToolBar from "../../components/CartToolBar";
 
 export default class extends React.Component {
   constructor() {
-    super()
+    super();
     this.state = {
       arrCateAdv: [],
       isLoading: true,
       isOpenStock: false,
       showPreloader: false,
       isUI: window?.GlobalConfig?.APP?.Prod?.AppMuaHang || 0,
-    }
+    };
   }
 
   componentDidMount() {
-    this.getMenuShop()
+    this.getMenuShop();
   }
 
   getMenuShop = () => {
     AdvDataService.getMenuShop()
       .then((response) => {
-        const arrCateAdv = response.data.data
+        const arrCateAdv = response.data.data;
         this.setState({
           arrCateAdv: arrCateAdv,
           isLoading: false,
-        })
+        });
       })
       .catch((e) => {
-        console.log(e)
-      })
-  }
+        console.log(e);
+      });
+  };
 
   openStock = () => {
     this.setState({
       isOpenStock: !this.state.isOpenStock,
-    })
-  }
+    });
+  };
 
   loadRefresh(done) {
     setTimeout(() => {
       this.$f7.views.main.router.navigate(this.$f7.views.main.router.url, {
         reloadCurrent: true,
-      })
+      });
       this.setState({
         showPreloader: true,
-      })
-      done()
-    }, 600)
+      });
+      done();
+    }, 600);
   }
 
   render() {
-    const { arrCateAdv, isLoading, isUI } = this.state
+    const { arrCateAdv, isLoading, isUI } = this.state;
     return (
       <Page
         name="shop"
@@ -69,9 +69,11 @@ export default class extends React.Component {
         <Navbar>
           <div className="page-navbar">
             <div className="page-navbar__back">
-              <Link onClick={() => this.openStock()}>
-                <i className="las la-map-marked-alt"></i>
-              </Link>
+              {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
+                <Link onClick={() => this.openStock()}>
+                  <i className="las la-map-marked-alt"></i>
+                </Link>
+              )}
             </div>
             <div className="page-navbar__title">
               <span className="title">Mua hàng</span>
@@ -112,6 +114,6 @@ export default class extends React.Component {
         </Toolbar>
         <SelectStock isOpenStock={this.state.isOpenStock} />
       </Page>
-    )
+    );
   }
 }

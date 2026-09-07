@@ -215,9 +215,11 @@ export default class extends React.Component {
         <Navbar>
           <div className="page-navbar">
             <div className="page-navbar__back">
-              <Link onClick={() => this.openStock()}>
-                <i className="las la-map-marked-alt"></i>
-              </Link>
+              {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
+                <Link onClick={() => this.openStock()}>
+                  <i className="las la-map-marked-alt"></i>
+                </Link>
+              )}
             </div>
             <div className="page-navbar__title">
               <span className="title">Thẻ dịch vụ ({countSv})</span>

@@ -4,10 +4,8 @@ import {
   formatPriceVietnamese,
   formatDateSv,
   formatDateNotYYYY,
-  checkAvt2,
 } from "../constants/format";
 import { Popover, Link } from "framework7-react";
-import NoProduct from "../assets/images/no-product.png";
 import { toAbsoluteUrl } from "../constants/assetPath";
 
 export default class ItemCardService extends React.Component {
@@ -16,14 +14,14 @@ export default class ItemCardService extends React.Component {
   };
   render() {
     const { item } = this.props;
-    
+
     return (
       <div className="cardservice-item__service">
         <div
           className="cardservice-item__service-img"
           onClick={() => {
             this.$f7.view.main.router.navigate(
-              `/shop/detail/${item.Services[0].ProdID}/?original=${item.Product.ID}&CateId=${item.Product.Type}`
+              `/shop/detail/${item.Services[0].ProdID}/?original=${item.Product.ID}&CateId=${item.Product.Type}`,
             );
           }}
         >
@@ -34,7 +32,7 @@ export default class ItemCardService extends React.Component {
               className="w-100"
               src={toAbsoluteUrl("/Upload/image/" + item.Product.Thumbnail)}
               onError={(e) => {
-                e.target.src = NoProduct;
+                e.target.src = toAbsoluteUrl("/app2021/images/no-product.png");
               }}
             />
           )}
@@ -64,7 +62,7 @@ export default class ItemCardService extends React.Component {
                 item.Services.some((x) =>
                   window?.GlobalConfig?.APP?.Services?.isEndDate
                     ? x.Status
-                    : true
+                    : true,
                 ) && (
                   <li>
                     <span>Hạn sử dụng : </span>
@@ -103,7 +101,10 @@ export default class ItemCardService extends React.Component {
                   sub.Staffs.map((user, x) => (
                     <Link noLinkClass className="link-avatar">
                       <span key={x} className="avatar">
-                        <img src={toAbsoluteUrl("/app2021/images/avatar-null.png")} alt={user.FullName} />
+                        <img
+                          src={toAbsoluteUrl("/app2021/images/avatar-null.png")}
+                          alt={user.FullName}
+                        />
                       </span>
                     </Link>
                   ))}

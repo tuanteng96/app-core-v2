@@ -591,189 +591,196 @@ export default class ScheduleSpa extends React.Component {
     return (
       <div className="page-schedule__box">
         <div className="pt-8px"></div>
-        <div className="page-schedule__location">
-          <h5>1. Chọn cơ sở đặt lịch</h5>
-          <div className="page-schedule__location-list">
-            <Row>
-              {isLoadingStock && <SkeletonStock />}
-              {!isLoadingStock && (
-                <>
-                  {window?.GlobalConfig?.APP?.ByProvince && (
-                    <>
-                      <div className="mb-8px">
-                        {DateTimeBook.nameStock ? (
-                          <div>
-                            Bạn đang đặt lịch tại
-                            <span className="pl-6px text-app2 fw-600">
-                              {DateTimeBook.nameStock || ""}
-                            </span>
-                          </div>
-                        ) : (
-                          "Bạn chưa chọn cơ sở đặt lịch."
-                        )}
-
-                        <div
-                          className="text-primary mt-2px text-underline"
-                          onClick={() =>
-                            this.setState({
-                              visible: true,
-                            })
-                          }
-                        >
-                          {DateTimeBook.nameStock
-                            ? "Thay đổi cơ sở ?"
-                            : "Chọn cơ sở ?"}
-                        </div>
-                      </div>
-                      <StocksProvincesFilter
-                        isOpen={visible}
-                        onClose={() => this.setState({ visible: false })}
-                        Stocks={arrStock}
-                        onChange={(val) => this.handleStock(val)}
-                        StockActive={
-                          DateTimeBook.stock && Number(DateTimeBook.stock)
-                        }
-                      />
-                    </>
-                  )}
-                  {!window?.GlobalConfig?.APP?.ByProvince && (
-                    <>
-                      {arrStock &&
-                        arrStock.length <= 4 &&
-                        arrStock.map((item, index) => (
-                          <Col
-                            width={arrStock.length > 1 ? "50" : "100"}
-                            key={index}
-                          >
-                            <div className="location">
-                              <div
-                                className="location-item"
-                                onClick={() => this.handleStock(item)}
-                              >
-                                <input
-                                  id={"location-" + item.ID}
-                                  type="radio"
-                                  name="checklocation"
-                                  value={item.ID}
-                                  checked={
-                                    parseInt(
-                                      DateTimeBook.stock && DateTimeBook.stock,
-                                    ) === item.ID
-                                  }
-                                  readOnly
-                                />
-                                <label htmlFor={"location-" + item.ID}>
-                                  {item.Title}
-                                </label>
-                                <div className="icon">
-                                  <img src={IconLocation} alt="Location" />
-                                </div>
-                              </div>
+        {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
+          <div className="page-schedule__location">
+            <h5>1. Chọn cơ sở đặt lịch</h5>
+            <div className="page-schedule__location-list">
+              <Row>
+                {isLoadingStock && <SkeletonStock />}
+                {!isLoadingStock && (
+                  <>
+                    {window?.GlobalConfig?.APP?.ByProvince && (
+                      <>
+                        <div className="mb-8px">
+                          {DateTimeBook.nameStock ? (
+                            <div>
+                              Bạn đang đặt lịch tại
+                              <span className="pl-6px text-app2 fw-600">
+                                {DateTimeBook.nameStock || ""}
+                              </span>
                             </div>
-                          </Col>
-                        ))}
-                      {arrStock && arrStock.length > 4 && (
-                        <Col width="100">
+                          ) : (
+                            "Bạn chưa chọn cơ sở đặt lịch."
+                          )}
+
                           <div
-                            style={{
-                              marginBottom: "10px",
-                            }}
-                            onClick={() => this.setState({ openStock: true })}
-                          >
-                            <Select
-                              isDisabled
-                              options={arrStock}
-                              className="select-control"
-                              classNamePrefix="select"
-                              placeholder="Chọn cơ sở"
-                              noOptionsMessage={() => "Không có dữ liệu"}
-                              value={
-                                DateTimeBook?.stock
-                                  ? arrStock.filter(
-                                      (x) =>
-                                        parseInt(
-                                          DateTimeBook.stock &&
-                                            DateTimeBook.stock,
-                                        ) === x.ID,
-                                    )[0]
-                                  : ""
-                              }
-                              onChange={(val) => this.handleStock(val)}
-                              menuPosition="fixed"
-                              styles={{
-                                menuPortal: (base) => ({
-                                  ...base,
-                                  zIndex: 9999,
-                                }),
-                              }}
-                              menuPortalTarget={document.body}
-                              menuPlacement="top"
-                            />
-                          </div>
-                          <Actions
-                            className="action-stock"
-                            opened={openStock}
-                            onActionsClosed={() =>
-                              this.setState({ openStock: false })
+                            className="text-primary mt-2px text-underline"
+                            onClick={() =>
+                              this.setState({
+                                visible: true,
+                              })
                             }
                           >
-                            <ActionsGroup>
-                              <div className="action-stock__list">
-                                {arrStock &&
-                                  arrStock.map((item) => (
-                                    <div
-                                      className={
-                                        "action-stock__list-name " +
-                                        (parseInt(
-                                          DateTimeBook.stock &&
-                                            DateTimeBook.stock,
-                                        ) === item.ID
-                                          ? "currentStock"
-                                          : "")
-                                      }
-                                      key={item.ID}
-                                    >
-                                      <input
-                                        name="ValueStock"
-                                        type="radio"
-                                        value={item.ID}
-                                        title={item.Title}
-                                        id={"stock" + item.ID}
-                                        checked={
+                            {DateTimeBook.nameStock
+                              ? "Thay đổi cơ sở ?"
+                              : "Chọn cơ sở ?"}
+                          </div>
+                        </div>
+                        <StocksProvincesFilter
+                          isOpen={visible}
+                          onClose={() => this.setState({ visible: false })}
+                          Stocks={arrStock}
+                          onChange={(val) => this.handleStock(val)}
+                          StockActive={
+                            DateTimeBook.stock && Number(DateTimeBook.stock)
+                          }
+                        />
+                      </>
+                    )}
+                    {!window?.GlobalConfig?.APP?.ByProvince && (
+                      <>
+                        {arrStock &&
+                          arrStock.length <= 4 &&
+                          arrStock.map((item, index) => (
+                            <Col
+                              width={arrStock.length > 1 ? "50" : "100"}
+                              key={index}
+                            >
+                              <div className="location">
+                                <div
+                                  className="location-item"
+                                  onClick={() => this.handleStock(item)}
+                                >
+                                  <input
+                                    id={"location-" + item.ID}
+                                    type="radio"
+                                    name="checklocation"
+                                    value={item.ID}
+                                    checked={
+                                      parseInt(
+                                        DateTimeBook.stock &&
+                                          DateTimeBook.stock,
+                                      ) === item.ID
+                                    }
+                                    readOnly
+                                  />
+                                  <label htmlFor={"location-" + item.ID}>
+                                    {item.Title}
+                                  </label>
+                                  <div className="icon">
+                                    <img src={IconLocation} alt="Location" />
+                                  </div>
+                                </div>
+                              </div>
+                            </Col>
+                          ))}
+                        {arrStock && arrStock.length > 4 && (
+                          <Col width="100">
+                            <div
+                              style={{
+                                marginBottom: "10px",
+                              }}
+                              onClick={() => this.setState({ openStock: true })}
+                            >
+                              <Select
+                                isDisabled
+                                options={arrStock}
+                                className="select-control"
+                                classNamePrefix="select"
+                                placeholder="Chọn cơ sở"
+                                noOptionsMessage={() => "Không có dữ liệu"}
+                                value={
+                                  DateTimeBook?.stock
+                                    ? arrStock.filter(
+                                        (x) =>
                                           parseInt(
                                             DateTimeBook.stock &&
                                               DateTimeBook.stock,
+                                          ) === x.ID,
+                                      )[0]
+                                    : ""
+                                }
+                                onChange={(val) => this.handleStock(val)}
+                                menuPosition="fixed"
+                                styles={{
+                                  menuPortal: (base) => ({
+                                    ...base,
+                                    zIndex: 9999,
+                                  }),
+                                }}
+                                menuPortalTarget={document.body}
+                                menuPlacement="top"
+                              />
+                            </div>
+                            <Actions
+                              className="action-stock"
+                              opened={openStock}
+                              onActionsClosed={() =>
+                                this.setState({ openStock: false })
+                              }
+                            >
+                              <ActionsGroup>
+                                <div className="action-stock__list">
+                                  {arrStock &&
+                                    arrStock.map((item) => (
+                                      <div
+                                        className={
+                                          "action-stock__list-name " +
+                                          (parseInt(
+                                            DateTimeBook.stock &&
+                                              DateTimeBook.stock,
                                           ) === item.ID
+                                            ? "currentStock"
+                                            : "")
                                         }
-                                        onChange={(e) => {
-                                          this.handleStock(item);
-                                          this.setState({ openStock: false });
-                                        }}
-                                      />
-                                      <label htmlFor={"stock" + item.ID}>
-                                        {item.Title}{" "}
-                                        <i className="las la-check"></i>
-                                      </label>
-                                    </div>
-                                  ))}
-                              </div>
-                            </ActionsGroup>
-                            <ActionsGroup>
-                              <ActionsButton color="red">Đóng</ActionsButton>
-                            </ActionsGroup>
-                          </Actions>
-                        </Col>
-                      )}
-                    </>
-                  )}
-                </>
-              )}
-            </Row>
+                                        key={item.ID}
+                                      >
+                                        <input
+                                          name="ValueStock"
+                                          type="radio"
+                                          value={item.ID}
+                                          title={item.Title}
+                                          id={"stock" + item.ID}
+                                          checked={
+                                            parseInt(
+                                              DateTimeBook.stock &&
+                                                DateTimeBook.stock,
+                                            ) === item.ID
+                                          }
+                                          onChange={(e) => {
+                                            this.handleStock(item);
+                                            this.setState({ openStock: false });
+                                          }}
+                                        />
+                                        <label htmlFor={"stock" + item.ID}>
+                                          {item.Title}{" "}
+                                          <i className="las la-check"></i>
+                                        </label>
+                                      </div>
+                                    ))}
+                                </div>
+                              </ActionsGroup>
+                              <ActionsGroup>
+                                <ActionsButton color="red">Đóng</ActionsButton>
+                              </ActionsGroup>
+                            </Actions>
+                          </Col>
+                        )}
+                      </>
+                    )}
+                  </>
+                )}
+              </Row>
+            </div>
           </div>
-        </div>
+        )}
+
         <div className="page-schedule__time">
-          <h5>2. Chọn thời gian</h5>
-          <div className="page-schedule__date mb-15px">
+          {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
+            <h5>2. Chọn thời gian</h5>
+          )}
+
+          <div className={clsx("page-schedule__date mb-15px", window?.GlobalConfig?.APP?.khong_thay_doi_cs && "pt-0")}>
             <Row>
               {ListChoose &&
                 ListChoose.map((item, index) => (
