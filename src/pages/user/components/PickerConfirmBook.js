@@ -34,7 +34,11 @@ function PickerConfirmBook({
     if (!sheetOpened) return;
 
     if (window?.GlobalConfig?.Admin?.isMultipleMembersBook) {
-      if (justOpened && Array.isArray(MultipleMembersPrev) && MultipleMembersPrev.length > 0) {
+      if (
+        justOpened &&
+        Array.isArray(MultipleMembersPrev) &&
+        MultipleMembersPrev.length > 0
+      ) {
         const membersByIndex = new Map();
 
         MultipleMembersPrev.forEach((item) => {
@@ -95,6 +99,8 @@ function PickerConfirmBook({
       setIsAdvanced(false);
     }
   }, [sheetOpened]);
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   return (
     <Sheet
@@ -231,10 +237,14 @@ function PickerConfirmBook({
                           value={AmountPeople}
                           onChange={(value) => {
                             setParentState({ AmountPeople: value });
-                            if (value?.value > 1) {
-                              setIsAdvanced(true);
-                            } else {
-                              setIsAdvanced(false);
+                            if (
+                              window?.GlobalConfig?.Admin?.isMultipleMembersBook
+                            ) {
+                              if (value?.value > 1) {
+                                setIsAdvanced(true);
+                              } else {
+                                setIsAdvanced(false);
+                              }
                             }
                           }}
                           blurInputOnSelect={true}
@@ -247,6 +257,9 @@ function PickerConfirmBook({
                           //     zIndex: 9999999,
                           //   }),
                           // }}
+                          autoFocus={false}
+                          openMenuOnFocus={!isMobile}
+                          focusInputOnMenuOpen={!isMobile}
                         />
                       </div>
                     )}
@@ -372,7 +385,7 @@ function PickerConfirmBook({
                                     {members.Items &&
                                       members.Items.map((member, i) => (
                                         <div key={i}>
-                                          <div className="d--f jc--sb ai--e mb-6px">
+                                          <div className="d--f jc--sb ai--e">
                                             <div
                                               className="d--f ai--c ai--e fw-500"
                                               style={{
@@ -434,41 +447,44 @@ function PickerConfirmBook({
                                               </div>
                                             )}
                                           </div>
-                                          <div>
-                                            <Select
-                                              //isSearchable
-                                              isClearable
-                                              classNamePrefix="select"
-                                              options={options}
-                                              // isOptionDisabled={(option) =>
-                                              //   option.isDisabled
-                                              // }
-                                              isMulti
-                                              placeholder="Chọn nhân viên"
-                                              value={member.UserServiceIDs}
-                                              onChange={(value) =>
-                                                setFieldValue(
-                                                  `MultipleMembers[${index}].Items[${i}].UserServiceIDs`,
-                                                  value,
-                                                )
-                                              }
-                                              components={{
-                                                Option: CustomOption,
-                                              }}
-                                              blurInputOnSelect={true}
-                                              noOptionsMessage={() =>
-                                                "Không có nhân viên."
-                                              }
-                                              // menuPortalTarget={document.body}
-                                              // menuPosition="fixed"
-                                              // styles={{
-                                              //   menuPortal: (base) => ({
-                                              //     ...base,
-                                              //     zIndex: 9999999,
-                                              //   }),
-                                              // }}
-                                            />
-                                          </div>
+                                          {window.GlobalConfig?.Admin
+                                            ?.dat_lich_nhan_vien === 1 && (
+                                            <div className="mt-6px">
+                                              <Select
+                                                //isSearchable
+                                                isClearable
+                                                classNamePrefix="select"
+                                                options={options}
+                                                // isOptionDisabled={(option) =>
+                                                //   option.isDisabled
+                                                // }
+                                                isMulti
+                                                placeholder="Chọn nhân viên"
+                                                value={member.UserServiceIDs}
+                                                onChange={(value) =>
+                                                  setFieldValue(
+                                                    `MultipleMembers[${index}].Items[${i}].UserServiceIDs`,
+                                                    value,
+                                                  )
+                                                }
+                                                components={{
+                                                  Option: CustomOption,
+                                                }}
+                                                blurInputOnSelect={true}
+                                                noOptionsMessage={() =>
+                                                  "Không có nhân viên."
+                                                }
+                                                // menuPortalTarget={document.body}
+                                                // menuPosition="fixed"
+                                                // styles={{
+                                                //   menuPortal: (base) => ({
+                                                //     ...base,
+                                                //     zIndex: 9999999,
+                                                //   }),
+                                                // }}
+                                              />
+                                            </div>
+                                          )}
                                         </div>
                                       ))}
                                   </div>

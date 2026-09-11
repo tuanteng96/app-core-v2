@@ -1015,3 +1015,8 @@ $size: 150px;
         color: var(--ezs-color) !important;
     }
 }
+
+body .select__menu .select__option.select__option--is-focused:not(.select__option--is-selected) {
+    background: #fff;
+    color: #333;
+}
