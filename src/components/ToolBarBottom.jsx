@@ -361,7 +361,14 @@ export default class ToolBarCustom extends React.Component {
   menuToolbar = () => {
     const TYPE = checkRole();
     const { initialValues, show, btnLoading } = this.state;
-
+    console.log(
+      "lop_hoc_pt_only",
+      window?.GlobalConfig?.Admin?.lop_hoc_pt_only,
+    );
+    console.log(
+      "lop_hoc_pt_only_checkin",
+      window?.GlobalConfig?.Admin?.lop_hoc_pt_only_checkin,
+    );
     switch (TYPE) {
       case "STAFF":
         return (
@@ -617,76 +624,98 @@ export default class ToolBarCustom extends React.Component {
                   </Link>
                 ) : (
                   <>
-                    <Link
-                      popoverOpen=".popover-book"
-                      noLinkClass
-                      className="page-toolbar-bottom__link active"
-                    >
-                      <div className="page-toolbar-bottom__link-inner">
-                        <img src={iconBook} alt="Đặt lịch" />
-                      </div>
-                    </Link>
-                    <Popover
-                      className="popover-book"
-                      style={{
-                        width: "200px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          padding: "5px 0",
-                          textAlign: "center",
-                        }}
+                    {window?.GlobalConfig?.Admin?.lop_hoc_pt_only &&
+                    !window?.GlobalConfig?.Admin?.lop_hoc_pt_only_checkin ? (
+                      <Link
+                        noLinkClass
+                        onClick={() => this.onBookClass()}
+                        className="page-toolbar-bottom__link active"
                       >
-                        {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
-                          <Link
-                            noLinkClass
-                            popoverClose
-                            href="/schedule/"
-                            style={{
-                              borderBottom: "1px solid #e8e8e8",
-                              padding: "12px 16px",
-                              color: "#000",
-                              fontSize: "15px",
-                            }}
-                          >
-                            Đặt lịch dịch vụ
-                          </Link>
-                        )}
-
-                        <Link
-                          onClick={() => this.onBookClass()}
-                          noLinkClass
-                          popoverClose
+                        <div className="page-toolbar-bottom__link-inner">
+                          <img src={iconBook} alt="Đặt lịch" />
+                        </div>
+                        <div
+                          className="svg-toolbar"
                           style={{
-                            padding: "12px 16px",
-                            color: "#000",
-                            fontSize: "15px",
+                            height: "24px",
+                          }}
+                        ></div>
+                        <div className="label-toolbar">Đặt lịch</div>
+                      </Link>
+                    ) : (
+                      <>
+                        <Link
+                          popoverOpen=".popover-book"
+                          noLinkClass
+                          className="page-toolbar-bottom__link active"
+                        >
+                          <div className="page-toolbar-bottom__link-inner">
+                            <img src={iconBook} alt="Đặt lịch" />
+                          </div>
+                        </Link>
+                        <Popover
+                          className="popover-book"
+                          style={{
+                            width: "200px",
                           }}
                         >
-                          Đặt lịch theo lớp
-                        </Link>
-
-                        {window?.GlobalConfig?.Admin
-                          ?.lop_hoc_pt_only_checkin && (
-                          <Link
-                            onClick={() => this.onCheckInClass()}
-                            noLinkClass
-                            popoverClose
+                          <div
                             style={{
-                              padding: "12px 16px",
-                              color: "#000",
-                              fontSize: "15px",
-                              borderTop: "1px solid #e8e8e8",
+                              display: "flex",
+                              flexDirection: "column",
+                              padding: "5px 0",
+                              textAlign: "center",
                             }}
                           >
-                            Check In
-                          </Link>
-                        )}
-                      </div>
-                    </Popover>
+                            {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
+                              <Link
+                                noLinkClass
+                                popoverClose
+                                href="/schedule/"
+                                style={{
+                                  borderBottom: "1px solid #e8e8e8",
+                                  padding: "12px 16px",
+                                  color: "#000",
+                                  fontSize: "15px",
+                                }}
+                              >
+                                Đặt lịch dịch vụ
+                              </Link>
+                            )}
+
+                            <Link
+                              onClick={() => this.onBookClass()}
+                              noLinkClass
+                              popoverClose
+                              style={{
+                                padding: "12px 16px",
+                                color: "#000",
+                                fontSize: "15px",
+                              }}
+                            >
+                              Đặt lịch theo lớp
+                            </Link>
+
+                            {window?.GlobalConfig?.Admin
+                              ?.lop_hoc_pt_only_checkin && (
+                              <Link
+                                onClick={() => this.onCheckInClass()}
+                                noLinkClass
+                                popoverClose
+                                style={{
+                                  padding: "12px 16px",
+                                  color: "#000",
+                                  fontSize: "15px",
+                                  borderTop: "1px solid #e8e8e8",
+                                }}
+                              >
+                                Check In
+                              </Link>
+                            )}
+                          </div>
+                        </Popover>
+                      </>
+                    )}
                   </>
                 )}
               </>
@@ -947,81 +976,103 @@ export default class ToolBarCustom extends React.Component {
                   </Link>
                 ) : (
                   <>
-                    <Link
-                      popoverOpen=".popover-book"
-                      noLinkClass
-                      className="page-toolbar-bottom__link active"
-                    >
-                      <div className="page-toolbar-bottom__link-inner">
-                        <img src={iconBook} alt="Đặt lịch" />
-                      </div>
-                      <div
-                        className="svg-toolbar"
-                        style={{
-                          height: "24px",
-                        }}
-                      ></div>
-                      <div className="label-toolbar">Đặt lịch</div>
-                    </Link>
-                    <Popover
-                      className="popover-book"
-                      style={{
-                        width: "200px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          padding: "5px 0",
-                          textAlign: "center",
-                        }}
+                    {window?.GlobalConfig?.Admin?.lop_hoc_pt_only &&
+                    !window?.GlobalConfig?.Admin?.lop_hoc_pt_only_checkin ? (
+                      <Link
+                        noLinkClass
+                        href="/login/"
+                        className="page-toolbar-bottom__link active"
                       >
-                        {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
-                          <Link
-                            noLinkClass
-                            popoverClose
-                            href="/schedule/"
-                            style={{
-                              borderBottom: "1px solid #e8e8e8",
-                              padding: "12px 16px",
-                              color: "#000",
-                              fontSize: "15px",
-                            }}
-                          >
-                            Đặt lịch dịch vụ
-                          </Link>
-                        )}
-                        <Link
-                          noLinkClass
-                          popoverClose
-                          href="/login/"
+                        <div className="page-toolbar-bottom__link-inner">
+                          <img src={iconBook} alt="Đặt lịch" />
+                        </div>
+                        <div
+                          className="svg-toolbar"
                           style={{
-                            padding: "12px 16px",
-                            color: "#000",
-                            fontSize: "15px",
+                            height: "24px",
+                          }}
+                        ></div>
+                        <div className="label-toolbar">Đặt lịch</div>
+                      </Link>
+                    ) : (
+                      <>
+                        <Link
+                          popoverOpen=".popover-book"
+                          noLinkClass
+                          className="page-toolbar-bottom__link active"
+                        >
+                          <div className="page-toolbar-bottom__link-inner">
+                            <img src={iconBook} alt="Đặt lịch" />
+                          </div>
+                          <div
+                            className="svg-toolbar"
+                            style={{
+                              height: "24px",
+                            }}
+                          ></div>
+                          <div className="label-toolbar">Đặt lịch</div>
+                        </Link>
+                        <Popover
+                          className="popover-book"
+                          style={{
+                            width: "200px",
                           }}
                         >
-                          Đặt lịch theo lớp
-                        </Link>
-                        {window?.GlobalConfig?.Admin
-                          ?.lop_hoc_pt_only_checkin && (
-                          <Link
-                            noLinkClass
-                            popoverClose
-                            href="/login/"
+                          <div
                             style={{
-                              padding: "12px 16px",
-                              color: "#000",
-                              fontSize: "15px",
-                              borderTop: "1px solid #e8e8e8",
+                              display: "flex",
+                              flexDirection: "column",
+                              padding: "5px 0",
+                              textAlign: "center",
                             }}
                           >
-                            Check In
-                          </Link>
-                        )}
-                      </div>
-                    </Popover>
+                            {!window?.GlobalConfig?.Admin?.lop_hoc_pt_only && (
+                              <Link
+                                noLinkClass
+                                popoverClose
+                                href="/schedule/"
+                                style={{
+                                  borderBottom: "1px solid #e8e8e8",
+                                  padding: "12px 16px",
+                                  color: "#000",
+                                  fontSize: "15px",
+                                }}
+                              >
+                                Đặt lịch dịch vụ
+                              </Link>
+                            )}
+                            <Link
+                              noLinkClass
+                              popoverClose
+                              href="/login/"
+                              style={{
+                                padding: "12px 16px",
+                                color: "#000",
+                                fontSize: "15px",
+                              }}
+                            >
+                              Đặt lịch theo lớp
+                            </Link>
+                            {window?.GlobalConfig?.Admin
+                              ?.lop_hoc_pt_only_checkin && (
+                              <Link
+                                noLinkClass
+                                popoverClose
+                                href="/login/"
+                                style={{
+                                  padding: "12px 16px",
+                                  color: "#000",
+                                  fontSize: "15px",
+                                  borderTop: "1px solid #e8e8e8",
+                                }}
+                              >
+                                Check In
+                              </Link>
+                            )}
+                          </div>
+                        </Popover>
+                      </>
+                    )}
                   </>
                 )}
               </>
