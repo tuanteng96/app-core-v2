@@ -548,7 +548,11 @@ export default class extends React.Component {
               )}
 
               <Link
-                href="/manage-schedules/"
+                href={
+                  window?.GlobalConfig?.Admin?.lop_hoc_pt_only
+                    ? "/schedule-os-list/"
+                    : "/manage-schedules/"
+                }
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black"
               >

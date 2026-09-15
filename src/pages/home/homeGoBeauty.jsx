@@ -523,7 +523,11 @@ export default class extends React.Component {
                   border: "1px solid #fff1f2",
                   padding: "12px 5px",
                 }}
-                href="/manage-schedules/"
+                href={
+                  window?.GlobalConfig?.Admin?.lop_hoc_pt_only
+                    ? "/schedule-os-list/"
+                    : "/manage-schedules/"
+                }
               >
                 <div
                   className="mb-12px d--f ai--c jc--c"

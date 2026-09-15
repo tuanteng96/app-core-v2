@@ -361,14 +361,7 @@ export default class ToolBarCustom extends React.Component {
   menuToolbar = () => {
     const TYPE = checkRole();
     const { initialValues, show, btnLoading } = this.state;
-    console.log(
-      "lop_hoc_pt_only",
-      window?.GlobalConfig?.Admin?.lop_hoc_pt_only,
-    );
-    console.log(
-      "lop_hoc_pt_only_checkin",
-      window?.GlobalConfig?.Admin?.lop_hoc_pt_only_checkin,
-    );
+
     switch (TYPE) {
       case "STAFF":
         return (
@@ -747,7 +740,11 @@ export default class ToolBarCustom extends React.Component {
                 {window.DOMAIN_GOBEAUTY ? (
                   <Link
                     noLinkClass
-                    href="/manage-schedules/"
+                    href={
+                      window?.GlobalConfig?.Admin?.lop_hoc_pt_only
+                        ? /schedule-os-list/
+                        : "/manage-schedules/"
+                    }
                     className="page-toolbar-bottom__link js-toolbar-link"
                   >
                     <svg
