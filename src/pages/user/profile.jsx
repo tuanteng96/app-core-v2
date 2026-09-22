@@ -8,6 +8,7 @@ import { REMOVE_BADGE, SEND_TOKEN_FIREBASE } from "../../constants/prom21";
 import { iOS } from "../../constants/helpers";
 import clsx from "clsx";
 import { emitCartRefetch, emitCartReset } from "../../contexts/CartContext";
+import staffService from "../../service/staff.service";
 
 export default class extends React.Component {
   constructor() {
@@ -195,6 +196,34 @@ export default class extends React.Component {
     }
   };
 
+  getUserOTP = () => {
+    if (getUser()) {
+      let { ID } = getUser();
+      f7.dialog.confirm("Xác nhận lấy mã OTP định danh của bạn ?", () => {
+        f7.dialog.confirm("Đang thực hiện ...");
+        let obj = {
+          TranOTP: {
+            MemberID: ID,
+            IsNoti: true,
+            IsZALOZNS: false,
+            IsSMS: false,
+          },
+          viewCode: true,
+        };
+        staffService.sendOTPAdmin(obj).then((rs) => {
+          f7.dialog.close();
+          if (rs?.data?.error) {
+            f7.dialog.alert(rs?.data?.error);
+          } else {
+            f7.dialog.alert(
+              `Mã OTP định danh của bạn là ${rs?.data?.result?.SecureCode}`,
+            );
+          }
+        });
+      });
+    }
+  };
+
   loadRefresh(done) {
     this.$f7.views.main.router.navigate(this.$f7.views.main.router.url, {
       reloadCurrent: true,
@@ -207,6 +236,11 @@ export default class extends React.Component {
 
   render() {
     const { memberInfo, isLoading } = this.state;
+
+    const showOTP = !!window?.GlobalConfig?.Admin?.TransactionOTP;
+    const showRating =
+      !window?.GlobalConfig?.APP?.isSell &&
+      !window?.GlobalConfig?.Admin?.Feedbackpro;
 
     return (
       <Page
@@ -313,50 +347,63 @@ export default class extends React.Component {
             </div>
             <div
               className="bg-white p-15px mt-8px"
-              style={{
-                borderRadius: "8px",
-              }}
+              style={{ borderRadius: "8px" }}
             >
               <Link
                 href="/barcode/"
                 noLinkClass
                 className={clsx(
                   "d--f jc--sb ai--c position-relative text-black",
-                  !window?.GlobalConfig?.APP?.isSell &&
-                    !window?.GlobalConfig?.Admin?.Feedbackpro &&
-                    "border-bottom pb-12px mb-12px",
+                  (showOTP || showRating) && "border-bottom pb-12px mb-12px",
                 )}
               >
                 <div>QR định danh</div>
+
                 <div
                   className="d--f ai--c"
-                  style={{
-                    fontSize: "18px",
-                    color: "#999",
-                  }}
+                  style={{ fontSize: "18px", color: "#999" }}
                 >
                   <i className="las la-angle-right"></i>
                 </div>
               </Link>
-              {!window?.GlobalConfig?.APP?.isSell &&
-                !window?.GlobalConfig?.Admin?.Feedbackpro && (
-                  <Link
-                    href="/rating/"
-                    noLinkClass
-                    className="d--f jc--sb ai--c position-relative text-black"
+
+              {showOTP && (
+                <Link
+                  onClick={() => this.getUserOTP()}
+                  href
+                  noLinkClass
+                  className={clsx(
+                    "d--f jc--sb ai--c position-relative text-black",
+                    showRating && "border-bottom pb-12px mb-12px",
+                  )}
+                >
+                  <div>OTP định danh</div>
+
+                  <div
+                    className="d--f ai--c"
+                    style={{ fontSize: "18px", color: "#999" }}
                   >
-                    <div>Đánh giá dịch vụ</div>
-                    <div
-                      className="d--f ai--c"
-                      style={{
-                        fontSize: "18px",
-                        color: "#999",
-                      }}
-                    >
-                      <i className="las la-angle-right"></i>
-                    </div>
-                  </Link>
-                )}
+                    <i className="las la-angle-right"></i>
+                  </div>
+                </Link>
+              )}
+
+              {showRating && (
+                <Link
+                  href="/rating/"
+                  noLinkClass
+                  className="d--f jc--sb ai--c position-relative text-black"
+                >
+                  <div>Đánh giá dịch vụ</div>
+
+                  <div
+                    className="d--f ai--c"
+                    style={{ fontSize: "18px", color: "#999" }}
+                  >
+                    <i className="las la-angle-right"></i>
+                  </div>
+                </Link>
+              )}
             </div>
           </div>
           <div className="mb-20px">
