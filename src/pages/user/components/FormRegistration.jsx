@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
 import NumberFormat from "react-number-format";
@@ -10,180 +10,15 @@ import {
   setUserStorage,
 } from "../../../constants/user";
 import clsx from "clsx";
-import { useMutation, useQuery } from "react-query";
+import { useMutation } from "react-query";
 import UserService from "../../../service/user.service";
 import { SEND_TOKEN_FIREBASE } from "../../../constants/prom21";
 import { setSubscribe } from "../../../constants/subscribe";
 import { toast } from "react-toastify";
 import PickerVerify from "./PickerVerify";
+import PickerPolicy from "./PickerPolicy";
 import DeviceHelpers from "../../../constants/DeviceHelpers";
-import { AnimatePresence, motion } from "framer-motion";
-import { createPortal } from "react-dom";
-import NewsDataService from "../../../service/news.service";
-import { fixedContentDomain } from "../../../constants/helpers";
 import { emitCartRefetch } from "../../../contexts/CartContext";
-
-const PickerPolicy = ({ children, onAgree, accepted }) => {
-  const [visible, setVisible] = useState(false);
-  const [agreed, setAgreed] = useState(!!accepted);
-
-  useEffect(() => {
-    setAgreed(!!accepted);
-  }, [accepted, visible]);
-
-  let { data, isLoading } = useQuery({
-    queryKey: ["Policy"],
-    queryFn: async () => {
-      let { data } = await NewsDataService.getNewsNameCate(
-        "Điều khoản sử dụng"
-      );
-      return data?.data || [];
-    },
-    enabled: visible,
-  });
-
-  const onToggleAgree = (checked) => {
-    setAgreed(checked);
-    onAgree?.(checked);
-    if (checked) {
-      setTimeout(() => setVisible(false), 200);
-    }
-  };
-
-  const close = () => {
-    setVisible(false);
-  };
-
-  return (
-    <>
-      {children({
-        open: () => setVisible(true),
-        close: close,
-      })}
-      {createPortal(
-        <AnimatePresence exitBeforeEnter>
-          {visible && (
-            <>
-              <motion.div
-                className="position-fixed w-100 bottom-0 left-0 h-100"
-                style={{
-                  background: "rgb(0 0 0 / 34%)",
-                  zIndex: "10000",
-                }}
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity: 1,
-                  transition: { duration: 0.25, ease: "easeOut" },
-                }}
-                exit={{
-                  opacity: 0,
-                  transition: { duration: 0.2, ease: "easeIn" },
-                }}
-                onClick={() => setVisible(false)}
-              ></motion.div>
-              <motion.div
-                className="position-fixed w-100 bottom-0 left-0 bg-white"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-                }}
-                exit={{
-                  opacity: 0,
-                  y: 40,
-                  transition: { duration: 0.2, ease: "easeIn" },
-                }}
-                style={{
-                  zIndex: 10001,
-                  height: "80%",
-                  background: "#fff",
-                  borderRadius: "20px 20px 0 0",
-                }}
-              >
-                <div
-                  className="d--f h-100"
-                  style={{
-                    flexDirection: "column",
-                  }}
-                >
-                  <div
-                    className="px-20px py-20px"
-                    style={{ flexGrow: 1, overflow: "auto" }}
-                  >
-                    {isLoading && "Đang tải ..."}
-                    {data &&
-                      data.map((item, index) => (
-                        <div key={index}>
-                          <div className="mb-20px">
-                            <div
-                              className="fw-600"
-                              style={{ fontSize: "18px" }}
-                            >
-                              {item.text}
-                            </div>
-                          </div>
-                          <div className="policy-content">
-                            <div
-                              dangerouslySetInnerHTML={{
-                                __html: fixedContentDomain(item?.source?.Desc),
-                              }}
-                            ></div>
-                            <div
-                              dangerouslySetInnerHTML={{
-                                __html: fixedContentDomain(
-                                  item?.source?.Content
-                                ),
-                              }}
-                            ></div>
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                  <div className="p-20px pt-0">
-                    <div
-                      className="page-login__form-item d--f"
-                      style={{
-                        gap: "8px",
-                      }}
-                      onClick={() => onToggleAgree(!agreed)}
-                    >
-                      <div
-                        className="d--f ai--c jc--c"
-                        style={{
-                          width: "14px",
-                          height: "14px",
-                          borderRadius: "3px",
-                          border: agreed
-                            ? "1.5px solid var(--ezs-color)"
-                            : "1.5px solid #ececec",
-                          color: "var(--ezs-color)",
-                        }}
-                      >
-                        {agreed && "✓"}
-                      </div>
-                      <div
-                        className="fw-500"
-                        style={{
-                          color: "#2d2d2d",
-                          fontSize: "15px",
-                          lineHeight: "19px",
-                        }}
-                      >
-                        Tôi đã đọc và đồng ý với các điều khoản và điều kiện
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>,
-        document.getElementById("framework7-root")
-      )}
-    </>
-  );
-};
 
 const phoneRegExp = /((09|03|07|08|05)+([0-9]{8})\b)/g;
 

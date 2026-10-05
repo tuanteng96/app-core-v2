@@ -682,6 +682,24 @@ export default class extends React.Component {
                   </div>
                 </Link>
               )}
+              {!window?.GlobalConfig?.Admin?.isPolicy && (
+                <Link
+                  href="/policy/"
+                  noLinkClass
+                  className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
+                >
+                  <div>Điều khoản sử dụng</div>
+                  <div
+                    className="d--f ai--c"
+                    style={{
+                      fontSize: "18px",
+                      color: "#999",
+                    }}
+                  >
+                    <i className="las la-angle-right"></i>
+                  </div>
+                </Link>
+              )}
 
               <Link
                 href="/maps/"

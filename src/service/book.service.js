@@ -3,7 +3,7 @@ import http from "../service/http-common";
 class BookDataService {
   getCardService(data) {
     return http.get(
-      `/api/v3/mbook?cmd=getroot&memberid=${data.MemberID}&ps=${data.Ps}&pi=${data.Pi}&key=${data.Key}&stockid=${data.StockID}`
+      `/api/v3/mbook?cmd=getroot&memberid=${data.MemberID}&ps=${data.Ps}&pi=${data.Pi}&key=${data.Key}&stockid=${data.StockID}`,
     );
   }
   postBooking(data) {
@@ -25,23 +25,31 @@ class BookDataService {
     return http.post(`/api/v3/MemberBookConfig@get`, JSON.stringify(data));
   }
   getBooking({
-    MemberID,
+    MemberID = "",
     From,
     To,
     StockID,
-    Status,
-    UserServiceIDs,
-    StatusMember,
-    StatusBook,
-    StatusAtHome,
+    Status = "",
+    UserServiceIDs = "",
+    StatusMember = "",
+    StatusBook = "",
+    StatusAtHome = "",
     Tags = "",
   }) {
     return http.get(
-      `/api/v3/MBookApp?cmd=getbooks&memberid=${MemberID}&from=${From}&to=${To}&stockid=${StockID}&status=${Status}&UserServiceIDs=${UserServiceIDs}&StatusMember=${StatusMember}&StatusBook=${StatusBook}&StatusAtHome=${StatusAtHome}&Tags=${Tags}`
+      `/api/v3/MBookApp?cmd=getbooks&memberid=${MemberID}&from=${From}&to=${To}&stockid=${StockID}&status=${Status}&UserServiceIDs=${UserServiceIDs}&StatusMember=${StatusMember}&StatusBook=${StatusBook}&StatusAtHome=${StatusAtHome}&Tags=${Tags}`,
     );
   }
   getListStaff(stockid) {
-    return http.get(`/api/gl/select2?cmd=user&includeRoles=1&includeSource=1&crstockid=${stockid}&roles=DV`)
+    return http.get(
+      `/api/gl/select2?cmd=user&includeRoles=1&includeSource=1&crstockid=${stockid}&roles=DV`,
+    );
+  }
+  getRootsMinutes() {
+    return http.post(`/api/v5/Auth@Roots`);
+  }
+  getRoster(body) {
+    return http.post(`/api/v4/roster@get`, JSON.stringify(body))
   }
 }
 

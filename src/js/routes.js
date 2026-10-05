@@ -31,6 +31,7 @@ import ForgotSMSSendingPage from "../pages/user/forgot-sms-sending";
 import NotificationPage from "../pages/user/Notification";
 import NotificationDetailPage from "../pages/user/NotificationDetail";
 import ProfilePage from "../pages/user/profile";
+import PolicyPage from "../pages/user/Policy";
 import DetailProfilePage from "../pages/user/DetailProfile";
 import CardServicePage from "../pages/user/cardService"; //Thẻ dịch vụ
 import SchedulePage from "../pages/user/schedule"; //Đặt lịch
@@ -44,6 +45,8 @@ import BarCodePage from "../pages/user/userBarcode";
 import OrderPage from "../pages/user/userOrder";
 import EditEmailPage from "../pages/user/editEmail";
 import EditPasswordPage from "../pages/user/editPassword";
+
+import BookingsPage from "../pages/bookings"; //Đặt lịch mới
 
 import BrandsPage from "../pages/brands";
 import BrandsLoginPage from "../pages/brands/BrandLogin";
@@ -138,6 +141,7 @@ const checkRouterHome = () => {
       }
     }
   }
+
   return HomeIndex;
 };
 
@@ -376,6 +380,13 @@ var routes = [
       transition: "f7-cover",
     },
     beforeEnter: checkAuth,
+  },
+  {
+    path: "/policy/",
+    asyncComponent: () => PolicyPage,
+    options: {
+      transition: "f7-cover",
+    },
   },
   {
     path: "/detail-profile/",
