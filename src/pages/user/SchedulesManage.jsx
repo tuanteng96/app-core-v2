@@ -46,16 +46,16 @@ export default class extends React.Component {
               ? data.data.filter(
                   (x) =>
                     !x.Desc ||
-                    (x.Desc && x.Desc.indexOf("Tự động đặt lịch") === -1)
+                    (x.Desc && x.Desc.indexOf("Tự động đặt lịch") === -1),
                 )
-              : []
+              : [],
           ),
           listExpected: groupbyDDHHMM2(
             data?.data
               ? data.data.filter(
-                  (x) => x.Desc && x.Desc.indexOf("Tự động đặt lịch") > -1
+                  (x) => x.Desc && x.Desc.indexOf("Tự động đặt lịch") > -1,
                 )
-              : []
+              : [],
           ),
           loading: false,
         });
@@ -120,7 +120,9 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">{isBook ? "Quản lý đặt lịch" : "Dự kiến đặt lịch"}</span>
+              <span className="title">
+                {isBook ? "Quản lý đặt lịch" : "Dự kiến đặt lịch"}
+              </span>
             </div>
             <div className="page-navbar__noti">
               <Link noLinkClass popoverOpen=".popover-schedules">
@@ -148,6 +150,21 @@ export default class extends React.Component {
                     alignItems: "start",
                   }}
                 >
+                  {window?.GlobalConfig?.Admin?.lop_hoc_pt && (
+                    <Link
+                      href="/schedule-os-list/"
+                      style={{
+                        display: "block",
+                        padding: "12px 15px",
+                        color: "#000",
+                        borderBottom: "1px solid #e9e9e9",
+                        width: "100%",
+                      }}
+                      popoverClose
+                    >
+                      Danh sách lịch học
+                    </Link>
+                  )}
                   <Link
                     style={{
                       display: "block",
