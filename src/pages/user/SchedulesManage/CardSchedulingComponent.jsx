@@ -212,7 +212,7 @@ export default class CardSchedulingComponent extends React.Component {
                                 borderRadius: "5px",
                               }}
                               onClick={() =>
-                                f7.navigate(`/schedule/${item.ID}`)
+                                f7.navigate(`/schedule/${item.ID}?userid=${item?.UserID || ''}`)
                               }
                               className="bg-primary text-white fw-600"
                             >

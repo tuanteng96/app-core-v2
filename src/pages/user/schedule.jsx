@@ -136,7 +136,7 @@ export default class extends React.Component {
       });
     }
     //
-
+    
     if (this.$f7route.params.ID && this.state.isParams) {
       self.$f7.dialog.preloader("Đang tải ...");
       const { ID } = this.$f7route.params;
@@ -183,7 +183,7 @@ export default class extends React.Component {
                 .size,
             };
           }
-
+          
           if (currentBook) {
             this.setState({
               DateTimeBook: {
@@ -209,6 +209,7 @@ export default class extends React.Component {
                   : "",
               prevBook: currentBook,
               MultipleMembers: currentBook?.InfoMore?.Clients || [],
+              UserID: currentBook?.UserID || this.$f7route?.query?.userid || ''
             });
           }
 
@@ -338,8 +339,9 @@ export default class extends React.Component {
       AmountPeople,
       OldBook,
       prevBook,
+      UserID
     } = this.state;
-
+    
     const infoUser = getUser();
     const self = this;
     if (!infoUser) {
@@ -434,10 +436,11 @@ export default class extends React.Component {
                 }))
               : null,
           },
+          UserID: window?.GlobalConfig?.Admin?.fwf_doi_dat_lich_giu_user ? UserID : ''
         },
       ],
     };
-
+    
     if (window?.GlobalConfig?.Admin?.isMultipleMembersBook) {
       dataSubmit.booking[0].InfoMore["Clients"] = DateTimeBook.Clients || null;
     }
