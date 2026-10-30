@@ -1,7 +1,9 @@
+import { withLanguage } from "../../i18n/react";
+import { translate, clearSessionStorage, getLanguage, changeLanguage } from "../../i18n";
 import React from "react";
 import { checkAvt, formatPriceVietnamese } from "../../constants/format";
 import { getUser, app_request, setUserStorage } from "../../constants/user";
-import { Page, Link, Toolbar, f7, Navbar } from "framework7-react";
+import { Page, Link, Toolbar, f7, Navbar, Sheet } from "framework7-react";
 import ToolBarBottom from "../../components/ToolBarBottom";
 import UserService from "../../service/user.service";
 import { REMOVE_BADGE, SEND_TOKEN_FIREBASE } from "../../constants/prom21";
@@ -10,13 +12,15 @@ import clsx from "clsx";
 import { emitCartRefetch, emitCartReset } from "../../contexts/CartContext";
 import staffService from "../../service/staff.service";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
       memberInfo: getUser() || {},
       isLoading: true,
       showPreloader: false,
+      draftLanguage: "vi",
+      languageSheetOpened: false,
     };
   }
   componentDidMount() {
@@ -47,7 +51,7 @@ export default class extends React.Component {
 
             let CrDomain = localStorage.getItem("DOMAIN");
 
-            await localStorage.clear();
+            await clearSessionStorage();
             emitCartReset();
 
             if (CrDomain) {
@@ -106,13 +110,11 @@ export default class extends React.Component {
                     );
 
                     if (nextGroup) {
-                      groupTitles = `Chi tiêu thêm <span class="text-danger fw-600">${formatPriceVietnamese(
+                      groupTitles = { key: "Chi tiêu thêm <span class=\"text-danger fw-600\">{{value0}} <span class=\"fw-500\">đ</span></span> </br> để đạt cấp <span class=\"fw-500\">{{value1}}</span>.", options: { value0: formatPriceVietnamese(
                         nextGroup.Point - ToPay,
-                      )} <span class="fw-500">đ</span></span> </br> để đạt cấp <span class="fw-500">${
-                        nextGroup.Title
-                      }</span>.`;
+                      ), value1: nextGroup.Title, interpolation: { escapeValue: true } } };
                     } else {
-                      groupTitles = `Bạn đã đạt cấp <span class="fw-500">${currentGroup.Title}</span>.`;
+                      groupTitles = { key: "Bạn đã đạt cấp <span class=\"fw-500\">{{value0}}</span>.", options: { value0: currentGroup.Title, interpolation: { escapeValue: true } } };
                     }
                   }
                 }
@@ -142,9 +144,9 @@ export default class extends React.Component {
   signOut = () => {
     const $$this = this;
     $$this.$f7.dialog.confirm(
-      "Bạn muốn đăng xuất khỏi tài khoản ?",
+      translate("Bạn muốn đăng xuất khỏi tài khoản ?"),
       async () => {
-        f7.dialog.preloader(`Đăng xuất ...`);
+        f7.dialog.preloader(translate("Đăng xuất ..."));
         SEND_TOKEN_FIREBASE().then(async (response) => {
           if (!response.error && response.Token) {
             const { ID, acc_type } = getUser();
@@ -162,7 +164,7 @@ export default class extends React.Component {
 
           let CrDomain = localStorage.getItem("DOMAIN");
 
-          await localStorage.clear();
+          await clearSessionStorage();
           emitCartReset();
 
           if (CrDomain) {
@@ -186,7 +188,7 @@ export default class extends React.Component {
     if (memberInfo.acc_type === "M") {
       return memberInfo.acc_group > 0
         ? memberInfo.MemberGroups[0].Title
-        : "Thành viên";
+        : translate("Thành viên");
     }
     if (memberInfo.ID === 1) {
       return "ADMIN";
@@ -199,8 +201,8 @@ export default class extends React.Component {
   getUserOTP = () => {
     if (getUser()) {
       let { ID } = getUser();
-      f7.dialog.confirm("Xác nhận lấy mã OTP định danh của bạn ?", () => {
-        f7.dialog.confirm("Đang thực hiện ...");
+      f7.dialog.confirm(translate("Xác nhận lấy mã OTP định danh của bạn ?"), () => {
+        f7.dialog.confirm(translate("Đang thực hiện ..."));
         let obj = {
           TranOTP: {
             MemberID: ID,
@@ -216,7 +218,7 @@ export default class extends React.Component {
             f7.dialog.alert(rs?.data?.error);
           } else {
             f7.dialog.alert(
-              `Mã OTP định danh của bạn là ${rs?.data?.result?.SecureCode}`,
+              translate("Mã OTP định danh của bạn là {{value0}}", { value0: rs?.data?.result?.SecureCode }),
             );
           }
         });
@@ -235,7 +237,8 @@ export default class extends React.Component {
   }
 
   render() {
-    const { memberInfo, isLoading } = this.state;
+    const { memberInfo, isLoading, draftLanguage, languageSheetOpened } = this.state;
+    const language = getLanguage();
 
     const showOTP = !!window?.GlobalConfig?.Admin?.TransactionOTP;
     const showRating =
@@ -330,7 +333,7 @@ export default class extends React.Component {
                     ></div>
                     <div
                       dangerouslySetInnerHTML={{
-                        __html: memberInfo.MemberGroupTitles,
+                        __html: translate(memberInfo.MemberGroupTitles.key, memberInfo.MemberGroupTitles.options),
                       }}
                     ></div>
                     <div
@@ -357,7 +360,7 @@ export default class extends React.Component {
                   (showOTP || showRating) && "border-bottom pb-12px mb-12px",
                 )}
               >
-                <div>QR định danh</div>
+                <div>{translate("QR định danh")}</div>
 
                 <div
                   className="d--f ai--c"
@@ -377,7 +380,7 @@ export default class extends React.Component {
                     showRating && "border-bottom pb-12px mb-12px",
                   )}
                 >
-                  <div>OTP định danh</div>
+                  <div>{translate("OTP định danh")}</div>
 
                   <div
                     className="d--f ai--c"
@@ -394,7 +397,7 @@ export default class extends React.Component {
                   noLinkClass
                   className="d--f jc--sb ai--c position-relative text-black"
                 >
-                  <div>Đánh giá dịch vụ</div>
+                  <div>{translate("Đánh giá dịch vụ")}</div>
 
                   <div
                     className="d--f ai--c"
@@ -413,9 +416,7 @@ export default class extends React.Component {
                 fontSize: "13px",
                 color: "#b3b3b3",
               }}
-            >
-              Tài khoản
-            </div>
+            >{translate("Tài khoản")}</div>
             <div
               className="bg-white p-15px mt-8px"
               style={{
@@ -427,7 +428,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Ví điện tử</div>
+                <div>{translate("Ví điện tử")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -456,7 +457,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Thẻ tiền trả trước</div>
+                <div>{translate("Thẻ tiền trả trước")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -486,7 +487,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Tích điểm đổi quà</div>
+                <div>{translate("Tích điểm đổi quà")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -495,8 +496,7 @@ export default class extends React.Component {
                 >
                   {memberInfo?.Present?.points > 0 && (
                     <div className="text-danger fw-500">
-                      {memberInfo?.Present?.points} điểm
-                    </div>
+                      {memberInfo?.Present?.points}{translate(" điểm")}</div>
                   )}
                   <div
                     className="d--f ai--c"
@@ -514,7 +514,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black"
               >
-                <div>Mã Voucher ưu đãi</div>
+                <div>{translate("Mã Voucher ưu đãi")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -534,9 +534,7 @@ export default class extends React.Component {
                 fontSize: "13px",
                 color: "#696969",
               }}
-            >
-              Quản lý
-            </div>
+            >{translate("Quản lý")}</div>
             <div
               className="bg-white p-15px mt-8px"
               style={{
@@ -548,7 +546,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Lịch sử sử dụng dịch vụ</div>
+                <div>{translate("Lịch sử sử dụng dịch vụ")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -564,7 +562,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Thẻ liệu trình</div>
+                <div>{translate("Thẻ liệu trình")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -581,7 +579,7 @@ export default class extends React.Component {
                   noLinkClass
                   className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
                 >
-                  <div>Đơn hàng - Công nợ</div>
+                  <div>{translate("Đơn hàng - Công nợ")}</div>
                   <div
                     className="d--f ai--c"
                     style={{
@@ -603,7 +601,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black"
               >
-                <div>Quản lý đặt lịch</div>
+                <div>{translate("Quản lý đặt lịch")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -623,9 +621,7 @@ export default class extends React.Component {
                 fontSize: "13px",
                 color: "#696969",
               }}
-            >
-              Khác
-            </div>
+            >{translate("Khác")}</div>
             <div
               className="bg-white p-15px mt-8px"
               style={{
@@ -637,7 +633,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Chương trình affiliate</div>
+                <div>{translate("Chương trình affiliate")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -653,7 +649,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
               >
-                <div>Nhật ký khách hàng</div>
+                <div>{translate("Nhật ký khách hàng")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -670,7 +666,7 @@ export default class extends React.Component {
                   noLinkClass
                   className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
                 >
-                  <div>Người giới thiệu</div>
+                  <div>{translate("Người giới thiệu")}</div>
                   <div
                     className="d--f ai--c"
                     style={{
@@ -688,7 +684,7 @@ export default class extends React.Component {
                   noLinkClass
                   className="d--f jc--sb ai--c position-relative text-black border-bottom pb-12px mb-12px"
                 >
-                  <div>Điều khoản sử dụng</div>
+                  <div>{translate("Điều khoản sử dụng")}</div>
                   <div
                     className="d--f ai--c"
                     style={{
@@ -706,7 +702,7 @@ export default class extends React.Component {
                 noLinkClass
                 className="d--f jc--sb ai--c position-relative text-black"
               >
-                <div>Hệ thống cơ sở - Liên hệ</div>
+                <div>{translate("Hệ thống cơ sở - Liên hệ")}</div>
                 <div
                   className="d--f ai--c"
                   style={{
@@ -719,11 +715,98 @@ export default class extends React.Component {
               </Link>
             </div>
           </div>
+          {window?.GlobalConfig?.APP?.isMultiLanguageEnabled && (
+            <div className="mt-20px mb-5px">
+              <div
+                className="mb-5px fw-500"
+                style={{ fontSize: "13px", color: "#696969" }}
+              >{translate("Cài đặt")}</div>
+              <div
+                className="bg-white p-15px mt-8px"
+                style={{ borderRadius: "8px" }}
+              >
+                <Link
+                  href="#"
+                  noLinkClass
+                  onClick={() => this.setState({
+                    draftLanguage: language,
+                    languageSheetOpened: true,
+                  })}
+                  className="d--f jc--sb ai--c position-relative text-black"
+                >
+                  <div className="item-title">{translate("Ngôn ngữ")}</div>
+                  <div
+                    className="d--f ai--c"
+                    style={{ gap: "6px", flexShrink: 0, marginLeft: "12px" }}
+                  >
+                    <span
+                      className="item-after text-muted"
+                      style={{ maxWidth: "none", whiteSpace: "nowrap", flexShrink: 0 }}
+                    >{language === "en" ? "English" : "Tiếng Việt"}</span>
+                    <i
+                      className="las la-angle-right"
+                      aria-hidden="true"
+                      style={{ fontSize: "18px", color: "#999" }}
+                    ></i>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
+        <Sheet
+          className="profile-language-sheet"
+          style={{ height: "auto" }}
+          opened={languageSheetOpened}
+          onSheetClosed={() => this.setState({ languageSheetOpened: false })}
+          backdrop
+          closeOnEscape
+        >
+          <div className="profile-language-sheet__header">
+            <div id="profile-language-title">{translate("Ngôn ngữ")}</div>
+            <button
+              type="button"
+              className="profile-language-sheet__close"
+              aria-label={translate("Đóng")}
+              onClick={() => this.setState({ languageSheetOpened: false })}
+            >
+              <i className="las la-times" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div role="radiogroup" aria-labelledby="profile-language-title">
+            {[
+              { value: "vi", label: "Tiếng Việt" },
+              { value: "en", label: "English" },
+            ].map((option) => (
+              <label className="profile-language-sheet__option" key={option.value}>
+                <input
+                  type="radio"
+                  name="profile-language"
+                  value={option.value}
+                  checked={draftLanguage === option.value}
+                  onChange={() => this.setState({ draftLanguage: option.value })}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="profile-language-sheet__save"
+            onClick={async () => {
+              if (draftLanguage === language) {
+                this.setState({ languageSheetOpened: false });
+                return;
+              }
+              await changeLanguage(draftLanguage);
+              this.setState({ languageSheetOpened: false });
+            }}
+          >{translate("Lưu")}</button>
+        </Sheet>
         <Toolbar tabbar position="bottom">
           <ToolBarBottom />
         </Toolbar>
       </Page>
     );
   }
-}
+});

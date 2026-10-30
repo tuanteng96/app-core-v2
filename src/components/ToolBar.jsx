@@ -1,10 +1,12 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from "react";
 import {
     Link,
     Toolbar,
 } from "framework7-react";
 
-export default class ToolBar extends React.Component {
+class ToolBar extends React.Component {
     constructor() {
         super();
     }
@@ -16,25 +18,25 @@ export default class ToolBar extends React.Component {
                     <li>
                         <Link href="/news/">
                             <i className="las la-newspaper"></i>
-                            <span>Ưu đãi</span>
+                            <span>{translate("Ưu đãi")}</span>
                         </Link>
                     </li>
                     <li>
                         <Link href="/shop/">
                             <i className="las la-shopping-cart"></i>
-                            <span>Mua hàng</span>
+                            <span>{translate("Mua hàng")}</span>
                         </Link>
                     </li>
                     <li>
                         <Link href="/maps/">
                             <i className="las la-map-marked-alt"></i>
-                            <span>Liên hệ</span>
+                            <span>{translate("Liên hệ")}</span>
                         </Link>
                     </li>
                     <li>
                         <Link href="/users/">
                             <i className="las la-user-circle"></i>
-                            <span>Tài khoản</span>
+                            <span>{translate("Tài khoản")}</span>
                         </Link>
                     </li>
                 </ul>
@@ -42,3 +44,4 @@ export default class ToolBar extends React.Component {
         )
     }
 }
+export default withLanguage(ToolBar);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { f7, Link, Page } from "framework7-react";
 import userService from "../../service/user.service";
@@ -12,7 +14,7 @@ import { uuid } from "../../constants/helpers";
 import { FormForgotSMS } from "./components";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -34,7 +36,7 @@ export default class extends React.Component {
           })
         : [];
       if (dataArr.findIndex((item) => item.Key === Uuid) > -1) {
-        toast.success("Mật khẩu mới đã được thay đổi thành công !", {
+        toast.success(translate("Mật khẩu mới đã được thay đổi thành công !"), {
           position: toast.POSITION.TOP_LEFT,
           autoClose: 3000,
         });
@@ -67,7 +69,7 @@ export default class extends React.Component {
       !window.GlobalConfig?.APP?.FirebaseOTPHidden
     ) {
       this.setState({ Uuid: uuid() });
-      this.$f7.dialog.preloader("Đang tải ...");
+      this.$f7.dialog.preloader(translate("Đang tải ..."));
     }
   }
 
@@ -84,7 +86,7 @@ export default class extends React.Component {
   handleSubmit = (event) => {
     //event.preventDefault();
     if (this.state.input === "") {
-      toast.error("Vui lòng nhập số điện thoại hoặc Email !", {
+      toast.error(translate("Vui lòng nhập số điện thoại hoặc Email !"), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 3000,
       });
@@ -110,16 +112,16 @@ export default class extends React.Component {
         if (data.error) {
           let TextErr = data.error;
           if (data.error === "EMAIL_WRONG") {
-            TextErr = "Email hoặc số điện thoại không hợp lệ.";
+            TextErr = translate("Email hoặc số điện thoại không hợp lệ.");
           }
           if (data.error === "EMAIL_NOT_REG") {
-            TextErr = "Email hoặc số điện thoại chưa đăng ký.";
+            TextErr = translate("Email hoặc số điện thoại chưa đăng ký.");
           }
           if (data.error === "FORGET_METHOD_OVER_SECTION") {
-            TextErr = "Vượt quá số lượng đổi mật khẩu trong ngày.";
+            TextErr = translate("Vượt quá số lượng đổi mật khẩu trong ngày.");
           }
           if (data.error === "PHONE_NOT_REG") {
-            TextErr = "Số điện thoại chưa được đăng ký.";
+            TextErr = translate("Số điện thoại chưa được đăng ký.");
           }
           toast.error(TextErr, {
             position: toast.POSITION.TOP_LEFT,
@@ -179,12 +181,9 @@ export default class extends React.Component {
           </div>
           <div className="page-forgot__content text-center">
             <div className="page-forgot-about">
-              <h4>Quên mật khẩu</h4>
+              <h4>{translate("Quên mật khẩu")}</h4>
               {!window.GlobalConfig?.APP?.FirebaseOTPHidden && (
-                <div className="desc">
-                  Nhập số điện thoại hoặc email chúng tôi sẽ gửi cho bạn một mã
-                  OTP hoặc liên kết đặt lại mật khẩu.
-                </div>
+                <div className="desc">{translate("Nhập số điện thoại hoặc email chúng tôi sẽ gửi cho bạn một mã OTP hoặc liên kết đặt lại mật khẩu.")}</div>
               )}
 
               <img
@@ -202,10 +201,7 @@ export default class extends React.Component {
                       lineHeight: "22px",
                       padding: "0 20px",
                     }}
-                  >
-                    Nếu quý khách quên mật khẩu, vui lòng liên hệ với chúng tôi
-                    để được hỗ trợ cấp lại mật khẩu mới.
-                  </div>
+                  >{translate("Nếu quý khách quên mật khẩu, vui lòng liên hệ với chúng tôi để được hỗ trợ cấp lại mật khẩu mới.")}</div>
                 )}
 
                 {!window.GlobalConfig?.APP?.FirebaseOTPHidden && (
@@ -232,7 +228,7 @@ export default class extends React.Component {
                             type="text"
                             name="input"
                             autoComplete="off"
-                            placeholder="Số điện thoại hoặc Email"
+                            placeholder={translate("Số điện thoại hoặc Email")}
                             onChange={this.handleChangeInput}
                           />
                         </div>
@@ -244,7 +240,7 @@ export default class extends React.Component {
                             }`}
                             id="sign-in-button"
                           >
-                            <span>Nhận mã</span>
+                            <span>{translate("Nhận mã")}</span>
                           </button>
                         </div>
                       </div>
@@ -258,4 +254,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

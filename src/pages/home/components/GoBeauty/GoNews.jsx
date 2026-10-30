@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { useQuery } from "react-query";
 import userService from "../../../../service/user.service";
@@ -40,9 +42,7 @@ function GoNews({ f7 }) {
             color: "var(--ezs-color)",
           }}
           noLinkClass
-        >
-          Xem tất cả
-        </Link>
+        >{translate("Xem tất cả")}</Link>
       </div>
       {data &&
         data.slice(0, 1).map((item, index) => (
@@ -157,13 +157,11 @@ function GoNews({ f7 }) {
                 height: "40px",
                 borderRadius: "0.75rem",
               }}
-            >
-              Xem chi tiết
-            </button>
+            >{translate("Xem chi tiết")}</button>
           </div>
         ))}
     </div>
   );
 }
 
-export default GoNews;
+export default withLanguage(GoNews);

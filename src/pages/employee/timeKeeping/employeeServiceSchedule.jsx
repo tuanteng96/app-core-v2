@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Button,
@@ -17,11 +19,9 @@ import {
   getUser,
 } from "../../../constants/user";
 import staffService from "../../../service/staff.service";
-import "moment/locale/vi";
 import moment from "moment";
 import LoadingChart from "../../../components/Loading/LoadingChart";
 import { toAbsoluteUrl } from "../../../constants/assetPath";
-moment.locale("vi");
 
 const Photos = ({ PhotoList }) => {
   const refPhotoWeb = useRef();
@@ -37,19 +37,17 @@ const Photos = ({ PhotoList }) => {
 
   return (
     <>
-      <Button fill onClick={() => refPhotoWeb?.current?.open()}>
-        Xem hình ảnh
-      </Button>
+      <Button fill onClick={() => refPhotoWeb?.current?.open()}>{translate("Xem hình ảnh")}</Button>
       <PhotoBrowser
         photos={PhotoWeb}
         ref={refPhotoWeb}
-        popupCloseLinkText="Đóng"
+        popupCloseLinkText={translate("Đóng")}
       />
     </>
   );
 };
 
-export default class employeeServiceSchedule extends React.Component {
+class employeeServiceSchedule extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -93,17 +91,15 @@ export default class employeeServiceSchedule extends React.Component {
     switch (status) {
       case "done":
         return (
-          <span className="label-inline label-light-success">Hoàn thành</span>
+          <span className="label-inline label-light-success">{translate("Hoàn thành")}</span>
         );
       case "doing":
         return (
-          <span className="label-inline label-light-warning">
-            Đang thực hiện
-          </span>
+          <span className="label-inline label-light-warning">{translate("Đang thực hiện")}</span>
         );
       default:
         return (
-          <span className="label-inline label-light-info">Chưa thực hiện</span>
+          <span className="label-inline label-light-info">{translate("Chưa thực hiện")}</span>
         );
     }
   };
@@ -134,8 +130,7 @@ export default class employeeServiceSchedule extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Lịch trình{" "}
+              <span className="title">{translate("Lịch trình")}{" "}
                 {arrBook && arrBook.length > 0 && `(${arrBook.length})`}
               </span>
             </div>
@@ -200,7 +195,7 @@ export default class employeeServiceSchedule extends React.Component {
                   ))}
                 </ul>
               ) : (
-                <PageNoData text="Không có lịch trình." />
+                <PageNoData text={translate("Không có lịch trình.")} />
               )}
             </>
           )}
@@ -212,3 +207,4 @@ export default class employeeServiceSchedule extends React.Component {
     );
   }
 }
+export default withLanguage(employeeServiceSchedule);

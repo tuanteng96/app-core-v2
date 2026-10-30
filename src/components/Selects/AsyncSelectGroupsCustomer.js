@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useRef } from 'react'
 import AsyncSelect from 'react-select/async'
 import moreApi from "../../service/more.service";
@@ -29,13 +31,13 @@ function AsyncSelectGroupsCustomer({ value, onChange }) {
   }
 
   return (
-    <AsyncSelect
+    <AsyncSelect noOptionsMessage={() => translate("Không có dữ liệu")} loadingMessage={() => translate("Đang tải...")}
       className="select-control"
       classNamePrefix="select"
       cacheOptions
       loadOptions={(inputValue, callback) => getAllGroups(inputValue, callback)}
       defaultOptions
-      placeholder="Chọn nhóm khách hàng"
+      placeholder={translate("Chọn nhóm khách hàng")}
       value={value}
       onChange={onChange}
       isClearable={true}
@@ -43,4 +45,4 @@ function AsyncSelectGroupsCustomer({ value, onChange }) {
   )
 }
 
-export default AsyncSelectGroupsCustomer
+export default withLanguage(AsyncSelectGroupsCustomer);

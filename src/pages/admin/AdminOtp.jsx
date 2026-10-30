@@ -1,9 +1,11 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar, f7 } from "framework7-react";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import staffService from "../../service/staff.service";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -37,7 +39,7 @@ export default class extends React.Component {
             } else {
               f7.dialog.close();
               f7.dialog.alert(
-                `Mã OTP của khách hàng ${data?.data[index].FullName} là ${rs?.data?.result?.SecureCode}`,
+                translate("Mã OTP của khách hàng {{value0}} là {{value1}}", { value0: data?.data[index].FullName, value1: rs?.data?.result?.SecureCode }),
                 () => {
                   this.setState({ ID: "" });
                 }
@@ -46,11 +48,11 @@ export default class extends React.Component {
           });
         } else {
           f7.dialog.close();
-          f7.dialog.alert("Không tìm thấy khách hàng.");
+          f7.dialog.alert(translate("Không tìm thấy khách hàng."));
         }
       } else {
         f7.dialog.close();
-        f7.dialog.alert("Không tìm thấy khách hàng.");
+        f7.dialog.alert(translate("Không tìm thấy khách hàng."));
       }
     });
   };
@@ -66,7 +68,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">OTP khách hàng</span>
+              <span className="title">{translate("OTP khách hàng")}</span>
             </div>
           </div>
         </Navbar>
@@ -110,9 +112,7 @@ export default class extends React.Component {
                   style={{
                     color: "rgb(120, 120, 120)",
                   }}
-                >
-                  ID hoặc Số điện thoại khách hàng
-                </div>
+                >{translate("ID hoặc Số điện thoại khách hàng")}</div>
                 <input
                   name="OTP"
                   onChange={(e) => this.setState({ ID: e.target.value })}
@@ -127,7 +127,7 @@ export default class extends React.Component {
                     border: "1px solid #e8e8e8",
                   }}
                   type="text"
-                  placeholder="Nhập ID hoặc số điện thoại"
+                  placeholder={translate("Nhập ID hoặc số điện thoại")}
                 />
               </div>
               <div>
@@ -146,9 +146,7 @@ export default class extends React.Component {
                     textTransform: "uppercase",
                     opacity: this.state.ID ? "1" : "0.5",
                   }}
-                >
-                  Thực hiện lấy OTP
-                </button>
+                >{translate("Thực hiện lấy OTP")}</button>
               </div>
             </div>
           </div>
@@ -156,4 +154,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

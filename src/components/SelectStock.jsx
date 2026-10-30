@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate, clearSessionStorage } from "../i18n";
 import React from "react";
 import {
   Page,
@@ -23,7 +25,7 @@ import { SEND_TOKEN_FIREBASE } from "../constants/prom21";
 import userService from "../service/user.service";
 import { iOS } from "../constants/helpers";
 
-export default class SelectStock extends React.Component {
+class SelectStock extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -100,7 +102,7 @@ export default class SelectStock extends React.Component {
         this.setState({
           StockID: CheckedStock,
         });
-        toast.success("Chọn điểm thành công !", {
+        toast.success(translate("Chọn điểm thành công !"), {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 1500,
         });
@@ -129,7 +131,7 @@ export default class SelectStock extends React.Component {
           StockID: val?.ID,
           isOpen: false,
         });
-        toast.success("Chọn điểm thành công !", {
+        toast.success(translate("Chọn điểm thành công !"), {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 1500,
         });
@@ -168,7 +170,7 @@ export default class SelectStock extends React.Component {
         <ActionsGroup>
           <div className="action-stock__list">
             <div className="action-stock__list-name title">
-              <h5>Chọn cơ sở gần bạn</h5>
+              <h5>{translate("Chọn cơ sở gần bạn")}</h5>
             </div>
             {arrStock &&
               arrStock.map((item) => (
@@ -220,7 +222,7 @@ export default class SelectStock extends React.Component {
 
                       window.hasReport = false;
                       
-                      await localStorage.clear();
+                      await clearSessionStorage();
 
                       f7.dialog.close();
                       f7.views.main.router.navigate("/");
@@ -228,7 +230,7 @@ export default class SelectStock extends React.Component {
                     window.UnSubscribe && window.UnSubscribe()
                   } else {
                     f7.dialog.close();
-                    await localStorage.clear();
+                    await clearSessionStorage();
                     f7.views.main.router.navigate("/");
                   }
                 });
@@ -240,9 +242,10 @@ export default class SelectStock extends React.Component {
         )} */}
 
         <ActionsGroup>
-          <ActionsButton color="red">Đóng</ActionsButton>
+          <ActionsButton color="red">{translate("Đóng")}</ActionsButton>
         </ActionsGroup>
       </Actions>
     );
   }
 }
+export default withLanguage(SelectStock);

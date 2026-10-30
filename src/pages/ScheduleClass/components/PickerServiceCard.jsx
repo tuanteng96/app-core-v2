@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -93,16 +95,14 @@ function PickerServiceCard({
                 style={{
                   borderBottom: "3px solid #F3F6F9",
                 }}
-              >
-                Thẻ liệu trình của bạn
-              </div>
+              >{translate("Thẻ liệu trình của bạn")}</div>
               <div
                 style={{
                   flexGrow: "1",
                   overflow: "auto",
                 }}
               >
-                {isLoading && <div className="p-15px">Đang tải ...</div>}
+                {isLoading && <div className="p-15px">{translate("Đang tải ...")}</div>}
                 {!isLoading && (
                   <>
                     {data &&
@@ -151,7 +151,7 @@ function PickerServiceCard({
                         </div>
                       ))}
                     {(!data || data.length === 0) && (
-                      <div className="p-15px">Bạn chưa có thẻ liệu trình ?</div>
+                      <div className="p-15px">{translate("Bạn chưa có thẻ liệu trình ?")}</div>
                     )}
                   </>
                 )}
@@ -165,4 +165,4 @@ function PickerServiceCard({
   );
 }
 
-export default PickerServiceCard;
+export default withLanguage(PickerServiceCard);

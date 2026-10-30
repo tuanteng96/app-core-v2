@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import { useState, useEffect } from "react";
 import { Link } from "framework7-react";
 import React, { Fragment } from "react";
@@ -12,7 +14,7 @@ import { toast } from "react-toastify";
 import { PopupConfirm } from "../PopupConfirm";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class ServiceHot3 extends React.Component {
+class ServiceHot3 extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -86,7 +88,7 @@ export default class ServiceHot3 extends React.Component {
       };
       BookDataService.bookContact(p)
         .then(({ data }) => {
-          toast.success("Đăng ký chương trình ưu đãi thành công !", {
+          toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -180,3 +182,4 @@ export default class ServiceHot3 extends React.Component {
     );
   }
 }
+export default withLanguage(ServiceHot3);

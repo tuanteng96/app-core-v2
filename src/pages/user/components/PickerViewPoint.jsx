@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -20,10 +22,10 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
     f7.dialog
       .create({
         cssClass: "dialog-alert-point",
-        title: "Bạn đã đổi quà thành công.",
+        title: translate("Bạn đã đổi quà thành công."),
         buttons: [
           {
-            text: "Quản lý Voucher",
+            text: translate("Quản lý Voucher"),
             cssClass: "dialog-button-apply",
             onClick: function () {
               close();
@@ -31,7 +33,7 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
             },
           },
           {
-            text: "Đóng",
+            text: translate("Đóng"),
             cssClass: "dialog-button-cancel",
             close: true,
           },
@@ -46,9 +48,9 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
 
   const onChange = () => {
     f7.dialog.confirm(
-      `Bạn có chắc chắn muốn đổi voucher <strong>${data?.Title}</strong> với <strong>${data?.Point} điểm</strong>?`,
+      translate("Bạn có chắc chắn muốn đổi voucher <strong>{{value0}}</strong> với <strong>{{value1}} điểm</strong>?", { value0: data?.Title, value1: data?.Point, interpolation: { escapeValue: true } }),
       () => {
-        f7.dialog.preloader("Đang xử lý...");
+        f7.dialog.preloader(translate("Đang xử lý..."));
         const member = getUser();
         if (!member) return false;
         const memberid = member.ID;
@@ -89,7 +91,7 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                 alertPoint();
               }
             } else {
-              toast.error(rs?.data?.error || "Đổi voucher không thành công");
+              toast.error(rs?.data?.error || translate("Đổi voucher không thành công"));
             }
           })
           .catch((er) => {
@@ -203,8 +205,7 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                         {data?.Title}
                       </div>
                       <div className="text-danger fw-500">
-                        {data?.Point} điểm
-                      </div>
+                        {data?.Point}{translate(" điểm")}</div>
                     </div>
                     <div
                       className="content_"
@@ -286,7 +287,7 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                       }}
                       disabled={disabled}
                     >
-                      <span>{disabled ? "Không đủ điểm" : "Đổi Quà"}</span>
+                      <span>{disabled ? translate("Không đủ điểm") : translate("Đổi Quà")}</span>
                     </button>
                   </div>
                 </div>
@@ -300,4 +301,4 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
   );
 }
 
-export default PickerViewPoint;
+export default withLanguage(PickerViewPoint);

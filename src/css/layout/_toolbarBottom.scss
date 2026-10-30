@@ -68,9 +68,19 @@
         @include align-items(center);
         @include justify-content(center);
         width: calc(100%/5);
+        min-width: 0;
         outline: none !important;
         position: relative;
         -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+        .label-toolbar {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+        }
         &.voucher {
             svg {
                 width: 24px;

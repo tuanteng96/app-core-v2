@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -26,7 +28,6 @@ import BookDataService from "../../service/book.service";
 import { toast } from "react-toastify";
 import ToolBarBottom from "../../components/ToolBarBottom";
 import moment from "moment";
-import "moment/locale/vi";
 import { Animated } from "react-animated-css";
 import Select, { components } from "react-select";
 import staffService from "../../service/staff.service";
@@ -34,7 +35,6 @@ import ReactStars from "react-rating-stars-component";
 import { isTimeValid } from "../../constants/format";
 import PickerConfirmBook from "./components/PickerConfirmBook";
 
-moment.locale("vi");
 
 const CustomOption = ({ children, data, ...props }) => {
   return (
@@ -69,7 +69,7 @@ let getNameStock = () => {
     : getStockNameStorage();
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -98,7 +98,7 @@ export default class extends React.Component {
       options: [],
       StaffSelected: "",
       AmountPeople: {
-        label: "1 khách",
+        label: translate("1 khách"),
         value: 1,
       },
       prevBook: null,
@@ -138,7 +138,7 @@ export default class extends React.Component {
     //
     
     if (this.$f7route.params.ID && this.state.isParams) {
-      self.$f7.dialog.preloader("Đang tải ...");
+      self.$f7.dialog.preloader(translate("Đang tải ..."));
       const { ID } = this.$f7route.params;
       BookDataService.getBookId(ID)
         .then(({ data }) => {
@@ -146,7 +146,7 @@ export default class extends React.Component {
 
           let serviceNotes = "";
           let AmountPeople = {
-            label: "1 khách",
+            label: translate("1 khách"),
             value: 1,
           };
 
@@ -156,7 +156,7 @@ export default class extends React.Component {
               if (i.includes("Số lượng khách:")) {
                 let SL = Number(i.match(/\d+/)[0]);
                 AmountPeople = {
-                  label: SL + " khách",
+                  label: SL + translate(" khách"),
                   value: SL,
                 };
               }
@@ -178,7 +178,7 @@ export default class extends React.Component {
             AmountPeople = {
               label:
                 new Set(currentBook?.InfoMore?.Clients.map((x) => x.Index))
-                  .size + " khách",
+                  .size + translate(" khách"),
               value: new Set(currentBook?.InfoMore?.Clients.map((x) => x.Index))
                 .size,
             };
@@ -304,7 +304,7 @@ export default class extends React.Component {
 
     if (!isValid) {
       toast.error(
-        `Thời gian ${DateTimeBook.time} ngày ${DateTimeBook.date} không được phép đặt lịch tại cơ sở đã chọn.`,
+        translate("Thời gian {{value0}} ngày {{value1}} không được phép đặt lịch tại cơ sở đã chọn.", { value0: DateTimeBook.time, value1: DateTimeBook.date }),
         {
           position: toast.POSITION.TOP_LEFT,
           autoClose: 3000,
@@ -364,33 +364,7 @@ export default class extends React.Component {
           DateTimeBook.time
         : "";
 
-    //selectedService
     let Tags = [];
-
-    if (selectedService && selectedService.length > 0) {
-      if (
-        selectedService.some(
-          (item) =>
-            item.OsBook > 0 ||
-            item.OsDoing > 0 ||
-            item.OsNew > 0 ||
-            item.OsBH > 0,
-        )
-      ) {
-        Tags.push("Có thẻ");
-      }
-      if (
-        selectedService.some(
-          (item) =>
-            item.OsBook === 0 &&
-            item.OsDoing === 0 &&
-            item.OsNew === 0 &&
-            item.OsBH === 0,
-        )
-      ) {
-        Tags.push("Không thẻ");
-      }
-    }
 
     let newDesc =
       window.GlobalConfig?.APP?.SL_khach && AmountPeople
@@ -471,7 +445,7 @@ export default class extends React.Component {
         } else {
           setTimeout(() => {
             self.$f7.preloader.hide();
-            toast.success("Đặt lịch thành công !", {
+            toast.success(translate("Đặt lịch thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -535,7 +509,7 @@ export default class extends React.Component {
               }`}
               onClick={() => this.nextService()}
             >
-              <span>Chọn dịch vụ</span>
+              <span>{translate("Chọn dịch vụ")}</span>
               <div className="loading-icon">
                 <div className="loading-icon__item item-1"></div>
                 <div className="loading-icon__item item-2"></div>
@@ -557,7 +531,7 @@ export default class extends React.Component {
               }`}
               onClick={() => this.nextSuccessService()}
             >
-              <span>Đặt lịch ngay</span>
+              <span>{translate("Đặt lịch ngay")}</span>
               <div className="loading-icon">
                 <div className="loading-icon__item item-1"></div>
                 <div className="loading-icon__item item-2"></div>
@@ -639,7 +613,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Đặt lịch</span>
+              <span className="title">{translate("Đặt lịch")}</span>
             </div>
             <div className="page-navbar__noti">
               <BooksIcon />
@@ -663,7 +637,7 @@ export default class extends React.Component {
               >
                 <div className="number">1</div>
                 <div className="text">
-                  <span>Thời gian</span>
+                  <span>{translate("Thời gian")}</span>
                 </div>
               </Link>
               <Link
@@ -677,7 +651,7 @@ export default class extends React.Component {
               >
                 <div className="number">2</div>
                 <div className="text">
-                  <span>Đặt lịch</span>
+                  <span>{translate("Đặt lịch")}</span>
                 </div>
               </Link>
               <Link
@@ -688,7 +662,7 @@ export default class extends React.Component {
               >
                 <div className="number">3</div>
                 <div className="text">
-                  <span>Hoàn tất</span>
+                  <span>{translate("Hoàn tất")}</span>
                 </div>
               </Link>
             </div>
@@ -782,4 +756,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

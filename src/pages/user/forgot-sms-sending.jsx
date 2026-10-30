@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { f7, Link, Page } from "framework7-react";
 import userService from "../../service/user.service";
@@ -7,7 +9,7 @@ import { SERVER_APP } from "../../constants/config";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import { SMS_PHONE } from "../../constants/prom21";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -18,7 +20,7 @@ export default class extends React.Component {
   handleChangeInput = (event) => {};
 
   handleSubmit = (event) => {
-    f7.dialog.preloader("Đang thực hiện...");
+    f7.dialog.preloader(translate("Đang thực hiện..."));
     SMS_PHONE(
       JSON.stringify({
         phone: "0779262853",
@@ -85,9 +87,7 @@ export default class extends React.Component {
                 <div
                   className="text-uppercase fw-700"
                   style={{ fontSize: "13px" }}
-                >
-                  Sử dụng SIM
-                </div>
+                >{translate("Sử dụng SIM")}</div>
                 <div
                   className="position-relative d--f fw-700"
                   style={{
@@ -117,9 +117,7 @@ export default class extends React.Component {
                 <div
                   className="text-uppercase fw-700 mb-10px text-center"
                   style={{ fontSize: "13px", color: "#94a3b8" }}
-                >
-                  Soạn tin nhắn
-                </div>
+                >{translate("Soạn tin nhắn")}</div>
                 <div className="position-relative input-sms-code">
                   <input
                     disabled
@@ -140,7 +138,7 @@ export default class extends React.Component {
                   <CopyToClipboard
                     text={`Matkhau${window.DOMAIN.replace("https://", "").replace(".", "_")}`}
                     onCopy={() => {
-                      toast.success("Đã Copy !", {
+                      toast.success(translate("Đã Copy !"), {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 1000,
                       });
@@ -180,12 +178,10 @@ export default class extends React.Component {
                 <div
                   className="text-uppercase fw-700 mb-10px text-center d--f ai--c jc--c"
                   style={{ fontSize: "13px", color: "#94a3b8", gap: "10px" }}
-                >
-                  Gửi đến số
-                  <CopyToClipboard
+                >{translate("Gửi đến số")}<CopyToClipboard
                     text={"0779262853"}
                     onCopy={() => {
-                      toast.success("Đã Copy !", {
+                      toast.success(translate("Đã Copy !"), {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 1000,
                       });
@@ -274,10 +270,7 @@ export default class extends React.Component {
                     <path d="M12 8h.01" />
                   </svg>
                 </div>
-                <div className="fw-500" style={{ color: "#4b5563" }}>
-                  Sau khi nhắn tin thành công, bạn có thể thực hiện đăng nhập
-                  lại tài khoản với mật khẩu:
-                  <div
+                <div className="fw-500" style={{ color: "#4b5563" }}>{translate("Sau khi nhắn tin thành công, bạn có thể thực hiện đăng nhập lại tài khoản với mật khẩu:")}<div
                     style={{
                       color: "rgb(59, 130, 246)",
                       fontWeight: "bold",
@@ -295,7 +288,7 @@ export default class extends React.Component {
                     <CopyToClipboard
                       text={"1234"}
                       onCopy={() => {
-                        toast.success("Đã Copy !", {
+                        toast.success(translate("Đã Copy !"), {
                           position: toast.POSITION.TOP_LEFT,
                           autoClose: 1000,
                         });
@@ -336,9 +329,7 @@ export default class extends React.Component {
               }}
               className="w-100 fw-700 text-uppercase d--f ai--c jc--c text-white"
               onClick={this.handleSubmit}
-            >
-              Gửi ngay
-              <svg
+            >{translate("Gửi ngay")}<svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
@@ -356,13 +347,11 @@ export default class extends React.Component {
                 onClick={() => {
                   this.$f7router.back();
                 }}
-              >
-                Thay đổi số điện thoại
-              </div>
+              >{translate("Thay đổi số điện thoại")}</div>
             </div>
           </div>
         </div>
       </Page>
     );
   }
-}
+});

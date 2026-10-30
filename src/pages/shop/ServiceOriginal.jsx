@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import { Link, Navbar, Page, Toolbar } from "framework7-react";
 import React from "react";
 import NotificationIcon from "../../components/NotificationIcon";
@@ -10,7 +12,7 @@ import ShopListServiceItem from "./shopListServiceItem";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { fixedContentDomain } from "../../constants/helpers";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -59,7 +61,7 @@ export default class extends React.Component {
             </div>
             <div className="page-navbar__title">
               <span className="title">
-                {loading ? "Đang tải ..." : data?.root.Title}
+                {loading ? translate("Đang tải ...") : data?.root.Title}
               </span>
             </div>
             <div className="page-navbar__noti">
@@ -106,11 +108,9 @@ export default class extends React.Component {
             style={{
               fontSize: "16px",
             }}
-          >
-            Đặt lịch ngay
-          </Link>
+          >{translate("Đặt lịch ngay")}</Link>
         </Toolbar>
       </Page>
     );
   }
-}
+});

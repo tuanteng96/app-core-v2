@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Suspense } from "react";
 import bgHeaderTop from "../../assets/images/bg-header-home.png";
 import { Page, Link, Toolbar, f7, Sheet, Button } from "framework7-react";
@@ -46,7 +48,7 @@ import PopupImages from "./components/PopupImages";
 import ServiceHot3 from "./components/ServiceHot/ServiceHot3";
 import CardImageGallery from "./components/BannerSlide/CardImageGallery";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -152,7 +154,7 @@ export default class extends React.Component {
               autoClose: 2000,
             });
           } else {
-            toast.success("Cập nhật mật khẩu mới công !", {
+            toast.success(translate("Cập nhật mật khẩu mới công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1000,
             });
@@ -224,7 +226,7 @@ export default class extends React.Component {
                     >
                       <FaMapMarkerAlt />
                       <div className="location-name">
-                        {stockName && stockName ? stockName : "Bạn đang ở ?"}
+                        {stockName && stockName ? stockName : translate("Bạn đang ở ?")}
                       </div>
                       <div className="down">
                         <FaChevronDown />
@@ -243,7 +245,7 @@ export default class extends React.Component {
                     </button>
                     <input
                       type="text"
-                      placeholder="Bạn tìm gì hôm nay ?"
+                      placeholder={translate("Bạn tìm gì hôm nay ?")}
                       onFocus={this.searchPage}
                     ></input>
                   </div>
@@ -351,4 +353,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from "react";
 import {
   maxBookDate,
@@ -8,7 +10,7 @@ import {
 import { Popover, Link } from "framework7-react";
 import { toAbsoluteUrl } from "../constants/assetPath";
 
-export default class ItemCardService extends React.Component {
+class ItemCardService extends React.Component {
   checkStatus = (status) => {
     return status;
   };
@@ -44,18 +46,18 @@ export default class ItemCardService extends React.Component {
             <ul>
               {!window?.GlobalConfig?.APP?.Services?.PriceCardHide && (
                 <li>
-                  <span>Giá trị : </span>
+                  <span>{translate("Giá trị : ")}</span>
                   <span>{formatPriceVietnamese(item.OrderItem.ToPay)}</span>
                 </li>
               )}
               {maxBookDate(item.Services) && (
                 <li>
-                  <span>Dùng lần cuối : </span>
+                  <span>{translate("Dùng lần cuối : ")}</span>
                   <span>{maxBookDate(item.Services)}</span>
                 </li>
               )}
               <li>
-                <span>Ngày mua thẻ : </span>
+                <span>{translate("Ngày mua thẻ : ")}</span>
                 <span>{formatDateSv(item?.OrderItem?.CreateDate)}</span>
               </li>
               {item.Services &&
@@ -65,7 +67,7 @@ export default class ItemCardService extends React.Component {
                     : true,
                 ) && (
                   <li>
-                    <span>Hạn sử dụng : </span>
+                    <span>{translate("Hạn sử dụng : ")}</span>
                     <span>{formatDateSv(item.EndDate)}</span>
                   </li>
                 )}
@@ -119,12 +121,11 @@ export default class ItemCardService extends React.Component {
                   )}
                   {sub.Staffs &&
                     sub.Staffs.map((user, x) => (
-                      <div key={x}>
-                        Thực hiện : <span>{user.FullName}</span>
+                      <div key={x}>{translate("Thực hiện : ")}<span>{user.FullName}</span>
                       </div>
                     ))}
                   {(!sub.Staffs || sub.Staffs.length === 0) && (
-                    <div>Chưa có nhân viên thực hiện</div>
+                    <div>{translate("Chưa có nhân viên thực hiện")}</div>
                   )}
                 </div>
               </Popover>
@@ -135,3 +136,4 @@ export default class ItemCardService extends React.Component {
     );
   }
 }
+export default withLanguage(ItemCardService);

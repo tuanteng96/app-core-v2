@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translateMessage, translate } from "../../../i18n";
 import React, { useState } from "react";
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
@@ -27,8 +29,8 @@ const phoneRegExp = /((09|03|07|08|05)+([0-9]{8})\b)/g;
 
 const loginSchema = Yup.object().shape({
   phone: Yup.string()
-    .required("Vui lòng nhập số điện thoại.")
-    .matches(phoneRegExp, "Số điện thoại không hợp lệ."),
+    .required(() => translate("Vui lòng nhập số điện thoại."))
+    .matches(phoneRegExp, () => translate("Số điện thoại không hợp lệ.")),
 });
 
 function FormLoginSMS({ f7, f7router }) {
@@ -65,7 +67,7 @@ function FormLoginSMS({ f7, f7router }) {
 
   const onSubmit = (values, { setFieldError, open }) => {
     if (window?.GlobalConfig?.SMSOTP) {
-      f7.dialog.preloader("Đang gửi OTP ...");
+      f7.dialog.preloader(translate("Đang gửi OTP ..."));
       existPhoneMutation.mutate(
         { phone: values.phone },
         {
@@ -74,7 +76,7 @@ function FormLoginSMS({ f7, f7router }) {
               let CrMember = rs.find((item) => item.suffix === values.phone);
               if (!CrMember) {
                 f7.dialog.close();
-                setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+                setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
                 return;
               }
               const MemberID = CrMember?.id;
@@ -122,12 +124,12 @@ function FormLoginSMS({ f7, f7router }) {
                                     ) {
                                       f7.preloader.hide();
                                       f7.dialog.alert(
-                                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                                        translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                                       );
                                     } else {
                                       toast.error(
                                         data?.Status === -1
-                                          ? "Tài khoản của bạn đã bị vô hiệu hoá."
+                                          ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
                                           : data.error,
                                         {
                                           position: toast.POSITION.TOP_LEFT,
@@ -201,7 +203,7 @@ function FormLoginSMS({ f7, f7router }) {
               });
             } else {
               f7.dialog.close();
-              setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+              setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
             }
           },
         },
@@ -218,14 +220,14 @@ function FormLoginSMS({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.preloader.hide();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                      translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                     );
                   } else {
                     setErrors({
                       username:
                         data?.Status === -1
-                          ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                          : "Tài khoản & mật khẩu không chính xác.",
+                          ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                          : translate("Tài khoản & mật khẩu không chính xác."),
                     });
                     setFieldValue("password", "", false);
                     f7.preloader.hide();
@@ -286,7 +288,7 @@ function FormLoginSMS({ f7, f7router }) {
       const QRToken = QRValue.split("&")[0];
       const QRStocks = QRValue.split("&")[1];
 
-      f7.dialog.preloader(`Đang xử lý ...`);
+      f7.dialog.preloader(translate("Đang xử lý ..."));
       DeviceHelpers.get({
         success: ({ deviceId }) => {
           loginQRMutation.mutate(
@@ -297,13 +299,13 @@ function FormLoginSMS({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.dialog.close();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                      translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                     );
                   } else {
                     toast.error(
                       data?.Status === -1
-                        ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                        : "Mã QR Code không hợp lệ hoặc đã hết hạn.",
+                        ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                        : translate("Mã QR Code không hợp lệ hoặc đã hết hạn."),
                       {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 3000,
@@ -391,7 +393,7 @@ function FormLoginSMS({ f7, f7router }) {
 
             return (
               <Form>
-                <div className="title">Đăng nhập tài khoản</div>
+                <div className="title">{translate("Đăng nhập tài khoản")}</div>
                 <div className="page-login__form-item">
                   <div className="position-relative">
                     <NumberFormat
@@ -405,7 +407,7 @@ function FormLoginSMS({ f7, f7router }) {
                       )}
                       value={values.phone}
                       thousandSeparator={false}
-                      placeholder="Số điện thoại"
+                      placeholder={translate("Số điện thoại")}
                       onValueChange={(val) => {
                         setFieldValue("phone", val.value);
                       }}
@@ -424,7 +426,7 @@ function FormLoginSMS({ f7, f7router }) {
                   </div>
                   {errors.phone && touched.phone && (
                     <div className="text-danger font-size-min mt-3px">
-                      {errors.phone}
+                      {translateMessage(errors.phone)}
                     </div>
                   )}
                 </div>
@@ -436,7 +438,7 @@ function FormLoginSMS({ f7, f7router }) {
                       loginMutation.isLoading && "loading",
                     )}
                   >
-                    <span>Đăng nhập</span>
+                    <span>{translate("Đăng nhập")}</span>
                   </button>
                   {!window?.GlobalConfig?.APP?.OnlyStaff && (
                     <>
@@ -461,11 +463,11 @@ function FormLoginSMS({ f7, f7router }) {
                   >
                     {!window?.GlobalConfig?.APP?.OnlyStaff && (
                       <div>
-                        <Link href="/forgot/">Quên mật khẩu?</Link>
+                        <Link href="/forgot/">{translate("Quên mật khẩu?")}</Link>
                       </div>
                     )}
                     <div>
-                      <Link href="/login/">Đăng nhập bằng tài khoản</Link>
+                      <Link href="/login/">{translate("Đăng nhập bằng tài khoản")}</Link>
                     </div>
                   </div>
                 </div>
@@ -478,4 +480,4 @@ function FormLoginSMS({ f7, f7router }) {
   );
 }
 
-export default FormLoginSMS;
+export default withLanguage(FormLoginSMS);

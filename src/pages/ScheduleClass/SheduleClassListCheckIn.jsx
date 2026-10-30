@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar, f7 } from "framework7-react";
 import { IoReload } from "react-icons/io5";
@@ -11,7 +13,7 @@ import { SERVER_APP } from "../../constants/config";
 import { ref, set } from "firebase/database";
 import { database } from "../../firebase/firebase";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -257,7 +259,7 @@ export default class extends React.Component {
 
     OPEN_QRCODE().then(async (value) => {
       const member = getUser();
-      f7.dialog.preloader("Đang thực hiện ...");
+      f7.dialog.preloader(translate("Đang thực hiện ..."));
 
       let Domain = SERVER_APP.replace("https://", "")
         .replace(/\./g, "_")
@@ -361,20 +363,20 @@ export default class extends React.Component {
                 .then(() => {
                   this.loadRefresh(() => {
                     toast.success(
-                      "Check In thành công. Bạn có thể ký xác nhận trên IPAD tại quầy lễ tân.",
+                      translate("Check In thành công. Bạn có thể ký xác nhận trên IPAD tại quầy lễ tân."),
                     );
                     f7.dialog.close();
                   });
                 })
                 .catch((err) => {
                   toast.success(
-                    "Check In thành công. Không thể bật ký trên IPAD do lỗi cài đặt.",
+                    translate("Check In thành công. Không thể bật ký trên IPAD do lỗi cài đặt."),
                   );
                   f7.dialog.close();
                 });
             } else {
               this.loadRefresh(() => {
-                toast.success("Check In thành công.");
+                toast.success(translate("Check In thành công."));
                 f7.dialog.close();
               });
             }
@@ -383,12 +385,12 @@ export default class extends React.Component {
           }
         } else {
           this.loadRefresh();
-          toast.error("Lớp đã bị huỷ hoặc không tồn tại.");
+          toast.error(translate("Lớp đã bị huỷ hoặc không tồn tại."));
           f7.dialog.close();
         }
       } else {
         f7.dialog.close();
-        toast.error("Mã QR không hợp lệ.");
+        toast.error(translate("Mã QR không hợp lệ."));
       }
     });
   };
@@ -415,13 +417,13 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Lịch học hôm nay</span>
+              <span className="title">{translate("Lịch học hôm nay")}</span>
             </div>
             <div className="page-navbar__noti">
               <Link
                 noLinkClass
                 onClick={() => {
-                  f7.dialog.preloader("Đang tải ...");
+                  f7.dialog.preloader(translate("Đang tải ..."));
                   this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                     f7.dialog.close();
                   });
@@ -433,7 +435,7 @@ export default class extends React.Component {
           </div>
         </Navbar>
         <div className="p-15px">
-          {isLoading && "Đang tải"}
+          {isLoading && translate("Đang tải")}
           {!isLoading && (
             <>
               {Items &&
@@ -459,7 +461,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Ngày</div>
+                        <div className="text-muted">{translate("Ngày")}</div>
                         <div className="fw-500">
                           {moment(item?.TimeBegin).format("DD-MM-YYYY")}
                         </div>
@@ -470,7 +472,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Thời gian</div>
+                        <div className="text-muted">{translate("Thời gian")}</div>
                         <div className="fw-500">
                           {moment(item.TimeBegin).format("HH:mm")}
                           <span className="px-4px">-</span>
@@ -485,7 +487,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Học viên</div>
+                        <div className="text-muted">{translate("Học viên")}</div>
                         <div className="fw-500">
                           {item?.Member?.Lists?.length || 0}
                           <span className="px-2px">/</span>
@@ -498,12 +500,12 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">HLV</div>
+                        <div className="text-muted">{translate("HLV")}</div>
                         <div className="fw-500">
                           {item?.Member?.UserRequest && !item?.Teacher ? (
-                            "Chờ xác nhận"
+                            translate("Chờ xác nhận")
                           ) : (
-                            <>{item?.Teacher?.FullName || "Chưa có"}</>
+                            <>{item?.Teacher?.FullName || translate("Chưa có")}</>
                           )}
                         </div>
                       </div>
@@ -512,8 +514,7 @@ export default class extends React.Component {
                         style={{
                           borderBottom: "1px dashed #f0f0f0",
                         }}
-                      >
-                        Cơ sở {item?.Stock?.Title}
+                      >{translate("Cơ sở ")}{item?.Stock?.Title}
                       </div>
                     </div>
                     <div
@@ -1050,9 +1051,7 @@ export default class extends React.Component {
                     style={{
                       fontSize: "15px",
                     }}
-                  >
-                    Bạn không có lớp học.
-                  </div>
+                  >{translate("Bạn không có lớp học.")}</div>
                 </div>
               )}
             </>
@@ -1061,4 +1060,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

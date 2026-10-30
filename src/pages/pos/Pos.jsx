@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Link,
@@ -11,9 +13,7 @@ import {
 import ToolBarBottom from "../../components/ToolBarBottom";
 import PageNoData from "../../components/PageNoData";
 import moment from "moment";
-import "moment/locale/vi";
-moment.locale("vi");
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -48,9 +48,7 @@ export default class extends React.Component {
             </div>
           </div>
         </Navbar>
-        <div className="page-render">
-          Bán hàng
-          {/* <PageNoData text="Đang cập nhật ..." /> */}
+        <div className="page-render">{translate("Bán hàng")}{/* <PageNoData text="Đang cập nhật ..." /> */}
         </div>
 
         <Toolbar tabbar position="bottom">
@@ -59,4 +57,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

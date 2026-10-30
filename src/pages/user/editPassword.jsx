@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar } from "framework7-react";
 import bgImage from "../../assets/images/headerbottombgapp.png";
@@ -6,7 +8,7 @@ import { getUser, setUserLoginStorage } from "../../constants/user";
 import UserService from "../../service/user.service";
 import { toast } from "react-toastify";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -42,7 +44,7 @@ export default class extends React.Component {
       pwd === undefined ||
       pwd === ""
     ) {
-      toast.error("Vui lòng nhập đầy đủ thông tin.", {
+      toast.error(translate("Vui lòng nhập đầy đủ thông tin."), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 2500,
       });
@@ -53,7 +55,7 @@ export default class extends React.Component {
     }
     if (pwd !== repwd) {
       self.$f7.preloader.hide();
-      toast.error("Nhập lại mật khẩu mới không trùng khớp.", {
+      toast.error(translate("Nhập lại mật khẩu mới không trùng khớp."), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 2500,
       });
@@ -70,13 +72,13 @@ export default class extends React.Component {
           
           self.$f7.preloader.hide();
           if (response?.data?.data?.error || response?.data?.error) {
-            toast.error(response?.data?.data?.error || response?.data?.error || "Lỗi không xác định.", {
+            toast.error(response?.data?.data?.error || response?.data?.error || translate("Lỗi không xác định."), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 2000,
             });
             self.resetValue();
           } else {
-            toast.success("Cập nhật mật khẩu mới thành công !", {
+            toast.success(translate("Cập nhật mật khẩu mới thành công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1000,
             });
@@ -108,7 +110,7 @@ export default class extends React.Component {
                 <i className="las la-arrow-left"></i>
               </Link>
             </div>
-            <div className="name">Thay đổi Mật khẩu</div>
+            <div className="name">{translate("Thay đổi Mật khẩu")}</div>
             <img src={bgImage} />
           </div>
           <div className="profile-info">
@@ -119,43 +121,41 @@ export default class extends React.Component {
           <form>
             <div className="edit-email__box">
               <div className="note">
-                <span>(*)</span>Bạn muốn thay đổi mật khẩu hiện tại. Vui lòng
-                cập nhật đầy đủ thông tin dưới đây.
-              </div>
+                <span>(*)</span>{translate("Bạn muốn thay đổi mật khẩu hiện tại. Vui lòng cập nhật đầy đủ thông tin dưới đây.")}</div>
               <div className="box-form">
                 <div className="page-login__form-item">
-                  <label>Mật khẩu hiện tại</label>
+                  <label>{translate("Mật khẩu hiện tại")}</label>
                   <input
                     type="password"
                     name="crpwd"
                     value={this.state.crpwd || ""}
                     autoComplete="off"
                     onChange={this.handleChangeInput}
-                    placeholder="Nhập mật khẩu của bạn"
+                    placeholder={translate("Nhập mật khẩu của bạn")}
                     className="input-customs"
                   />
                 </div>
                 <div className="page-login__form-item">
-                  <label>Mật khẩu mới</label>
+                  <label>{translate("Mật khẩu mới")}</label>
                   <input
                     type="password"
                     name="pwd"
                     value={this.state.pwd || ""}
                     autoComplete="off"
                     onChange={this.handleChangeInput}
-                    placeholder="Nhập mật khẩu mới"
+                    placeholder={translate("Nhập mật khẩu mới")}
                     className="input-customs"
                   />
                 </div>
                 <div className="page-login__form-item">
-                  <label>Nhập lại mật khẩu mới</label>
+                  <label>{translate("Nhập lại mật khẩu mới")}</label>
                   <input
                     type="password"
                     value={this.state.repwd || ""}
                     name="repwd"
                     autoComplete="off"
                     onChange={this.handleChangeInput}
-                    placeholder="Nhập lại mật khẩu mới"
+                    placeholder={translate("Nhập lại mật khẩu mới")}
                     className="input-customs"
                   />
                 </div>
@@ -165,7 +165,7 @@ export default class extends React.Component {
                     className="btn-login btn-me btn-no-image"
                     onClick={() => this.savePassword()}
                   >
-                    <span>Lưu thay đổi</span>
+                    <span>{translate("Lưu thay đổi")}</span>
                   </button>
                 </div>
               </div>
@@ -175,4 +175,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import NewsDataService from "../../../../service/news.service";
@@ -11,7 +13,7 @@ import { getStockIDStorage, getUser } from "../../../../constants/user";
 import { OPEN_LINK } from "../../../../constants/prom21";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class SlideList extends React.Component {
+class SlideList extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -66,7 +68,7 @@ export default class SlideList extends React.Component {
       };
       BookDataService.bookContact(p)
         .then(({ data }) => {
-          toast.success("Đăng ký chương trình ưu đãi thành công !", {
+          toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -166,3 +168,4 @@ export default class SlideList extends React.Component {
     );
   }
 }
+export default withLanguage(SlideList);

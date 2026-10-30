@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Suspense } from "react";
 import { Page, Link, Toolbar } from "framework7-react";
 import ReactHtmlParser from "react-html-parser";
@@ -22,7 +24,7 @@ import {
 } from "../../constants/user";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -38,13 +40,13 @@ export default class extends React.Component {
     var date = d.getDate();
     var month = d.getMonth();
     var days = new Array(
-      "Chủ nhật",
-      "Thứ hai",
-      "Thứ ba",
-      "Thứ tư",
-      "Thứ năm",
-      "Thứ sáu",
-      "Thứ bảy"
+      translate("Chủ nhật"),
+      translate("Thứ hai"),
+      translate("Thứ ba"),
+      translate("Thứ tư"),
+      translate("Thứ năm"),
+      translate("Thứ sáu"),
+      translate("Thứ bảy")
     );
     var months = new Array(
       "1",
@@ -63,9 +65,9 @@ export default class extends React.Component {
     return (
       <div className="page-news__header-date">
         <div className="date">
-          {days[day]}, {date} tháng {months[month]}
+          {days[day]}, {date}{translate(" tháng ")}{months[month]}
         </div>
-        <h3>Hôm nay</h3>
+        <h3>{translate("Hôm nay")}</h3>
       </div>
     );
   };
@@ -228,10 +230,9 @@ export default class extends React.Component {
             </div>
             <div className="page-news__list">
               <div className="page-news__list-head">
-                <h5>Tin tức mới</h5>
+                <h5>{translate("Tin tức mới")}</h5>
                 <div className="all">
-                  <Link href="/news-list/">
-                    Xem tất cả <i className="las la-angle-right"></i>
+                  <Link href="/news-list/">{translate("Xem tất cả ")}<i className="las la-angle-right"></i>
                   </Link>
                 </div>
               </div>
@@ -279,4 +280,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import { Link, Navbar, Page, Sheet, Toolbar } from "framework7-react";
 import NotificationIcon from "../../../components/NotificationIcon";
@@ -10,40 +12,38 @@ import {
   getUser,
 } from "../../../constants/user";
 import staffService from "../../../service/staff.service";
-import "moment/locale/vi";
 import moment from "moment";
 import { fixedContentDomain } from "../../../constants/helpers";
-moment.locale("vi");
 
 const dateConfig = {
   hour: {
     format: "hh",
-    caption: "Giờ",
+    get caption() { return translate("Giờ"); },
     step: 1,
   },
   minute: {
     format: "mm",
-    caption: "Phút",
+    get caption() { return translate("Phút"); },
     step: 1,
   },
   date: {
-    caption: "Ngày",
+    get caption() { return translate("Ngày"); },
     format: "D",
     step: 1,
   },
   month: {
-    caption: "Tháng",
+    get caption() { return translate("Tháng"); },
     format: "M",
     step: 1,
   },
   year: {
-    caption: "Năm",
+    get caption() { return translate("Năm"); },
     format: "YYYY",
     step: 1,
   },
 };
 
-export default class employeeServiceDiary extends React.Component {
+class employeeServiceDiary extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -197,8 +197,7 @@ export default class employeeServiceDiary extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Nhật ký {arrNoti && arrNoti.length > 0 && `(${arrNoti.length})`}
+              <span className="title">{translate("Nhật ký ")}{arrNoti && arrNoti.length > 0 && `(${arrNoti.length})`}
               </span>
             </div>
             <div className="page-navbar__noti">
@@ -221,7 +220,7 @@ export default class employeeServiceDiary extends React.Component {
               ))}
             </ul>
           ) : (
-            <PageNoData text="Không có nhật ký." />
+            <PageNoData text={translate("Không có nhật ký.")} />
           )}
         </div>
 
@@ -240,10 +239,10 @@ export default class employeeServiceDiary extends React.Component {
               <div className="sheet-pay-body">
                 <div className="sheet-pay-body__form pb-0">
                   <div className="item">
-                    <label>Ghi chú</label>
+                    <label>{translate("Ghi chú")}</label>
                     <textarea
                       name="Note"
-                      placeholder="Nhập nhật ký cần lưu ..."
+                      placeholder={translate("Nhập nhật ký cần lưu ...")}
                       onChange={this.handleNote}
                       value={Note || ""}
                       ref={(text) => {
@@ -261,7 +260,7 @@ export default class employeeServiceDiary extends React.Component {
                         checked={isPublic || false}
                       />
                       <label htmlFor="view">
-                        <span>Khách hàng xem</span>
+                        <span>{translate("Khách hàng xem")}</span>
                       </label>
                     </div>
                   </div>
@@ -275,7 +274,7 @@ export default class employeeServiceDiary extends React.Component {
                         checked={IsNoti || false}
                       />
                       <label htmlFor="IsNoti">
-                        <span>Đặt lịch nhắc</span>
+                        <span>{translate("Đặt lịch nhắc")}</span>
                       </label>
                     </div>
                     {IsNoti && (
@@ -296,7 +295,7 @@ export default class employeeServiceDiary extends React.Component {
                         >
                           {notiDate
                             ? moment(notiDate).format("HH:mm DD-MM-YYYY")
-                            : "Chọn thời gian nhắc lịch"}
+                            : translate("Chọn thời gian nhắc lịch")}
                         </div>
                         {notiDate && (
                           <div
@@ -311,8 +310,8 @@ export default class employeeServiceDiary extends React.Component {
                   </div>
                   <DatePicker
                     theme="ios"
-                    cancelText="Đóng"
-                    confirmText="Chọn"
+                    cancelText={translate("Đóng")}
+                    confirmText={translate("Chọn")}
                     headerFormat="hh:mm DD/MM/YYYY"
                     showCaption={true}
                     dateConfig={dateConfig}
@@ -331,7 +330,7 @@ export default class employeeServiceDiary extends React.Component {
                     }`}
                     onClick={() => this.orderSubmit()}
                   >
-                    <span>Thêm mới nhật ký</span>
+                    <span>{translate("Thêm mới nhật ký")}</span>
                     <div className="loading-icon">
                       <div className="loading-icon__item item-1"></div>
                       <div className="loading-icon__item item-2"></div>
@@ -351,7 +350,7 @@ export default class employeeServiceDiary extends React.Component {
                 className={`page-btn-order btn-submit-order`}
                 onClick={() => this.openSheet()}
               >
-                <span>Thêm mới</span>
+                <span>{translate("Thêm mới")}</span>
               </button>
             </div>
           </div>
@@ -360,3 +359,4 @@ export default class employeeServiceDiary extends React.Component {
     );
   }
 }
+export default withLanguage(employeeServiceDiary);

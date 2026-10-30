@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -202,7 +204,7 @@ function StocksProvinces({ isOpen, onClose, Stocks, onChange, StockActive }) {
                     </a>
                   </div>
                   <div className="page-navbar__title">
-                    <span className="title">Cơ sở thuộc thành phố ?</span>
+                    <span className="title">{translate("Cơ sở thuộc thành phố ?")}</span>
                   </div>
                 </div>
                 <div
@@ -414,4 +416,4 @@ function StocksProvinces({ isOpen, onClose, Stocks, onChange, StockActive }) {
   );
 }
 
-export default StocksProvinces;
+export default withLanguage(StocksProvinces);

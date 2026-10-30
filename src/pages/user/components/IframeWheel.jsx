@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, {
   forwardRef,
   useEffect,
@@ -171,9 +173,7 @@ function WinnerModal({ data, prize, onClose, params }) {
                         padding: "0 0.75rem",
                         zIndex: "20",
                       }}
-                    >
-                      Bạn nhận được
-                    </div>
+                    >{translate("Bạn nhận được")}</div>
                     <div
                       className="position-absolute w-100"
                       style={{
@@ -201,9 +201,7 @@ function WinnerModal({ data, prize, onClose, params }) {
                     bottom: "2rem",
                     fontWeight: "500",
                   }}
-                >
-                  HSD :
-                  <span className="pl-5px">
+                >{translate("HSD :")}<span className="pl-5px">
                     {moment(
                       data?.ExpiredDate || params?.EndDate,
                       "DD-MM-YYYY",
@@ -253,9 +251,7 @@ function WinnerModal({ data, prize, onClose, params }) {
                   left: "50%",
                   transform: "translateX(-50%)",
                 }}
-              >
-                Đóng
-              </div>
+              >{translate("Đóng")}</div>
 
               {/* Trang trí trái */}
               <div
@@ -375,7 +371,7 @@ const IframeWheel = forwardRef(({ f7, params }, ref) => {
     if (!data?.unlimitedTurns && data?.contact) {
       if (!isShowingError.current) {
         isShowingError.current = true;
-        toast.error("Bạn đã hết lượt quay.", {
+        toast.error(translate("Bạn đã hết lượt quay."), {
           onClose: () => {
             isShowingError.current = false;
           },
@@ -597,24 +593,14 @@ const IframeWheel = forwardRef(({ f7, params }, ref) => {
               alt=""
             />
           </div>
-          <div className="mb-20px">
-            Bấm "QUAY" để bắt đầu quay vòng quay. Ô giải thưởng nào dừng lại ở
-            vị trí mũi tên khi vòng quay kết thúc bạn sẽ nhận được giải thưởng
-            tương ứng.
-          </div>
+          <div className="mb-20px">{translate("Bấm \"QUAY\" để bắt đầu quay vòng quay. Ô giải thưởng nào dừng lại ở vị trí mũi tên khi vòng quay kết thúc bạn sẽ nhận được giải thưởng tương ứng.")}</div>
 
           {!data?.unlimitedTurns && (
-            <div className="text-center mb-5px">
-              Khách hàng có
-              <span className="px-5px">{data?.contact ? "0" : "1"}</span>
-              lượt quay.
-            </div>
+            <div className="text-center mb-5px">{translate("Khách hàng có")}<span className="px-5px">{data?.contact ? "0" : "1"}</span>{translate("lượt quay.")}</div>
           )}
           <PrizePicker data={data?.data || []}>
             {({ open }) => (
-              <div className="text-underline fw-500" onClick={open}>
-                Danh sách giải thưởng
-              </div>
+              <div className="text-underline fw-500" onClick={open}>{translate("Danh sách giải thưởng")}</div>
             )}
           </PrizePicker>
         </div>
@@ -645,4 +631,4 @@ const IframeWheel = forwardRef(({ f7, params }, ref) => {
   );
 });
 
-export default IframeWheel;
+export default withLanguage(IframeWheel);

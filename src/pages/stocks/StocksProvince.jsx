@@ -1,12 +1,12 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar } from "framework7-react";
 
 import moment from "moment";
-import "moment/locale/vi";
 import axios from "axios";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -31,7 +31,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Cơ sở thuộc thành phố ?</span>
+              <span className="title">{translate("Cơ sở thuộc thành phố ?")}</span>
             </div>
           </div>
         </Navbar>
@@ -57,4 +57,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

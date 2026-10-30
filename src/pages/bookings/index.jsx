@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Link, Navbar, Page } from "framework7-react";
 import { useState } from "react";
@@ -53,7 +55,7 @@ const Booking = () => {
                     height: "48px",
                   }}
                 >
-                  <span>Đặt lịch ngay</span>
+                  <span>{translate("Đặt lịch ngay")}</span>
                   <div className="loading-icon">
                     <div className="loading-icon__item item-1"></div>
                     <div className="loading-icon__item item-2"></div>
@@ -70,7 +72,7 @@ const Booking = () => {
   );
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -87,7 +89,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Đặt lịch dịch vụ</span>
+              <span className="title">{translate("Đặt lịch dịch vụ")}</span>
             </div>
             {/* <div className="page-navbar__noti">
               <BooksIcon />
@@ -98,4 +100,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

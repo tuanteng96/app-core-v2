@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
 import ReactHtmlParser from "react-html-parser";
@@ -10,7 +12,7 @@ import { iOS } from "../../constants/helpers";
 import { OPEN_LINK } from "../../constants/prom21";
 import { convertGoogleEmbedToPlaceUrl } from "../../constants/format";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -131,9 +133,7 @@ export default class extends React.Component {
                     }
                   )
                 }
-              >
-                Hệ thống cơ sở
-              </span>
+              >{translate("Hệ thống cơ sở")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -211,10 +211,10 @@ export default class extends React.Component {
                         </li>
                         <li className="phone">
                           <i className="las la-phone-volume"></i>
-                          {item.LinkSEO || "Chưa có"}
+                          {item.LinkSEO || translate("Chưa có")}
                         </li>
                         <li className="time">
-                          <span>Đang mở cửa</span>
+                          <span>{translate("Đang mở cửa")}</span>
                         </li>
                       </ul>
                     </div>
@@ -249,10 +249,10 @@ export default class extends React.Component {
                         </li>
                         <li className="phone">
                           <i className="las la-phone-volume"></i>
-                          {item.FileName || "Chưa có"}
+                          {item.FileName || translate("Chưa có")}
                         </li>
                         <li className="time">
-                          <span>Đang mở cửa</span>
+                          <span>{translate("Đang mở cửa")}</span>
                         </li>
                       </ul>
                     </div>
@@ -267,4 +267,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

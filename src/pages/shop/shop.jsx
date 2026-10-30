@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
 import AdvDataService from "../../service/adv.service";
@@ -8,7 +10,7 @@ import ProductItemCategory from "./components/Product/ProductItemCategory";
 import SkeletonItemCategory from "./components/Product/SkeletonItemCategory";
 import CartToolBar from "../../components/CartToolBar";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -76,7 +78,7 @@ export default class extends React.Component {
               )}
             </div>
             <div className="page-navbar__title">
-              <span className="title">Mua hàng</span>
+              <span className="title">{translate("Mua hàng")}</span>
             </div>
             {window?.GlobalConfig?.APP?.UIBase ? (
               <div className="page-navbar__cart">
@@ -116,4 +118,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

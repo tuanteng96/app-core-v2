@@ -2,9 +2,7 @@ import React from "react";
 import { Page, Link, Navbar } from "framework7-react";
 
 import moment from "moment";
-import "moment/locale/vi";
 import axios from "axios";
-moment.locale("vi");
 
 export default class extends React.Component {
   constructor() {

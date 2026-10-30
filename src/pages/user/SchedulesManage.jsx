@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -19,7 +21,7 @@ import { getUser } from "../../constants/user";
 import { groupbyDDHHMM2 } from "../../constants/format";
 import { toast } from "react-toastify";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -76,12 +78,12 @@ export default class extends React.Component {
       ],
     };
     const _this = this;
-    _this.$f7.dialog.confirm("Bạn chắc chắn mình muốn hủy lịch ?", () => {
+    _this.$f7.dialog.confirm(translate("Bạn chắc chắn mình muốn hủy lịch ?"), () => {
       _this.$f7.preloader.show();
       BookDataService.bookDelete(dataSubmit)
         .then((response) => {
           _this.$f7.preloader.hide();
-          toast.success("Hủy lịch thành công !", {
+          toast.success(translate("Hủy lịch thành công !"), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 3000,
           });
@@ -121,7 +123,7 @@ export default class extends React.Component {
             </div>
             <div className="page-navbar__title">
               <span className="title">
-                {isBook ? "Quản lý đặt lịch" : "Dự kiến đặt lịch"}
+                {isBook ? translate("Quản lý đặt lịch") : translate("Dự kiến đặt lịch")}
               </span>
             </div>
             <div className="page-navbar__noti">
@@ -161,9 +163,7 @@ export default class extends React.Component {
                         width: "100%",
                       }}
                       popoverClose
-                    >
-                      Danh sách lịch học
-                    </Link>
+                    >{translate("Danh sách lịch học")}</Link>
                   )}
                   <Link
                     style={{
@@ -175,9 +175,7 @@ export default class extends React.Component {
                     }}
                     popoverClose
                     onClick={() => this.setState({ isBook: true })}
-                  >
-                    Danh sách đặt lịch
-                  </Link>
+                  >{translate("Danh sách đặt lịch")}</Link>
                   <Link
                     style={{
                       display: "block",
@@ -187,9 +185,7 @@ export default class extends React.Component {
                     }}
                     popoverClose
                     onClick={() => this.setState({ isBook: false })}
-                  >
-                    Dự kiến đặt lịch
-                  </Link>
+                  >{translate("Dự kiến đặt lịch")}</Link>
                 </div>
               </Popover>
             </div>
@@ -213,4 +209,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

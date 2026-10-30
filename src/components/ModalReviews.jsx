@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from "react";
 import IconBlackClose from "../assets/images/close-black.png";
 import { Link, Page, Sheet } from "framework7-react";
@@ -10,7 +12,7 @@ import moment from "moment";
 let ItemsIpad = [
   {
     value: 1,
-    desc: "Rất không hài lòng",
+    get desc() { return translate("Rất không hài lòng"); },
     feedbacks: [
       "Thất vọng về thái độ phục vụ của nhân viên",
       "Chất lượng dịch vụ kém",
@@ -22,7 +24,7 @@ let ItemsIpad = [
   },
   {
     value: 2,
-    desc: "Chưa được tốt",
+    get desc() { return translate("Chưa được tốt"); },
     feedbacks: [
       "Thất vọng về thái độ phục vụ của nhân viên",
       "Chất lượng dịch vụ kém",
@@ -34,7 +36,7 @@ let ItemsIpad = [
   },
   {
     value: 3,
-    desc: "Bình thường",
+    get desc() { return translate("Bình thường"); },
     feedbacks: [
       "Thái độ phục vụ của nhân viên không thân thiện",
       "Chất lượng dịch vụ ở mức trung bình",
@@ -46,7 +48,7 @@ let ItemsIpad = [
   },
   {
     value: 4,
-    desc: "Gần như hoàn hảo",
+    get desc() { return translate("Gần như hoàn hảo"); },
     feedbacks: [
       "Nhân viên phục vụ thân thiện",
       "Trang thiết bị hiện đại",
@@ -58,7 +60,7 @@ let ItemsIpad = [
   },
   {
     value: 5,
-    desc: "Hoàn hảo",
+    get desc() { return translate("Hoàn hảo"); },
     feedbacks: [
       "Thái độ nhân viên rất tốt",
       "Rất hài lòng về chất lượng dịch vụ",
@@ -69,7 +71,7 @@ let ItemsIpad = [
   },
 ];
 
-export default class ModalReviews extends React.Component {
+class ModalReviews extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -167,7 +169,7 @@ export default class ModalReviews extends React.Component {
           this.setState({
             isReview: false,
           });
-          toast.success("Đánh giá dịch vụ thành công !", {
+          toast.success(translate("Đánh giá dịch vụ thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -206,11 +208,9 @@ export default class ModalReviews extends React.Component {
         <div className="sheet-reviews-service__box">
           <div className="top">
             <div className="close" onClick={() => this.closeReviews()}>
-              <img src={IconBlackClose} alt="Đóng" />
+              <img src={IconBlackClose} alt={translate("Đóng")} />
             </div>
-            <div className="title">
-              Đánh giá dịch vụ (
-              {arrReview &&
+            <div className="title">{translate("Đánh giá dịch vụ (")}{arrReview &&
                 moment(arrReview[0]?.os?.BookDate).format("DD/MM/YYYY")}
               )
             </div>
@@ -595,7 +595,7 @@ export default class ModalReviews extends React.Component {
                             onChange={this.handleCheck}
                           />
                           <label htmlFor={`fb-${index}`}>
-                            <span>{item}</span>
+                            <span>{translate(item)}</span>
                           </label>
                         </div>
                       </div>
@@ -608,7 +608,7 @@ export default class ModalReviews extends React.Component {
                   <textarea
                     name="RateNote"
                     onChange={this.onChangeRateNote}
-                    placeholder="Chia sẻ đánh giá của bạn. Đánh giá của bạn sẽ được giữ dưới chế độ ẩn danh."
+                    placeholder={translate("Chia sẻ đánh giá của bạn. Đánh giá của bạn sẽ được giữ dưới chế độ ẩn danh.")}
                     rows="2"
                   ></textarea>
                 </div>
@@ -620,13 +620,9 @@ export default class ModalReviews extends React.Component {
               type="button"
               className="btn-reviews"
               onClick={() => this.postReviews()}
-            >
-              Gửi đánh giá
-            </button>
+            >{translate("Gửi đánh giá")}</button>
             <div className="text-center mt-10px py-5px">
-              <Link onClick={() => this.viewRating()}>
-                Đánh giá theo từng dịch vụ
-              </Link>
+              <Link onClick={() => this.viewRating()}>{translate("Đánh giá theo từng dịch vụ")}</Link>
             </div>
           </div>
         </div>
@@ -634,3 +630,4 @@ export default class ModalReviews extends React.Component {
     );
   }
 }
+export default withLanguage(ModalReviews);

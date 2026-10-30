@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import { useFormikContext } from "formik";
 
@@ -17,7 +19,7 @@ const counterButtonStyle = {
   cursor: "pointer",
 };
 
-export default function BookingPeople() {
+function BookingPeople() {
   const { values, setFieldValue, handleBlur } = useFormikContext();
   const count = Number(values.AmountPeople) || 1;
 
@@ -29,7 +31,7 @@ export default function BookingPeople() {
 
   return (
     <div className="page-schedule__location">
-      <h5>Số lượng khách</h5>
+      <h5>{translate("Số lượng khách")}</h5>
       <div
         style={{
           display: "flex",
@@ -40,9 +42,7 @@ export default function BookingPeople() {
           margin: "15px 0",
         }}
       >
-        <label htmlFor="booking-people" style={{ fontSize: "14px", color: "#475569" }}>
-          Số khách đặt lịch
-        </label>
+        <label htmlFor="booking-people" style={{ fontSize: "14px", color: "#475569" }}>{translate("Số khách đặt lịch")}</label>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
           <button
             type="button"
@@ -52,7 +52,7 @@ export default function BookingPeople() {
               color: count <= 1 ? "#94a3b8" : counterButtonStyle.color,
               cursor: count <= 1 ? "not-allowed" : "pointer",
             }}
-            aria-label="Giảm số lượng khách"
+            aria-label={translate("Giảm số lượng khách")}
             disabled={count <= 1}
             onClick={() => changeCount(count - 1)}
           >
@@ -99,7 +99,7 @@ export default function BookingPeople() {
           <button
             type="button"
             style={counterButtonStyle}
-            aria-label="Tăng số lượng khách"
+            aria-label={translate("Tăng số lượng khách")}
             onClick={() => changeCount(count + 1)}
           >
             <i className="las la-plus" aria-hidden="true"></i>
@@ -109,3 +109,4 @@ export default function BookingPeople() {
     </div>
   );
 }
+export default withLanguage(BookingPeople);

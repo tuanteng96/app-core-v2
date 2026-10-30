@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import React from "react";
 import PropTypes from "prop-types";
 import { Link, Popover } from "framework7-react";
@@ -58,7 +59,7 @@ function PrivateNavReport({
                   : "#bbbbbb",
             }}
           ></i>
-          <span>Báo cáo</span>
+          <span>{translate("Báo cáo")}</span>
         </Link>
         <Popover className="popover-report">
           <div
@@ -81,9 +82,7 @@ function PrivateNavReport({
               href="/report-tq/"
               className=""
               popoverClose
-            >
-              Báo cáo tổng quan
-            </Link>
+            >{translate("Báo cáo tổng quan")}</Link>
             <Link
               style={{
                 display: "block",
@@ -95,9 +94,7 @@ function PrivateNavReport({
               href="/report/"
               className=""
               popoverClose
-            >
-              Báo cáo chi tiết
-            </Link>
+            >{translate("Báo cáo chi tiết")}</Link>
           </div>
         </Popover>
       </>

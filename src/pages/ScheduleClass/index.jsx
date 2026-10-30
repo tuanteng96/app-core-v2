@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -14,7 +16,7 @@ import {
 import { IoCalendarOutline } from "react-icons/io5";
 import FormScheduleClass from "./FormScheduleClass";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -41,7 +43,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Đặt lịch theo lớp</span>
+              <span className="title">{translate("Đặt lịch theo lớp")}</span>
             </div>
             <div className="page-navbar__noti">
               <Link noLinkClass href="/schedule-os-list/">
@@ -54,4 +56,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

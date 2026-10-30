@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -20,7 +22,7 @@ import { getUser } from "../../constants/user";
 import { toast } from "react-toastify";
 import BookDataService from "../../service/book.service";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -113,24 +115,24 @@ export default class extends React.Component {
     const member = getUser();
     f7.dialog
       .create({
-        title: "Thông báo",
-        text: `Bạn muốn huỷ lịch lớp ${item?.Class?.Title} ngày ${moment(
+        title: translate("Thông báo"),
+        text: translate("Bạn muốn huỷ lịch lớp {{value0}} ngày {{value1}} ({{value2}} - {{value3}})", { value0: item?.Class?.Title, value1: moment(
           item.TimeBegin,
-        ).format("DD-MM-YYYY")} (${moment(item.TimeBegin).format(
+        ).format("DD-MM-YYYY"), value2: moment(item.TimeBegin).format(
           "HH:mm",
-        )} - ${moment(item.TimeBegin)
+        ), value3: moment(item.TimeBegin)
           .add(item?.Class?.Minutes, "minute")
-          .format("HH:mm")})`,
+          .format("HH:mm") }),
         buttons: [
           {
-            text: "Đóng",
+            text: translate("Đóng"),
             close: true,
           },
           {
-            text: "Huỷ lịch",
+            text: translate("Huỷ lịch"),
             close: true,
             onClick: async () => {
-              f7.dialog.preloader("Đang thực hiện ...");
+              f7.dialog.preloader(translate("Đang thực hiện ..."));
 
               let rsClass = await userService.getSheduleOsList({
                 StockID: [],
@@ -251,7 +253,7 @@ export default class extends React.Component {
                         }
 
                         f7.dialog.close();
-                        toast.success("Huỷ lịch thành công.");
+                        toast.success(translate("Huỷ lịch thành công."));
                       },
                     );
                   } else {
@@ -259,20 +261,20 @@ export default class extends React.Component {
                       { ...this.state.filters, Pi: 1 },
                       () => {
                         f7.dialog.close();
-                        toast.success("Xảy ra lỗi. Vui lòng thử lại");
+                        toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
                       },
                     );
                   }
                 } else {
                   this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                     f7.dialog.close();
-                    toast.success("Xảy ra lỗi. Vui lòng thử lại");
+                    toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
                   });
                 }
               } else {
                 this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                   f7.dialog.close();
-                  toast.success("Lịch đã bị huỷ hoặc lớp đã bị xoá.");
+                  toast.success(translate("Lịch đã bị huỷ hoặc lớp đã bị xoá."));
                 });
               }
             },
@@ -286,24 +288,24 @@ export default class extends React.Component {
     const member = getUser();
     f7.dialog
       .create({
-        title: "Thông báo",
-        text: `Để thay đổi lịch lớp ${item?.Class?.Title} ngày ${moment(
+        title: translate("Thông báo"),
+        text: translate("Để thay đổi lịch lớp {{value0}} ngày {{value1}} ({{value2}} - {{value3}}) bạn cần huỷ lịch và tạo lịch mới.", { value0: item?.Class?.Title, value1: moment(
           item.TimeBegin,
-        ).format("DD-MM-YYYY")} (${moment(item.TimeBegin).format(
+        ).format("DD-MM-YYYY"), value2: moment(item.TimeBegin).format(
           "HH:mm",
-        )} - ${moment(item.TimeBegin)
+        ), value3: moment(item.TimeBegin)
           .add(item?.Class?.Minutes, "minute")
-          .format("HH:mm")}) bạn cần huỷ lịch và tạo lịch mới.`,
+          .format("HH:mm") }),
         buttons: [
           {
-            text: "Đóng",
+            text: translate("Đóng"),
             close: true,
           },
           {
-            text: "Huỷ lịch",
+            text: translate("Huỷ lịch"),
             close: true,
             onClick: async () => {
-              f7.dialog.preloader("Đang thực hiện ...");
+              f7.dialog.preloader(translate("Đang thực hiện ..."));
 
               let rsClass = await userService.getSheduleOsList({
                 StockID: [],
@@ -427,7 +429,7 @@ export default class extends React.Component {
                             });
                         }
 
-                        toast.success("Huỷ lịch thành công.");
+                        toast.success(translate("Huỷ lịch thành công."));
                       },
                     );
                   } else {
@@ -435,20 +437,20 @@ export default class extends React.Component {
                       { ...this.state.filters, Pi: 1 },
                       () => {
                         f7.dialog.close();
-                        toast.success("Xảy ra lỗi. Vui lòng thử lại");
+                        toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
                       },
                     );
                   }
                 } else {
                   this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                     f7.dialog.close();
-                    toast.success("Xảy ra lỗi. Vui lòng thử lại");
+                    toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
                   });
                 }
               } else {
                 this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                   f7.dialog.close();
-                  toast.success("Lịch đã bị huỷ hoặc lớp đã bị xoá.");
+                  toast.success(translate("Lịch đã bị huỷ hoặc lớp đã bị xoá."));
                 });
               }
             },
@@ -480,13 +482,13 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Quản lý lịch học</span>
+              <span className="title">{translate("Quản lý lịch học")}</span>
             </div>
             <div className="page-navbar__noti">
               <Link
                 noLinkClass
                 onClick={() => {
-                  f7.dialog.preloader("Đang tải ...");
+                  f7.dialog.preloader(translate("Đang tải ..."));
                   this.getSheduleList({ ...this.state.filters, Pi: 1 }, () => {
                     f7.dialog.close();
                   });
@@ -498,7 +500,7 @@ export default class extends React.Component {
           </div>
         </Navbar>
         <div className="p-15px">
-          {isLoading && "Đang tải"}
+          {isLoading && translate("Đang tải")}
           {!isLoading && (
             <>
               {Items &&
@@ -524,7 +526,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Ngày</div>
+                        <div className="text-muted">{translate("Ngày")}</div>
                         <div className="fw-500">
                           {moment(item?.TimeBegin).format("DD-MM-YYYY")}
                         </div>
@@ -535,7 +537,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Thời gian</div>
+                        <div className="text-muted">{translate("Thời gian")}</div>
                         <div className="fw-500">
                           {moment(item.TimeBegin).format("HH:mm")}
                           <span className="px-4px">-</span>
@@ -550,7 +552,7 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">Học viên</div>
+                        <div className="text-muted">{translate("Học viên")}</div>
                         <div className="fw-500">
                           {item?.Member?.Lists?.length || 0}
                           <span className="px-2px">/</span>
@@ -563,12 +565,12 @@ export default class extends React.Component {
                           borderBottom: "1px dashed #f0f0f0",
                         }}
                       >
-                        <div className="text-muted">HLV</div>
+                        <div className="text-muted">{translate("HLV")}</div>
                         <div className="fw-500">
                           {item?.Member?.UserRequest && !item?.Teacher ? (
-                            "Chờ xác nhận"
+                            translate("Chờ xác nhận")
                           ) : (
-                            <>{item?.Teacher?.FullName || "Chưa có"}</>
+                            <>{item?.Teacher?.FullName || translate("Chưa có")}</>
                           )}
                         </div>
                       </div>
@@ -577,8 +579,7 @@ export default class extends React.Component {
                         style={{
                           borderBottom: "1px dashed #f0f0f0",
                         }}
-                      >
-                        Cơ sở {item?.Stock?.Title}
+                      >{translate("Cơ sở ")}{item?.Stock?.Title}
                       </div>
                     </div>
 
@@ -614,13 +615,11 @@ export default class extends React.Component {
                                 Pi: 1,
                               });
                               toast.success(
-                                "Bạn không thể thay đổi lịch vì đã quá thời gian cho phép thay đổi.",
+                                translate("Bạn không thể thay đổi lịch vì đã quá thời gian cho phép thay đổi."),
                               );
                             }
                           }}
-                        >
-                          Thay đổi lịch
-                        </button>
+                        >{translate("Thay đổi lịch")}</button>
                         <button
                           onClick={() => {
                             if (
@@ -637,7 +636,7 @@ export default class extends React.Component {
                                 Pi: 1,
                               });
                               this.toast.success(
-                                "Bạn không thể huỷ lịch lịch vì đã quá thời gian cho phép huỷ lịch.",
+                                translate("Bạn không thể huỷ lịch lịch vì đã quá thời gian cho phép huỷ lịch."),
                               );
                             }
                           }}
@@ -646,9 +645,7 @@ export default class extends React.Component {
                           style={{
                             height: "35px",
                           }}
-                        >
-                          Huỷ lịch
-                        </button>
+                        >{translate("Huỷ lịch")}</button>
                       </div>
                     )}
                   </div>
@@ -1166,9 +1163,7 @@ export default class extends React.Component {
                     style={{
                       fontSize: "15px",
                     }}
-                  >
-                    Bạn không có lớp học.
-                  </div>
+                  >{translate("Bạn không có lớp học.")}</div>
                 </div>
               )}
             </>
@@ -1177,4 +1172,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

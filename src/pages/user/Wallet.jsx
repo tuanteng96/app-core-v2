@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -21,12 +23,10 @@ import {
   arrSortDateTime,
 } from "../../constants/format";
 import moment from "moment";
-import "moment/locale/vi";
 import NotificationIcon from "../../components/NotificationIcon";
 import WalletCardModal from "./Wallet/WalletCardModal";
 import Skeleton from "react-loading-skeleton";
 import PageNoData from "../../components/PageNoData";
-moment.locale("vi");
 
 const MUA_HANG = "MUA_HANG";
 const HOAN_TIEN = "HOAN_TIEN";
@@ -67,9 +67,9 @@ class MM {
 
     //on app
     TypeDesc: {
-      MUA_HANG: "Tích lũy mua hàng",
-      THANH_TOAN_DH: "Thanh toán đơn hàng",
-      NAP_QUY: "Nạp tiền ví điện tử",
+      get MUA_HANG() { return translate("Tích lũy mua hàng"); },
+      get THANH_TOAN_DH() { return translate("Thanh toán đơn hàng"); },
+      get NAP_QUY() { return translate("Nạp tiền ví điện tử"); },
     },
   };
 
@@ -179,7 +179,7 @@ function clone(x) {
   return JSON.parse(JSON.stringify(x));
 }
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -252,47 +252,47 @@ export default class extends React.Component {
   vietnamesText = (item) => {
     switch (true) {
       case item.Type === "NAP_QUY" && item.Source === "" && item.Value >= 0:
-        return "Nạp ví";
+        return translate("Nạp ví");
       case item.Type === "NAP_QUY" && item.Value < 0 && item.Source === "":
-        return "Trừ ví";
+        return translate("Trừ ví");
       case item.Source === "CHINH_SUA_SO_BUOI_DV":
-        return "Hoàn tiền khi hoàn buổi dịch vụ";
+        return translate("Hoàn tiền khi hoàn buổi dịch vụ");
       case item.Type === "MUA_HANG" &&
         item?.Desc.indexOf("KHAU_TRU_TRA_HANG") === -1 || item?.Type === "MUA_HANG_DANHMUC" || item?.Type === "MUA_HANG_SANPHAM":
-        return "Tích lũy mua hàng";
+        return translate("Tích lũy mua hàng");
       case item.Type === "MUA_HANG" &&
         item?.Desc.indexOf("KHAU_TRU_TRA_HANG") > -1:
-        return "Giảm bớt tích lũy do trả hàng";
+        return translate("Giảm bớt tích lũy do trả hàng");
       case item.SumType === "TRA_HANG_HOAN_VI":
-        return "Hoàn tiền khi trả hàng";
+        return translate("Hoàn tiền khi trả hàng");
       case item.SumType === "TRA_HANG_PHI_VI":
-        return "Phí dịch vụ trả hàng";
+        return translate("Phí dịch vụ trả hàng");
       case item.Type === "GIOI_THIEU" &&
         item?.Desc.indexOf("KHAU_TRU_TRA_HANG") === -1 || item?.Type === "GIOI_THIEU_DANHMUC" || item?.Type === "GIOI_THIEU_SANPHAM":
-        return "Hoa hồng giới thiệu";
+        return translate("Hoa hồng giới thiệu");
       case item.Type === "GIOI_THIEU" &&
         item?.Desc.indexOf("KHAU_TRU_TRA_HANG") > -1:
-        return "Giảm bớt hoa hồng do trả hàng";
+        return translate("Giảm bớt hoa hồng do trả hàng");
       case item.Type === "CHIA_SE_MAGIAMGIA":
-        return "Hoa hồng giới thiệu ( Chia sẻ voucher )";
+        return translate("Hoa hồng giới thiệu ( Chia sẻ voucher )");
       case item.SumType === "KET_THUC_THE_HOAN_VI":
-        return "Hoàn tiền khi kết thúc thẻ";
+        return translate("Hoàn tiền khi kết thúc thẻ");
       case item.SumType === "KET_THUC_THE_PHI_VI":
-        return "Phí dịch vụ kết thúc thẻ";
+        return translate("Phí dịch vụ kết thúc thẻ");
       case item.SumType === "DANG_KY_THANH_VIEN":
-        return "Ưu đãi đăng ký tài khoản";
+        return translate("Ưu đãi đăng ký tài khoản");
       case item.SumType === "DANG_NHAP_LAN_DAU":
-        return "Ưu đãi khi đăng nhập lần đầu";
+        return translate("Ưu đãi khi đăng nhập lần đầu");
       case item.SumType === "CHUC_MUNG_SN":
-        return "Ưu đãi mừng sinh nhật";
+        return translate("Ưu đãi mừng sinh nhật");
       case item.SumType === "CHUC_MUNG_SN_THANG":
-        return "Ưu đãi tháng sinh nhật";
+        return translate("Ưu đãi tháng sinh nhật");
       case item.Type === "THANH_TOAN_DH":
-        return "Thanh toán đơn hàng";
+        return translate("Thanh toán đơn hàng");
       case item.Type === "PHI" && item.SumType === "":
-        return "Phí dịch vụ";
+        return translate("Phí dịch vụ");
       default:
-        return "Chưa xác định";
+        return translate("Chưa xác định");
     }
   };
 
@@ -356,7 +356,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Ví & Thẻ tiền</span>
+              <span className="title">{translate("Ví & Thẻ tiền")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -368,16 +368,12 @@ export default class extends React.Component {
                 noLinkClass
                 tabLinkActive={tabCurrent === "wallet"}
                 onClick={() => this.setState({ tabCurrent: "wallet" })}
-              >
-                Ví điện tử
-              </Link>
+              >{translate("Ví điện tử")}</Link>
               <Link
                 noLinkClass
                 tabLinkActive={tabCurrent === "card"}
                 onClick={() => this.setState({ tabCurrent: "card" })}
-              >
-                Thẻ tiền
-              </Link>
+              >{translate("Thẻ tiền")}</Link>
             </div>
           </Subnavbar>
         </Navbar>
@@ -398,7 +394,7 @@ export default class extends React.Component {
                 <span className="number">
                   {formatPriceVietnamese(totalWallet && totalWallet)}
                 </span>
-                <span className="text">Tổng Ví</span>
+                <span className="text">{translate("Tổng Ví")}</span>
               </div>
             </div>
             <div className="wallet-detail">
@@ -410,7 +406,7 @@ export default class extends React.Component {
                         <span className="number">
                           {formatPriceVietnamese(demonsWallet && demonsWallet)}
                         </span>
-                        <span className="text">Ví khả dụng</span>
+                        <span className="text">{translate("Ví khả dụng")}</span>
                       </div>
                     </Col>
                     <Col width="50">
@@ -421,7 +417,7 @@ export default class extends React.Component {
                               (demonsWallet && demonsWallet)
                           )}
                         </span>
-                        <span className="text">Chờ xử lý</span>
+                        <span className="text">{translate("Chờ xử lý")}</span>
                       </div>
                     </Col>
                   </Row>
@@ -429,7 +425,7 @@ export default class extends React.Component {
               </div>
             </div>
             <div className="wallet-history">
-              <h5>Lịch sử giao dịch</h5>
+              <h5>{translate("Lịch sử giao dịch")}</h5>
               <div className="wallet-history__list">
                 <ul>
                   {loading &&
@@ -473,9 +469,7 @@ export default class extends React.Component {
                         <div className="note">
                           <div>{this.vietnamesText(item)}</div>
                           {item.canh_bao_thanh_toan ? (
-                            <div className="text-danger">
-                              ( Chưa thanh toán hết )
-                            </div>
+                            <div className="text-danger">{translate("( Chưa thanh toán hết )")}</div>
                           ) : (
                             <></>
                           )}
@@ -512,21 +506,19 @@ export default class extends React.Component {
                         <Button
                           className="show-more"
                           onClick={() => this.onOpenSheet(item)}
-                        >
-                          Chi tiết
-                        </Button>
+                        >{translate("Chi tiết")}</Button>
                       </div>
                     </div>
                     <div className="info">
                       <div className="info-item">
-                        <div className="info-item-title">Giới hạn</div>
+                        <div className="info-item-title">{translate("Giới hạn")}</div>
                         <div className="info-item-value">
                           {formatPriceVietnamese(item.gia_tri_chi_tieu)}
                           <span>₫</span>
                         </div>
                       </div>
                       <div className="info-item">
-                        <div className="info-item-title">Còn lại</div>
+                        <div className="info-item-title">{translate("Còn lại")}</div>
                         <div className="info-item-value">
                           {formatPriceVietnamese(
                             item.gia_tri_chi_tieu - item.su_dung
@@ -535,7 +527,7 @@ export default class extends React.Component {
                         </div>
                       </div>
                       <div className="info-item">
-                        <div className="info-item-title">Hạn dùng</div>
+                        <div className="info-item-title">{translate("Hạn dùng")}</div>
                         <div
                           className={`info-item-value ${
                             moment().diff(item.han_dung, "minutes") < 0
@@ -544,13 +536,13 @@ export default class extends React.Component {
                           }`}
                         >
                           {!item.han_dung ? (
-                            "Không giới hạn"
+                            translate("Không giới hạn")
                           ) : (
                             <React.Fragment>
                               {item.han_dung &&
                               moment().diff(item.han_dung, "minutes") < 0
                                 ? moment(item.han_dung).format("DD/MM/YYYY")
-                                : "Hết hạn"}
+                                : translate("Hết hạn")}
                             </React.Fragment>
                           )}
                         </div>
@@ -559,7 +551,7 @@ export default class extends React.Component {
                   </div>
                 ))
               ) : (
-                <PageNoData text="Chưa có thẻ tiền" />
+                <PageNoData text={translate("Chưa có thẻ tiền")} />
               )}
               <WalletCardModal
                 sheetOpened={sheetOpened}
@@ -574,4 +566,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

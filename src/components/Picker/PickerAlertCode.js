@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { forwardRef, useImperativeHandle, useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -93,9 +95,7 @@ const PickerAlertCode = forwardRef(function PickerAlertCode(
                       style={{
                         fontSize: "18px",
                       }}
-                    >
-                      Mã của bạn
-                    </div>
+                    >{translate("Mã của bạn")}</div>
                     <div
                       onClick={close}
                       className="d--f ai--c jc--c"
@@ -135,7 +135,7 @@ const PickerAlertCode = forwardRef(function PickerAlertCode(
                   <CopyToClipboard
                     text={content?.Vcode}
                     onCopy={() => {
-                      toast.success("Đã Copy !", {
+                      toast.success(translate("Đã Copy !"), {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 1000,
                       });
@@ -179,24 +179,20 @@ const PickerAlertCode = forwardRef(function PickerAlertCode(
                       fontStyle: "italic",
                     }}
                   >
-                    <div>
-                      Hạn sử dụng:{" "}
+                    <div>{translate("Hạn sử dụng:")}{" "}
                       {content?.Code?.EndDate
                         ? moment(content?.Code?.EndDate).format(
                             "HH:mm DD/MM/YYYY",
                           )
-                        : "Không giới hạn"}
+                        : translate("Không giới hạn")}
                     </div>
-                    <div>
-                      Giá trị :{" "}
+                    <div>{translate("Giá trị :")}{" "}
                       {content?.Code?.ValueType === 2 ? (
-                        <>
-                          Đồng giá{" "}
+                        <>{translate("Đồng giá")}{" "}
                           {formatPriceVietnamese(content?.Code?.Discount)} VND
                         </>
                       ) : (
-                        <>
-                          Giảm tối đa{" "}
+                        <>{translate("Giảm tối đa")}{" "}
                           {content?.Code?.Discount > 100
                             ? `${formatPriceVietnamese(
                                 content?.Code?.Discount,
@@ -206,7 +202,7 @@ const PickerAlertCode = forwardRef(function PickerAlertCode(
                       )}
                     </div>
                     {content?.Code?.Desc && (
-                      <div>Nội dung: {content?.Code?.Desc}</div>
+                      <div>{translate("Nội dung: ")}{content?.Code?.Desc}</div>
                     )}
                   </div>
                 </div>
@@ -220,4 +216,4 @@ const PickerAlertCode = forwardRef(function PickerAlertCode(
   );
 });
 
-export default PickerAlertCode;
+export default withLanguage(PickerAlertCode);

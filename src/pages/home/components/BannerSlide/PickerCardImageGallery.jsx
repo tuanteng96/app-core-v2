@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -171,7 +173,7 @@ function PickerCardImageGallery({ children, data, index }) {
                                     minHeight: "48px",
                                   }}
                                 >
-                                  <span>Đặt lịch ngay</span>
+                                  <span>{translate("Đặt lịch ngay")}</span>
                                 </button>
                               )}
                             </PickerConfirm>
@@ -190,4 +192,4 @@ function PickerCardImageGallery({ children, data, index }) {
   );
 }
 
-export default PickerCardImageGallery;
+export default withLanguage(PickerCardImageGallery);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useState } from "react";
 import { Navbar, Page, f7 } from "framework7-react";
 import axios from "axios";
@@ -30,9 +32,9 @@ const brandSchema = Yup.object().shape({
   Domain: Yup.string()
     .matches(
       /((https?):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
-      "Tên miền không hợp lệ",
+      () => translate("Tên miền không hợp lệ"),
     )
-    .required("Vui lòng nhập mật tên miền."),
+    .required(() => translate("Vui lòng nhập mật tên miền.")),
 });
 
 const FormSubmit = ({ onQRDomain, onSubmit }) => {
@@ -109,9 +111,7 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
                 color: "#78716c",
                 marginBottom: "48px",
               }}
-            >
-              App quản lý dành cho khách hàng
-            </div>
+            >{translate("App quản lý dành cho khách hàng")}</div>
             <div
               onClick={onQRDomain}
               className="text-center w-100 d--f jc--c ai--c fd--c"
@@ -166,17 +166,13 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
                 style={{
                   fontSize: "18px",
                 }}
-              >
-                Quét mã đăng nhập
-              </div>
+              >{translate("Quét mã đăng nhập")}</div>
               <div
                 className="fw-300"
                 style={{
                   color: "#ffe4e6",
                 }}
-              >
-                Nhanh chóng tại quầy
-              </div>
+              >{translate("Nhanh chóng tại quầy")}</div>
             </div>
             <div
               className="fw-500"
@@ -186,9 +182,7 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
                 fontSize: "15px",
               }}
               onClick={() => f7.views.main.router.navigate(`/brands-login/`)}
-            >
-              Đăng nhập bằng tài khoản & mật khẩu
-            </div>
+            >{translate("Đăng nhập bằng tài khoản & mật khẩu")}</div>
             {/* {configs?.select && (
               <div className="h-100 bg-white d--f fd--c">
                 <div className="d--f fd--c ai--c jc--c pt-15px">
@@ -466,7 +460,7 @@ const FormSubmit = ({ onQRDomain, onSubmit }) => {
   );
 };
 
-export default class Report extends React.Component {
+class Report extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -475,7 +469,7 @@ export default class Report extends React.Component {
   componentDidMount() {}
 
   onSubmit = (values, { resetForm, setFieldError }) => {
-    f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.preloader(translate("Đang thực hiện ..."));
 
     let Domain =
       "https://" +
@@ -497,6 +491,7 @@ export default class Report extends React.Component {
         }
 
         window.GlobalConfig = data;
+        window.dispatchEvent(new Event("app:config-ready"));
 
         window.SERVER = Domain;
 
@@ -512,13 +507,13 @@ export default class Report extends React.Component {
       })
       .catch(() => {
         f7.dialog.close();
-        setFieldError("Domain", "Tên miền không hợp lệ.");
+        setFieldError("Domain", translate("Tên miền không hợp lệ."));
       });
   };
 
   onQRDomain = () => {
     OPEN_QRCODE().then((value) => {
-      f7.dialog.preloader("Đang thực hiện ...");
+      f7.dialog.preloader(translate("Đang thực hiện ..."));
 
       let QRValue = value?.data || "";
       let QRSplit = QRValue.split('"');
@@ -557,13 +552,13 @@ export default class Report extends React.Component {
                     if (data.error === "Thiết bị chưa được cấp phép") {
                       f7.dialog.close();
                       f7.dialog.alert(
-                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                        translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                       );
                     } else {
                       toast.error(
                         data?.Status === -1
-                          ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                          : "Mã QR Code không hợp lệ hoặc đã hết hạn.",
+                          ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                          : translate("Mã QR Code không hợp lệ hoặc đã hết hạn."),
                         {
                           position: toast.POSITION.TOP_LEFT,
                           autoClose: 3000,
@@ -643,7 +638,7 @@ export default class Report extends React.Component {
         })
         .catch(() => {
           f7.dialog.close();
-          toast.error("Tên miền không hợp lệ.");
+          toast.error(translate("Tên miền không hợp lệ."));
 
           httpCommon.defaults.baseURL =
             window?.SERVER || window.location.origin;
@@ -666,6 +661,7 @@ export default class Report extends React.Component {
     }
 
     window.GlobalConfig = data;
+    window.dispatchEvent(new Event("app:config-ready"));
 
     window.SERVER = QRDomain;
 
@@ -683,3 +679,4 @@ export default class Report extends React.Component {
     );
   }
 }
+export default withLanguage(Report);

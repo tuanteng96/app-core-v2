@@ -1,14 +1,14 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
 import { getUser } from "../../constants/user";
 import moment from "moment";
-import "moment/locale/vi";
 import { checkAvt } from "../../constants/format";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -99,7 +99,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Người giới thiệu</span>
+              <span className="title">{translate("Người giới thiệu")}</span>
             </div>
           </div>
         </Navbar>
@@ -145,7 +145,7 @@ export default class extends React.Component {
                 </>
               )}
               {(!items || items.length === 0) && (
-                <PageNoData text="Không có người giới thiệu !" />
+                <PageNoData text={translate("Không có người giới thiệu !")} />
               )}
             </>
           )}
@@ -153,4 +153,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

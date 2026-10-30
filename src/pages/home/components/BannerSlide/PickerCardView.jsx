@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -135,7 +137,7 @@ function PickerCardView({ children, data }) {
                             minHeight: "48px",
                           }}
                         >
-                          <span>Đặt lịch ngay</span>
+                          <span>{translate("Đặt lịch ngay")}</span>
                         </button>
                       )}
                     </PickerConfirm>
@@ -151,4 +153,4 @@ function PickerCardView({ children, data }) {
   );
 }
 
-export default PickerCardView;
+export default withLanguage(PickerCardView);

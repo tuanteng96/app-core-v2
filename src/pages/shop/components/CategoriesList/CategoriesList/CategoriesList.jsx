@@ -1,10 +1,12 @@
+import { withLanguage } from "../../../../../i18n/react";
+import { translate } from "../../../../../i18n";
 import React from "react";
 import { getStockIDStorage } from "../../../../../constants/user";
 import ShopDataService from "../../../../../service/shop.service";
 import { Link } from "framework7-react";
 import Skeleton from "react-loading-skeleton";
 
-export default class CategoriesList extends React.Component {
+class CategoriesList extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -42,7 +44,7 @@ export default class CategoriesList extends React.Component {
         const arrCate = response.data;
         const arrCateNew = arrCate.filter((item) => item.IsPublic !== 0);
         arrCateNew.unshift({
-          Title: "Tất cả",
+          Title: translate("Tất cả"),
           ID: cateID,
         });
 
@@ -99,3 +101,4 @@ export default class CategoriesList extends React.Component {
     );
   }
 }
+export default withLanguage(CategoriesList);

@@ -1,3 +1,4 @@
+import { translate } from "../../../i18n";
 import moment from "moment";
 import BookDataService from "../../../service/book.service";
 import ConfigServiceAPI from "../../../service/config.service";
@@ -203,11 +204,11 @@ export async function validateBooking(params) {
     const stockID = booking?.StockID;
 
     if (!bookDate) {
-      throw new Error("Booking chưa có ngày đặt lịch.");
+      throw new Error(translate("Booking chưa có ngày đặt lịch."));
     }
 
     if (!stockID) {
-      throw new Error("Booking chưa chọn cơ sở.");
+      throw new Error(translate("Booking chưa chọn cơ sở."));
     }
 
     const [rosterResponse, bookingResponse, rootsMinutesResponse, configs] =
@@ -297,7 +298,7 @@ export async function validateBooking(params) {
     );
 
     if (!stockConfig) {
-      throw new Error("Cơ sở chưa được cấu hình số lượng giường.");
+      throw new Error(translate("Cơ sở chưa được cấu hình số lượng giường."));
     }
 
     const intervals = bookingToIntervals(allBookings);
@@ -310,7 +311,7 @@ export async function validateBooking(params) {
       data: params,
     };
   } catch (error) {
-    const message = error?.message || "Có lỗi xảy ra khi thống kê giường.";
+    const message = error?.message || translate("Có lỗi xảy ra khi thống kê giường.");
 
     console.error("validateBooking error:", error);
 

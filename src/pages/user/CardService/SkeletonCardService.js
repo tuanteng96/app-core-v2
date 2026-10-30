@@ -1,8 +1,10 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import { Popover, Link } from "framework7-react";
 import Skeleton from "react-loading-skeleton";
 
-export default class SkeletonCardService extends React.Component {
+class SkeletonCardService extends React.Component {
     render() {
       
     return (
@@ -15,19 +17,19 @@ export default class SkeletonCardService extends React.Component {
             </h4>
             <ul>
               <li>
-                <span>Giá trị : </span>
+                <span>{translate("Giá trị : ")}</span>
                 <span>
                   <Skeleton width={100} />
                 </span>
               </li>
               <li>
-                <span>Dùng lần cuối : </span>
+                <span>{translate("Dùng lần cuối : ")}</span>
                 <span>
                   <Skeleton width={100} />
                 </span>
               </li>
               <li>
-                <span>Hạn sử dụng : </span>
+                <span>{translate("Hạn sử dụng : ")}</span>
                 <span>
                   <Skeleton width={100} />
                 </span>
@@ -50,3 +52,4 @@ export default class SkeletonCardService extends React.Component {
     );
   }
 }
+export default withLanguage(SkeletonCardService);

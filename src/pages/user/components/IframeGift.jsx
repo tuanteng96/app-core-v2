@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, {
   forwardRef,
   useEffect,
@@ -166,7 +168,7 @@ function WinnerModal({ data, prize, onClose, params }) {
               </div>
             </div>
             <div className="d--f jc--c fd--c text-center ai--c mt-5px">
-              <div className="text-white fw-500 mb-5px">Bạn nhận được</div>
+              <div className="text-white fw-500 mb-5px">{translate("Bạn nhận được")}</div>
               <div
                 className="bg-white fw-600 text-center position-relative bz-bb"
                 style={{
@@ -249,9 +251,7 @@ function WinnerModal({ data, prize, onClose, params }) {
                   transform: "translateX(-50%)",
                   whiteSpace: "nowrap",
                 }}
-              >
-                HSD :
-                <span className="pl-5px">
+              >{translate("HSD :")}<span className="pl-5px">
                   {moment(
                     data?.ExpiredDate || params?.EndDate,
                     "DD-MM-YYYY",
@@ -432,7 +432,7 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
     if (!data?.unlimitedTurns && data?.contact) {
       if (!isShowingError.current) {
         isShowingError.current = true;
-        toast.error("Bạn đã hết mở hộp quà.", {
+        toast.error(translate("Bạn đã hết mở hộp quà."), {
           onClose: () => {
             isShowingError.current = false;
           },
@@ -617,19 +617,15 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
               }}
               className="text-center text-white fw-500 text-[15px] leading-7"
             >
-              <div>
-                Bấm
-                <span
+              <div>{translate("Bấm")}<span
                   style={{
                     fontSize: "1.5rem",
                     lineHeight: "1.5rem",
                   }}
                   className="text-2xl fw-700 pl-3px"
-                >
-                  "Mở Hộp Quà"
-                </span>
+                >{translate("\"Mở Hộp Quà\"")}</span>
               </div>
-              <div>để tìm kiếm giải thưởng may mắn của bạn</div>
+              <div>{translate("để tìm kiếm giải thưởng may mắn của bạn")}</div>
             </div>
             <div
               className="text-center d--f jc--c"
@@ -658,15 +654,15 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
               >
                 {!data?.unlimitedTurns && data?.contact ? (
                   <>
-                    <span>Hết</span>
-                    <span>lượt</span>
-                    <span>mở!</span>
+                    <span>{translate("Hết")}</span>
+                    <span>{translate("lượt")}</span>
+                    <span>{translate("mở!")}</span>
                   </>
                 ) : (
                   <>
-                    <span>Mở</span>
-                    <span>hộp</span>
-                    <span>quà!</span>
+                    <span>{translate("Mở")}</span>
+                    <span>{translate("hộp")}</span>
+                    <span>{translate("quà!")}</span>
                   </>
                 )}
               </button>
@@ -681,20 +677,14 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
                   style={{
                     fontSize: "15px",
                   }}
-                >
-                  Danh sách giải thưởng
-                </div>
+                >{translate("Danh sách giải thưởng")}</div>
               </div>
             )}
           </PrizePicker>
         </div>
 
         {!data?.unlimitedTurns && (
-          <div className="text-center mb-15px text-white">
-            Khách hàng có
-            <span className="px-5px">{data?.contact ? "0" : "1"}</span>
-            lượt mở hộp quà.
-          </div>
+          <div className="text-center mb-15px text-white">{translate("Khách hàng có")}<span className="px-5px">{data?.contact ? "0" : "1"}</span>{translate("lượt mở hộp quà.")}</div>
         )}
         {isLoading && (
           <div
@@ -728,4 +718,4 @@ const IframeGift = forwardRef(({ f7, params }, ref) => {
   );
 });
 
-export default IframeGift;
+export default withLanguage(IframeGift);

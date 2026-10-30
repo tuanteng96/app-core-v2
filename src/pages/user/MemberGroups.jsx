@@ -1,16 +1,16 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { createRef } from "react";
 import { Page, Link, Navbar, f7 } from "framework7-react";
 import moment from "moment";
-import "moment/locale/vi";
 import { getUser } from "../../constants/user";
 import userService from "../../service/user.service";
 import clsx from "clsx";
 import PageNoData from "../../components/PageNoData";
 import Skeleton from "react-loading-skeleton";
 import { formatPriceVietnamese } from "../../constants/format";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -122,7 +122,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Nhóm khách hàng</span>
+              <span className="title">{translate("Nhóm khách hàng")}</span>
             </div>
             <div className="page-navbar__noti"></div>
           </div>
@@ -179,15 +179,14 @@ export default class extends React.Component {
                             : "text-danger"
                         )}
                       >
-                        {item.status === "current" && "Đang áp dụng"}
+                        {item.status === "current" && translate("Đang áp dụng")}
                         {item.status === "next" &&
-                          `Chi tiêu thêm ${formatPriceVietnamese(item.need)}`}
+                          translate("Chi tiêu thêm {{value0}}", { value0: formatPriceVietnamese(item.need) })}
                       </div>
                     )}
                   </div>
                   {item.Point > 0 && (
-                    <div className="">
-                      Số tiền chi tiêu từ {formatPriceVietnamese(item.Point)}
+                    <div className="">{translate("Số tiền chi tiêu từ ")}{formatPriceVietnamese(item.Point)}
                     </div>
                   )}
 
@@ -226,4 +225,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

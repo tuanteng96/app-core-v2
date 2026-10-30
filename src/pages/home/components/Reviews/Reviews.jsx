@@ -1,9 +1,11 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import Slider from "react-slick";
 import NewsDataService from "../../../../service/news.service";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class Reviews extends React.Component {
+class Reviews extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -53,8 +55,8 @@ export default class Reviews extends React.Component {
         <div className="page-news__list-head">
           <h5>
             {window.location.host === "www.spamamgao.com"
-              ? "Tâm sự cùng mầm gạo"
-              : "Ý kiến khách hàng"}
+              ? translate("Tâm sự cùng mầm gạo")
+              : translate("Ý kiến khách hàng")}
           </h5>
         </div>
         <div className="page-news__list-ul">
@@ -101,3 +103,4 @@ export default class Reviews extends React.Component {
     );
   }
 }
+export default withLanguage(Reviews);

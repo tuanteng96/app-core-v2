@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useEffect } from "react";
 import {
   Page,
@@ -20,9 +22,7 @@ import {
 import Skeleton from "react-loading-skeleton";
 import ReactHtmlParser from "react-html-parser";
 import moment from "moment";
-import "moment/locale/vi";
 import clsx from "clsx";
-moment.locale("vi");
 import Select from "react-select";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
@@ -68,7 +68,7 @@ const RenderQR = ({ ValueBank, Total, ID, MaND }) => {
         <div className="bg-white position-absolute h-40px w-100 bg-white top-0 left-0"></div>
         <img
           src={`https://img.vietqr.io/image/${ValueBank.ma_nh}-${ValueBank.stk}-compact2.jpg?amount=${Total}&addInfo=${MaND}${ID}&accountName=${ValueBank.ten}`}
-          alt="Mã QR Thanh toán"
+          alt={translate("Mã QR Thanh toán")}
         />
       </div>
     </div>
@@ -106,7 +106,7 @@ const SheetOrder = ({ item, textPay, loadingText, Banks, MaND }) => {
       <PageContent>
         <div className="page-shop__service-detail">
           <div className="title">
-            <h4>Thanh toán đơn hàng #{item.ID}</h4>
+            <h4>{translate("Thanh toán đơn hàng #")}{item.ID}</h4>
           </div>
           <div className="content">
             {loadingText && <Skeleton count={6} />}
@@ -124,12 +124,12 @@ const SheetOrder = ({ item, textPay, loadingText, Banks, MaND }) => {
             <div>
               {
                 Banks && Banks.length > 1 ? (<div className="mt-10px">
-                <Select
+                <Select loadingMessage={() => translate("Đang tải...")}
                   options={Banks}
                   className="select-control"
                   classNamePrefix="select"
-                  placeholder="Chọn ngân hàng"
-                  noOptionsMessage={() => "Không có dữ liệu"}
+                  placeholder={translate("Chọn ngân hàng")}
+                  noOptionsMessage={() => translate("Không có dữ liệu")}
                   value={ValueBank}
                   onChange={(val) => setValueBank(val)}
                   isClearable={true}
@@ -162,7 +162,7 @@ const SheetOrder = ({ item, textPay, loadingText, Banks, MaND }) => {
   );
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -288,12 +288,9 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Đơn hàng
-                {TongNo && Number(TongNo) > 0 ? (
+              <span className="title">{translate("Đơn hàng")}{TongNo && Number(TongNo) > 0 ? (
                   <span className="pl-2px font-size-sm">
-                    {" "}
-                    - Nợ {formatPriceVietnamese(TongNo)}
+                    {" "}{translate("- Nợ ")}{formatPriceVietnamese(TongNo)}
                   </span>
                 ) : ""}
               </span>
@@ -343,18 +340,18 @@ export default class extends React.Component {
                       </div>
                       <div className="item-footer">
                         <div className="content-item">
-                          <span>Tổng đơn hàng :</span>
+                          <span>{translate("Tổng đơn hàng :")}</span>
                           <span className="price text-red">
                             <Skeleton width={60} />
                           </span>
                         </div>
                         <div className="content-item">
-                          <span>Đã thanh toán :</span>
+                          <span>{translate("Đã thanh toán :")}</span>
                           <span className="price">
                             <Skeleton width={60} />
                           </span>
                           <span className="px">,</span>
-                          <span>Còn nợ :</span>
+                          <span>{translate("Còn nợ :")}</span>
                           <span className="price">
                             <Skeleton width={60} />
                           </span>
@@ -374,7 +371,7 @@ export default class extends React.Component {
                         </div>
                         <div className={`status ` + this.checkStatus(item)}>
                           {item.IsReturn !== 0 && item.Status === "cancel"
-                            ? "Trả lại"
+                            ? translate("Trả lại")
                             : item.StatusText}
                         </div>
                       </div>
@@ -400,8 +397,7 @@ export default class extends React.Component {
                                 )}
                               >
                                 <div className="text-name">{sub.ProdTitle}</div>
-                                <div className="text-count">
-                                  SL <b>x{sub.Qty}</b>
+                                <div className="text-count">{translate("SL")}<b>x{sub.Qty}</b>
                                 </div>
                               </div>
                             </div>
@@ -410,7 +406,7 @@ export default class extends React.Component {
                     </div>
                     <div className="item-footer">
                       <div className="content-item">
-                        <span>Tổng đơn hàng :</span>
+                        <span>{translate("Tổng đơn hàng :")}</span>
                         <span className="price text-red">
                           {formatPriceVietnamese(item.ToPay)}
                           <b>₫</b>
@@ -428,7 +424,7 @@ export default class extends React.Component {
                               {item.thanhtoan.thanh_toan_tien > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Thanh toán thực tế :</span>
+                                  <span>{translate("Thanh toán thực tế :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(item.thanhtoan.thanh_toan_tien)
@@ -440,7 +436,7 @@ export default class extends React.Component {
                               {item.thanhtoan.thanh_toan_vi > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Thanh toán ví :</span>
+                                  <span>{translate("Thanh toán ví :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(item.thanhtoan.thanh_toan_vi)
@@ -452,7 +448,7 @@ export default class extends React.Component {
                               {item.thanhtoan.hoan_vi_tra_hang > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Hoàn ví khi trả hàng :</span>
+                                  <span>{translate("Hoàn ví khi trả hàng :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(item.thanhtoan.hoan_vi_tra_hang)
@@ -464,7 +460,7 @@ export default class extends React.Component {
                               {item.thanhtoan.hoan_vi_ket_thuc_the > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Hoàn ví khi kết thúc thẻ :</span>
+                                  <span>{translate("Hoàn ví khi kết thúc thẻ :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(
@@ -478,7 +474,7 @@ export default class extends React.Component {
                               {item.thanhtoan.ket_thuc_the_hoan_tien > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Kết thúc thẻ hoàn tiền :</span>
+                                  <span>{translate("Kết thúc thẻ hoàn tiền :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(
@@ -492,7 +488,7 @@ export default class extends React.Component {
                               {item.thanhtoan.ket_thuc_the_hoan_vi > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Kết thúc thẻ hoàn ví :</span>
+                                  <span>{translate("Kết thúc thẻ hoàn ví :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(
@@ -518,7 +514,7 @@ export default class extends React.Component {
                               {item.thanhtoan.tra_hang_hoan_tien > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Trả hàng hoàn tiền :</span>
+                                  <span>{translate("Trả hàng hoàn tiền :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(
@@ -532,7 +528,7 @@ export default class extends React.Component {
                               {item.thanhtoan.tra_hang_hoan_vi > 0 && (
                                 <React.Fragment>
                                   <span className="px">,</span>
-                                  <span>Trả hàng ví :</span>
+                                  <span>{translate("Trả hàng ví :")}</span>
                                   <span className="price">
                                     {formatPriceVietnamese(
                                       Math.abs(item.thanhtoan.tra_hang_hoan_vi)
@@ -544,7 +540,7 @@ export default class extends React.Component {
                               <span className="px">,</span>
                             </React.Fragment>
                           )}
-                          <span>Còn nợ :</span>
+                          <span>{translate("Còn nợ :")}</span>
                           <span className="price">
                             {formatPriceVietnamese(
                               Math.abs(
@@ -566,9 +562,7 @@ export default class extends React.Component {
                               <Button
                                 sheetOpen={`.demo-sheet-${item.ID}`}
                                 className="show-more"
-                              >
-                                Thanh toán
-                              </Button>
+                              >{translate("Thanh toán")}</Button>
                             )}
                           </div>
                         </div>
@@ -584,7 +578,7 @@ export default class extends React.Component {
                   </Link>
                 ))
               ) : (
-                <PageNoData text="Đơn hàng của bạn trống. Vui lòng đặt hàng." />
+                <PageNoData text={translate("Đơn hàng của bạn trống. Vui lòng đặt hàng.")} />
               )}
             </div>
           </div>
@@ -595,4 +589,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

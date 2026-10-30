@@ -1,11 +1,13 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React, { Component } from 'react';
 import { Page, Navbar, Block, Link } from 'framework7-react';
 
-export default class DynamicRoutePage extends Component {
+class DynamicRoutePage extends Component {
   render() {
     return (
       <Page>
-        <Navbar title="Dynamic Route" backLink="Back" />
+        <Navbar title={translate("Đường dẫn động")} backLink={translate("Quay lại")} />
         <Block strong>
           <ul>
             <li><b>Url:</b> {this.$f7route.url}</li>
@@ -29,9 +31,10 @@ export default class DynamicRoutePage extends Component {
           </ul>
         </Block>
         <Block strong>
-          <Link onClick={() => this.$f7router.back()}>Go back via Router API</Link>
+          <Link onClick={() => this.$f7router.back()}>{translate("Quay lại")}</Link>
         </Block>
       </Page>
     );
   }
 }
+export default withLanguage(DynamicRoutePage);

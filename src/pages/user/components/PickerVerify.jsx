@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import { Form, Formik } from "formik";
 import { LoginScreen, Page } from "framework7-react";
 import moment from "moment";
@@ -108,7 +110,7 @@ function PickerVerify({ children, f7 }) {
   };
 
   const onResetOTP = (values) => {
-    f7.dialog.preloader("Đang gửi OTP ...");
+    f7.dialog.preloader(translate("Đang gửi OTP ..."));
 
     let TranOTP = {
       TranOTP: {
@@ -137,7 +139,7 @@ function PickerVerify({ children, f7 }) {
       onSuccess: ({ data }) => {
         f7.dialog.close();
         if (!data?.error) {
-          toast.success("Gửi mã OTP thành công.", {
+          toast.success(translate("Gửi mã OTP thành công."), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 3000,
           });
@@ -343,23 +345,16 @@ function PickerVerify({ children, f7 }) {
                         <div
                           className="text-uppercase fw-500 mb-20px"
                           style={{ fontSize: "24px" }}
-                        >
-                          Xác thực tài khoản
-                        </div>
+                        >{translate("Xác thực tài khoản")}</div>
                         {/* <div className="font-size-md mb-5px">
                           Xin chào,
                         </div> */}
                         <div
                           className="fw-300"
                           style={{ color: "#3f4254", lineHeight: "22px" }}
-                        >
-                          Quý khách vui lòng nhập mã OTP đã được gửi về số điện
-                          thoại
-                          <span className="pl-5px fw-500">{values?.Phone}</span>
+                        >{translate("Quý khách vui lòng nhập mã OTP đã được gửi về số điện thoại")}<span className="pl-5px fw-500">{values?.Phone}</span>
                           .
-                          <div>
-                            Mã OTP sẽ hết hạn sau
-                            <span className="pl-5px fw-500 text-danger">
+                          <div>{translate("Mã OTP sẽ hết hạn sau")}<span className="pl-5px fw-500 text-danger">
                               {moment.utc(time * 1000).format("mm:ss")}
                             </span>
                           </div>
@@ -377,14 +372,10 @@ function PickerVerify({ children, f7 }) {
                       <div
                         className="mt-40px fw-300"
                         style={{ color: "#3f4254" }}
-                      >
-                        Chưa nhận được mã OTP?
-                        <span
+                      >{translate("Chưa nhận được mã OTP?")}<span
                           className="text-primary pl-5px fw-500 text-underline"
                           onClick={() => onResetOTP(values)}
-                        >
-                          Gửi lại mã
-                        </span>
+                        >{translate("Gửi lại mã")}</span>
                       </div>
                     </div>
                     <div>
@@ -395,7 +386,7 @@ function PickerVerify({ children, f7 }) {
                           verifyOTPMutation.isLoading && "loading"
                         )}
                       >
-                        <span>Xác nhận</span>
+                        <span>{translate("Xác nhận")}</span>
                       </button>
                     </div>
                   </div>
@@ -409,4 +400,4 @@ function PickerVerify({ children, f7 }) {
   );
 }
 
-export default PickerVerify;
+export default withLanguage(PickerVerify);

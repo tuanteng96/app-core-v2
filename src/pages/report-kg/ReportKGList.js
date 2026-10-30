@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { getUser } from "../../constants/user";
@@ -32,8 +34,8 @@ function ReportKGList({ onEdit, f7, selected }) {
   });
 
   const onDelete = (item) => {
-    f7.dialog.confirm("Bạn có chắc chắn muốn xóa ?", () => {
-      f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.confirm(translate("Bạn có chắc chắn muốn xóa ?"), () => {
+      f7.dialog.preloader(translate("Đang thực hiện ..."));
       deleteNoteMutation.mutate(
         { delete: [item.ID] },
         {
@@ -42,7 +44,7 @@ function ReportKGList({ onEdit, f7, selected }) {
               .invalidateQueries({ queryKey: ["MembersNoteKG"] })
               .then(() => {
                 f7.dialog.close();
-                toast.success("Xóa thành công.");
+                toast.success(translate("Xóa thành công."));
               });
           },
         }
@@ -54,11 +56,8 @@ function ReportKGList({ onEdit, f7, selected }) {
 
   return (
     <div className="h-100">
-      <div className="bg-warning text-white px-15px py-10px font-size-sm">
-        Cân nặng sáng nay của bạn là bao nhiêu? Hãy nhập số cân sáng nay để
-        chúng tôi hỗ trợ bạn kịp thời nhé.
-      </div>
-      {isLoading && <div className="p-15px">Đang tải ...</div>}
+      <div className="bg-warning text-white px-15px py-10px font-size-sm">{translate("Cân nặng sáng nay của bạn là bao nhiêu? Hãy nhập số cân sáng nay để chúng tôi hỗ trợ bạn kịp thời nhé.")}</div>
+      {isLoading && <div className="p-15px">{translate("Đang tải ...")}</div>}
       {!isLoading && (
         <>
           {data &&
@@ -98,7 +97,7 @@ function ReportKGList({ onEdit, f7, selected }) {
               </div>
             ))}
           {(!data || data.length === 0) && (
-            <div className="p-15px">Chưa có dữ liệu</div>
+            <div className="p-15px">{translate("Chưa có dữ liệu")}</div>
           )}
         </>
       )}
@@ -106,4 +105,4 @@ function ReportKGList({ onEdit, f7, selected }) {
   );
 }
 
-export default ReportKGList;
+export default withLanguage(ReportKGList);

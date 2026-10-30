@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -112,9 +114,7 @@ const PickerPolicy = ({ children, onAgree, accepted }) => {
                             fontSize: "15px",
                             lineHeight: "19px",
                           }}
-                        >
-                          Tôi đã đọc và đồng ý với các điều khoản và điều kiện
-                        </div>
+                        >{translate("Tôi đã đọc và đồng ý với các điều khoản và điều kiện")}</div>
                       </div>
                     </div>
                   )}
@@ -129,4 +129,4 @@ const PickerPolicy = ({ children, onAgree, accepted }) => {
   );
 };
 
-export default PickerPolicy;
+export default withLanguage(PickerPolicy);

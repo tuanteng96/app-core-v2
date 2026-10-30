@@ -1,7 +1,5 @@
 import moment from "moment";
-import "moment/locale/vi";
 import { toAbsoluteUrl } from "./assetPath";
-moment.locale("vi");
 
 //Format VNĐ
 export const formatPriceVietnamese = (price) => {

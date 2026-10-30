@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import { Button, PageContent, Sheet } from "framework7-react";
 import React, { useState } from "react";
 import ReactHtmlParser from "react-html-parser";
@@ -48,7 +50,7 @@ function PickerDetail({ children, item }) {
             </div>
             <div className="content">
               {ReactHtmlParser(item.root.Desc)}
-              {isLoading ? "Đang tải nội dung ... " : ReactHtmlParser(fixedContentDomain(data?.Detail))}
+              {isLoading ? translate("Đang tải nội dung ... ") : ReactHtmlParser(fixedContentDomain(data?.Detail))}
             </div>
           </div>
         </PageContent>
@@ -57,4 +59,4 @@ function PickerDetail({ children, item }) {
   );
 }
 
-export default PickerDetail;
+export default withLanguage(PickerDetail);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Fragment, useState } from "react";
 import {
   Page,
@@ -28,12 +30,10 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import { toast } from "react-toastify";
 
 import moment from "moment";
-import "moment/locale/vi";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
-moment.locale("vi");
 
 function copyText(text) {
   // Clipboard API
@@ -148,7 +148,7 @@ function PickerView({ children }) {
                     borderTopLeftRadius: "20px",
                   }}
                 >
-                  <div style={containerStyle}>Chính sách & Điều khoản</div>
+                  <div style={containerStyle}>{translate("Chính sách & Điều khoản")}</div>
                   <div
                     className="px-15px"
                     style={{
@@ -170,9 +170,7 @@ function PickerView({ children }) {
                         fontWeight: "600",
                       }}
                       onClick={() => setVisible(false)}
-                    >
-                      Đóng
-                    </div>
+                    >{translate("Đóng")}</div>
                   </div>
                 </div>
               </motion.div>
@@ -185,7 +183,7 @@ function PickerView({ children }) {
   );
 }
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -241,10 +239,10 @@ export default class extends React.Component {
 
   onRegisterCode = async (rowData) => {
     f7.dialog.confirm(
-      "Bạn có chắc chắn muốn đăng ký mã này không ?",
-      "Xác nhận đăng ký",
+      translate("Bạn có chắc chắn muốn đăng ký mã này không ?"),
+      translate("Xác nhận đăng ký"),
       async () => {
-        f7.dialog.preloader("Đang đăng ký mã...");
+        f7.dialog.preloader(translate("Đang đăng ký mã..."));
 
         const infoUser = getUser();
         if (!infoUser) return false;
@@ -259,11 +257,11 @@ export default class extends React.Component {
         if (rs?.data?.to) {
           this.getVoucherAff(() => {
             f7.dialog.close();
-            toast.success("Đăng ký mã thành công!");
+            toast.success(translate("Đăng ký mã thành công!"));
 
             f7.dialog
               .create({
-                title: `Mã chia sẻ: ${rs?.data?.to?.Code}`,
+                title: translate("Mã chia sẻ: {{value0}}", { value0: rs?.data?.to?.Code }),
                 buttons: [
                   {
                     text: "Copy",
@@ -271,17 +269,17 @@ export default class extends React.Component {
                       try {
                         await copyText(rs?.data?.to?.Code);
 
-                        toast.success("Đã Copy!", {
+                        toast.success(translate("Đã Copy!"), {
                           position: toast.POSITION.TOP_LEFT,
                           autoClose: 1000,
                         });
                       } catch (e) {
-                        toast.error("Không thể copy mã.");
+                        toast.error(translate("Không thể copy mã."));
                       }
                     },
                   },
                   {
-                    text: "Đóng",
+                    text: translate("Đóng"),
                   },
                 ],
               })
@@ -289,7 +287,7 @@ export default class extends React.Component {
           });
         } else {
           f7.dialog.close();
-          toast.error(rs?.data?.error || "Đăng ký mã thất bại!");
+          toast.error(rs?.data?.error || translate("Đăng ký mã thất bại!"));
         }
       },
     );
@@ -316,7 +314,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Chương trình AFFILIATE</span>
+              <span className="title">{translate("Chương trình AFFILIATE")}</span>
             </div>
           </div>
         </Navbar>
@@ -328,7 +326,7 @@ export default class extends React.Component {
           {window?.GlobalConfig?.APP?.quy_dinh_aff && (
             <PickerView data={window?.GlobalConfig?.APP?.quy_dinh_aff}>
               {({ open }) => (
-                <div className="text-center text-primary fw-600 mb-20px mt-8px text-underline" onClick={open}>Chính sách & Điều khoản chương trình</div>
+                <div className="text-center text-primary fw-600 mb-20px mt-8px text-underline" onClick={open}>{translate("Chính sách & Điều khoản chương trình")}</div>
               )}
             </PickerView>
           )}
@@ -343,9 +341,7 @@ export default class extends React.Component {
               lineHeight: "23px",
               fontWeight: 500,
             }}
-          >
-            Để tham gia, bạn hãy đăng ký mã voucher để bắt đầu chia sẻ
-          </div>
+          >{translate("Để tham gia, bạn hãy đăng ký mã voucher để bắt đầu chia sẻ")}</div>
 
           {Items && Items.length > 0 && (
             <div
@@ -377,9 +373,7 @@ export default class extends React.Component {
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
-                >
-                  Danh sách mã đề xuất
-                </span>
+                >{translate("Danh sách mã đề xuất")}</span>
                 <span
                   style={{
                     fontSize: 10,
@@ -389,9 +383,7 @@ export default class extends React.Component {
                     padding: "2px 8px",
                     borderRadius: 9999,
                   }}
-                >
-                  Có sẵn {Items?.length} mã
-                </span>
+                >{translate("Có sẵn ")}{Items?.length}{translate(" mã")}</span>
               </div>
               <div
                 style={{
@@ -475,9 +467,8 @@ export default class extends React.Component {
                             color: "#1e293b",
                             margin: 0,
                           }}
-                        >
-                          Người sử dụng:{" "}
-                          {item?.ValueType === 2 ? "Đồng giá" : "Giảm tối đa"}{" "}
+                        >{translate("Người sử dụng:")}{" "}
+                          {item?.ValueType === 2 ? translate("Đồng giá") : translate("Giảm tối đa")}{" "}
                           {item?.Discount > 100
                             ? formatPriceVietnamese(item?.Discount)
                             : `${item?.Discount}%`}
@@ -488,11 +479,10 @@ export default class extends React.Component {
                             color: "#64748b",
                             margin: "2px 0 0 0",
                           }}
-                        >
-                          Hoa hồng nhận:{" "}
+                        >{translate("Hoa hồng nhận:")}{" "}
                           <strong style={{ color: "#1e293b", fontWeight: 600 }}>
                             {item?.VoucherMeta?.Perc < 0
-                              ? "Tích điểm"
+                              ? translate("Tích điểm")
                               : `${item?.VoucherMeta?.Perc > 100 ? formatPriceVietnamese(item?.VoucherMeta?.Perc) : `${item?.VoucherMeta?.Perc}%`}`}
                           </strong>
                         </p>
@@ -512,8 +502,7 @@ export default class extends React.Component {
                             cursor: "pointer",
                             justifyContent: "start",
                           }}
-                        >
-                          Chi tiết{" "}
+                        >{translate("Chi tiết")}{" "}
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width={24}
@@ -554,10 +543,10 @@ export default class extends React.Component {
                                 <div className="sheet-service-lst__item">
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>Bắt đầu - Kết thúc</h5>
+                                      <h5>{translate("Bắt đầu - Kết thúc")}</h5>
                                       <div className="price">
                                         {item?.EndDate === null
-                                          ? "Không giới hạn"
+                                          ? translate("Không giới hạn")
                                           : `${moment(item?.BeginDate).format(
                                               "HH:mm DD/MM/YYYY",
                                             )} - ${moment(item?.EndDate).format(
@@ -570,8 +559,8 @@ export default class extends React.Component {
                                     <div className="item-sub__box">
                                       <h5>
                                         {item?.ValueType === 2
-                                          ? "Đồng giá"
-                                          : "Giá trị giảm giá"}
+                                          ? translate("Đồng giá")
+                                          : translate("Giá trị giảm giá")}
                                       </h5>
                                       <div className="price">
                                         {item?.ValueType === 2 ? (
@@ -595,54 +584,48 @@ export default class extends React.Component {
                                   </div>
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>Số lần sử dụng tối đa</h5>
+                                      <h5>{translate("Số lần sử dụng tối đa")}</h5>
                                       <div className="price">
                                         {item?.MemberUseMax === -1
-                                          ? "Không giới hạn"
+                                          ? translate("Không giới hạn")
                                           : item?.MemberUseMax}
                                       </div>
                                     </div>
                                   </div>
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>
-                                        Giới hạn SL trên mỗi SP-DV / Giới hạn SL
-                                        SP-DV trên cả đơn hàng
-                                      </h5>
+                                      <h5>{translate("Giới hạn SL trên mỗi SP-DV / Giới hạn SL SP-DV trên cả đơn hàng")}</h5>
                                       <div className="price">
                                         {item?.OrderItemQtyMax ||
-                                          "Không giới hạn"}
+                                          translate("Không giới hạn")}
                                         <span style={{ padding: "0 3px" }}>
                                           /
                                         </span>
-                                        {item?.OrderQtyMax || "Không giới hạn"}
+                                        {item?.OrderQtyMax || translate("Không giới hạn")}
                                       </div>
                                     </div>
                                   </div>
 
                                   <div className="item-sub">
                                     <div className="item-sub__box">
-                                      <h5>Điều kiện áp dụng</h5>
+                                      <h5>{translate("Điều kiện áp dụng")}</h5>
                                       <div className="price cates">
                                         {item.Apply === "NG"
-                                          ? "Không áp dụng kèm chương trình ưu đãi."
-                                          : "Áp dụng kèm chương trình ưu đãi."}
+                                          ? translate("Không áp dụng kèm chương trình ưu đãi.")
+                                          : translate("Áp dụng kèm chương trình ưu đãi.")}
                                         {item.ForCatesText && (
-                                          <div>
-                                            Nhóm :{" "}
+                                          <div>{translate("Nhóm :")}{" "}
                                             <span>{item.ForCatesText}</span>
                                           </div>
                                         )}
                                         {item.ForProdsText && (
-                                          <div>
-                                            Sản phẩm lẻ :{" "}
+                                          <div>{translate("Sản phẩm lẻ :")}{" "}
                                             <span>{item.ForProdsText}</span>
                                           </div>
                                         )}
 
                                         {item.MemberGroup?.Title && (
-                                          <div>
-                                            Nhóm khách hàng :{" "}
+                                          <div>{translate("Nhóm khách hàng :")}{" "}
                                             <span>
                                               {item.MemberGroup?.Title}
                                             </span>
@@ -655,10 +638,10 @@ export default class extends React.Component {
                                   {item.VoucherMeta?.Perc !== 0 && (
                                     <div className="item-sub">
                                       <div className="item-sub__box">
-                                        <h5>Hoa hồng giới thiệu</h5>
+                                        <h5>{translate("Hoa hồng giới thiệu")}</h5>
                                         <div className="price">
                                           {item.VoucherMeta?.Perc < 0 ? (
-                                            <>Tích điểm</>
+                                            <>{translate("Tích điểm")}</>
                                           ) : (
                                             <>
                                               {item.VoucherMeta?.Perc > 100
@@ -675,7 +658,7 @@ export default class extends React.Component {
                                   {item?.Desc && (
                                     <div className="item-sub">
                                       <div className="item-sub__box">
-                                        <h5>Mô tả</h5>
+                                        <h5>{translate("Mô tả")}</h5>
                                         <div
                                           className="price"
                                           dangerouslySetInnerHTML={{
@@ -712,9 +695,7 @@ export default class extends React.Component {
                         onClick={() => {
                           this.onRegisterCode(item);
                         }}
-                      >
-                        ĐĂNG KÝ MÃ
-                      </button>
+                      >{translate("ĐĂNG KÝ MÃ")}</button>
                     </div>
                   </div>
                 ))}
@@ -745,9 +726,7 @@ export default class extends React.Component {
                     color: "rgb(148 163 184)",
                     textTransform: "uppercase",
                   }}
-                >
-                  MÃ CHIA SẺ CỦA BẠN
-                </span>
+                >{translate("MÃ CHIA SẺ CỦA BẠN")}</span>
                 <div
                   style={{
                     flexGrow: 1,
@@ -854,7 +833,7 @@ export default class extends React.Component {
                               borderRadius: 4,
                             }}
                           >
-                            {item?.ValueType === 2 ? "Đồng giá" : "Giảm tối đa"}{" "}
+                            {item?.ValueType === 2 ? translate("Đồng giá") : translate("Giảm tối đa")}{" "}
                             {item?.Discount > 100
                               ? formatPriceVietnamese(item?.Discount)
                               : `${item?.Discount}%`}
@@ -866,10 +845,8 @@ export default class extends React.Component {
                             fontSize: 11,
                             color: "rgb(100 116 139)",
                           }}
-                        >
-                          Hoa hồng giới thiệu:
-                          {item.VoucherMeta?.Perc < 0 ? (
-                            <>Tích điểm</>
+                        >{translate("Hoa hồng giới thiệu:")}{item.VoucherMeta?.Perc < 0 ? (
+                            <>{translate("Tích điểm")}</>
                           ) : (
                             <>
                               {item.VoucherMeta?.Perc > 100
@@ -896,9 +873,7 @@ export default class extends React.Component {
                             justifyContent: "start",
                           }}
                           sheetOpen={`.demo-sheet2-${item.ID}`}
-                        >
-                          Chi tiết mã ưu đãi
-                          <svg
+                        >{translate("Chi tiết mã ưu đãi")}<svg
                             xmlns="http://www.w3.org/2000/svg"
                             style={{ width: 14, height: 14 }}
                             viewBox="0 0 24 24"
@@ -918,7 +893,7 @@ export default class extends React.Component {
                       <CopyToClipboard
                         text={item?.Code}
                         onCopy={() => {
-                          toast.success("Đã Copy !", {
+                          toast.success(translate("Đã Copy !"), {
                             position: toast.POSITION.TOP_LEFT,
                             autoClose: 1000,
                           });
@@ -988,10 +963,10 @@ export default class extends React.Component {
                             <div className="sheet-service-lst__item">
                               <div className="item-sub">
                                 <div className="item-sub__box">
-                                  <h5>Bắt đầu - Kết thúc</h5>
+                                  <h5>{translate("Bắt đầu - Kết thúc")}</h5>
                                   <div className="price">
                                     {item?.EndDate === null
-                                      ? "Không giới hạn"
+                                      ? translate("Không giới hạn")
                                       : `${moment(item?.BeginDate).format(
                                           "HH:mm DD/MM/YYYY",
                                         )} - ${moment(item?.EndDate).format(
@@ -1004,8 +979,8 @@ export default class extends React.Component {
                                 <div className="item-sub__box">
                                   <h5>
                                     {item?.ValueType === 2
-                                      ? "Đồng giá"
-                                      : "Giá trị giảm giá"}
+                                      ? translate("Đồng giá")
+                                      : translate("Giá trị giảm giá")}
                                   </h5>
                                   <div className="price">
                                     {item?.ValueType === 2 ? (
@@ -1027,50 +1002,44 @@ export default class extends React.Component {
                               </div>
                               <div className="item-sub">
                                 <div className="item-sub__box">
-                                  <h5>Số lần sử dụng tối đa</h5>
+                                  <h5>{translate("Số lần sử dụng tối đa")}</h5>
                                   <div className="price">
                                     {item?.MemberUseMax === -1
-                                      ? "Không giới hạn"
+                                      ? translate("Không giới hạn")
                                       : item?.MemberUseMax}
                                   </div>
                                 </div>
                               </div>
                               <div className="item-sub">
                                 <div className="item-sub__box">
-                                  <h5>
-                                    Giới hạn SL trên mỗi SP-DV / Giới hạn SL
-                                    SP-DV trên cả đơn hàng
-                                  </h5>
+                                  <h5>{translate("Giới hạn SL trên mỗi SP-DV / Giới hạn SL SP-DV trên cả đơn hàng")}</h5>
                                   <div className="price">
-                                    {item?.OrderItemQtyMax || "Không giới hạn"}
+                                    {item?.OrderItemQtyMax || translate("Không giới hạn")}
                                     <span style={{ padding: "0 3px" }}>/</span>
-                                    {item?.OrderQtyMax || "Không giới hạn"}
+                                    {item?.OrderQtyMax || translate("Không giới hạn")}
                                   </div>
                                 </div>
                               </div>
 
                               <div className="item-sub">
                                 <div className="item-sub__box">
-                                  <h5>Điều kiện áp dụng</h5>
+                                  <h5>{translate("Điều kiện áp dụng")}</h5>
                                   <div className="price cates">
                                     {item.Apply === "NG"
-                                      ? "Không áp dụng kèm chương trình ưu đãi."
-                                      : "Áp dụng kèm chương trình ưu đãi."}
+                                      ? translate("Không áp dụng kèm chương trình ưu đãi.")
+                                      : translate("Áp dụng kèm chương trình ưu đãi.")}
                                     {item.ForCatesText && (
-                                      <div>
-                                        Nhóm : <span>{item.ForCatesText}</span>
+                                      <div>{translate("Nhóm : ")}<span>{item.ForCatesText}</span>
                                       </div>
                                     )}
                                     {item.ForProdsText && (
-                                      <div>
-                                        Sản phẩm lẻ :{" "}
+                                      <div>{translate("Sản phẩm lẻ :")}{" "}
                                         <span>{item.ForProdsText}</span>
                                       </div>
                                     )}
 
                                     {item.MemberGroup?.Title && (
-                                      <div>
-                                        Nhóm khách hàng :{" "}
+                                      <div>{translate("Nhóm khách hàng :")}{" "}
                                         <span>{item.MemberGroup?.Title}</span>
                                       </div>
                                     )}
@@ -1081,10 +1050,10 @@ export default class extends React.Component {
                               {item.VoucherMeta?.Perc !== 0 && (
                                 <div className="item-sub">
                                   <div className="item-sub__box">
-                                    <h5>Hoa hồng giới thiệu</h5>
+                                    <h5>{translate("Hoa hồng giới thiệu")}</h5>
                                     <div className="price">
                                       {item.VoucherMeta?.Perc < 0 ? (
-                                        <>Tích điểm</>
+                                        <>{translate("Tích điểm")}</>
                                       ) : (
                                         <>
                                           {item.VoucherMeta?.Perc > 100
@@ -1101,7 +1070,7 @@ export default class extends React.Component {
                               {item?.Desc && (
                                 <div className="item-sub">
                                   <div className="item-sub__box">
-                                    <h5>Mô tả</h5>
+                                    <h5>{translate("Mô tả")}</h5>
                                     <div
                                       className="price"
                                       dangerouslySetInnerHTML={{
@@ -1131,4 +1100,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

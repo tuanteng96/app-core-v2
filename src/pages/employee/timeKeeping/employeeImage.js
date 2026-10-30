@@ -1,14 +1,14 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 
 import moment from "moment";
-import "moment/locale/vi";
 import { useState } from "react";
 import { useEffect } from "react";
 import { PhotoBrowser } from "framework7-react";
 import { useRef } from "react";
 import { toAbsoluteUrl } from "../../../constants/assetPath";
 
-moment.locale("vi");
 
 function EmployeeImage({ img }) {
   const [photos, setPhotos] = useState([]);
@@ -19,7 +19,7 @@ function EmployeeImage({ img }) {
       setPhotos([
         {
           url: toAbsoluteUrl("/Upload/image/" + img?.Src),
-          caption: "Dịch vụ " + img?.Title,
+          caption: translate("Dịch vụ ") + img?.Title,
         },
       ]);
     }
@@ -42,7 +42,7 @@ function EmployeeImage({ img }) {
         photos={photos}
         theme="light"
         type="popup"
-        popupCloseLinkText="Đóng"
+        popupCloseLinkText={translate("Đóng")}
         navbarOfText="/"
         ref={standaloneDark}
         expositionHideCaptions={true}
@@ -51,4 +51,4 @@ function EmployeeImage({ img }) {
   );
 }
 
-export default EmployeeImage;
+export default withLanguage(EmployeeImage);

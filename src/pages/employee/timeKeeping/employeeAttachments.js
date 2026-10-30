@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Col,
@@ -16,11 +18,9 @@ import StaffService from "../../../service/staff.service";
 import ToolBarBottom from "../../../components/ToolBarBottom";
 import PageNoData from "../../../components/PageNoData";
 import moment from "moment";
-import "moment/locale/vi";
 import { toAbsoluteUrl } from "../../../constants/assetPath";
-moment.locale("vi");
 
-export default class employeeAttachments extends React.Component {
+class employeeAttachments extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -34,7 +34,7 @@ export default class employeeAttachments extends React.Component {
 
   getAttachments = (callback) => {
     this.setState({ loading: true });
-    this.$f7.dialog.preloader("Đang tải ...")
+    this.$f7.dialog.preloader(translate("Đang tải ..."))
     const { id } = this.$f7route.params;
     StaffService.getAttachments({ MemberID: id })
       .then(({ data }) => {
@@ -76,7 +76,7 @@ export default class employeeAttachments extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Hình ảnh</span>
+              <span className="title">{translate("Hình ảnh")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -109,7 +109,7 @@ export default class employeeAttachments extends React.Component {
               </Row>
             </>
           ) : (
-            <PageNoData text="Không có dữ liệu" />
+            <PageNoData text={translate("Không có dữ liệu")} />
           )}
           <PhotoBrowser
             photos={ListAttachments}
@@ -125,3 +125,4 @@ export default class employeeAttachments extends React.Component {
     );
   }
 }
+export default withLanguage(employeeAttachments);

@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { SERVER_APP } from "./config";
 
 export const iOS = () => {
@@ -64,7 +65,7 @@ export const checkSLDisabled = (prodid) => {
   let index = SL.split(",").findIndex((x) => Number(x) === Number(prodid));
   if (index > -1) {
     result.Disabled = true;
-    result.Text = "(*) Chỉ áp dụng mua 1 SP/DV.";
+    result.Text = translate("(*) Chỉ áp dụng mua 1 SP/DV.");
   }
   return result;
 };
@@ -76,7 +77,7 @@ export const checkDevices = ({ Auth, deviceId }) =>
       if (Auth.DeviceIDs && Auth.DeviceIDs === deviceId) {
         resolve("");
       } else {
-        reject("Tài khoản của bạn đang đăng nhập tại thiết bị khác.");
+        reject(translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."));
       }
     } else {
       resolve("");

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Col,
@@ -13,14 +15,12 @@ import {
 import staffService from "../../../service/staff.service";
 
 import moment from "moment";
-import "moment/locale/vi";
 import EmployeeImage from "./employeeImage";
 import PageNoData from "../../../components/PageNoData";
 import NotificationIcon from "../../../components/NotificationIcon";
 
-moment.locale("vi");
 
-export default class employeeListImages extends React.Component {
+class employeeListImages extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -130,7 +130,7 @@ export default class employeeListImages extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Hình ảnh dịch vụ</span>
+              <span className="title">{translate("Hình ảnh dịch vụ")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -140,16 +140,16 @@ export default class employeeListImages extends React.Component {
             <i className="las la-calendar icon-date"></i>
             <ListInput
               className="date-time-filter"
-              label="Chọn ngày"
+              label={translate("Chọn ngày")}
               type="datepicker"
-              placeholder="Ngày bắt đầu - Ngày kết thúc"
+              placeholder={translate("Ngày bắt đầu - Ngày kết thúc")}
               value={DateFilter}
               readonly
               calendarParams={{
                 dateFormat: "dd/mm/yyyy",
                 rangePicker: true,
                 footer: true,
-                toolbarCloseText: "Xác nhận",
+                toolbarCloseText: translate("Xác nhận"),
                 backdrop: true,
               }}
               clearButton
@@ -175,8 +175,7 @@ export default class employeeListImages extends React.Component {
                   {ListImageUse &&
                     ListImageUse.map((item, index) => (
                       <div className="img-item" key={index}>
-                        <div className="img-item-date">
-                          Ngày {moment(item.BookDate).format("DD-MM-YYYY")}
+                        <div className="img-item-date">{translate("Ngày ")}{moment(item.BookDate).format("DD-MM-YYYY")}
                         </div>
                         <div className="img-item-lst">
                           <Row className="jc--n">
@@ -192,7 +191,7 @@ export default class employeeListImages extends React.Component {
                     ))}
                 </div>
               ) : (
-                <PageNoData text="Không có dữ liệu." />
+                <PageNoData text={translate("Không có dữ liệu.")} />
               )}
             </>
           )}
@@ -201,3 +200,4 @@ export default class employeeListImages extends React.Component {
     );
   }
 }
+export default withLanguage(employeeListImages);

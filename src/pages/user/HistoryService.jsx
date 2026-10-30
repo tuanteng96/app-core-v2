@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -8,7 +10,6 @@ import {
   f7,
 } from "framework7-react";
 import moment from "moment";
-import "moment/locale/vi";
 import Dom7 from "dom7";
 import { getUser } from "../../constants/user";
 import userService from "../../service/user.service";
@@ -18,9 +19,8 @@ import Skeleton from "react-loading-skeleton";
 import staffService from "../../service/staff.service";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { OPEN_LINK } from "../../constants/prom21";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -98,7 +98,7 @@ export default class extends React.Component {
   };
 
   getImagesOs = async (osid) => {
-    f7.dialog.preloader("Đang tải ảnh ...");
+    f7.dialog.preloader(translate("Đang tải ảnh ..."));
     await new Promise((resolve) => setTimeout(resolve, 300));
     staffService.getImageStaff2({ osid: osid }).then(({ data }) => {
       f7.dialog.close();
@@ -112,7 +112,7 @@ export default class extends React.Component {
         }));
 
       if (!Array.isArray(images) || images.length === 0) {
-        f7.dialog.alert("Không có hình ảnh để hiển thị!");
+        f7.dialog.alert(translate("Không có hình ảnh để hiển thị!"));
         return;
       }
 
@@ -139,7 +139,7 @@ export default class extends React.Component {
                       console.warn("Không tìm thấy URL ảnh hiện tại.");
                     }
                   } catch (err) {
-                    console.error("Lỗi lấy slide hiện tại:", err);
+                    console.error(translate("Lỗi lấy slide hiện tại:"), err);
                   }
                 },
               },
@@ -191,7 +191,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Lịch sử dịch vụ</span>
+              <span className="title">{translate("Lịch sử dịch vụ")}</span>
             </div>
             <div className="page-navbar__noti"></div>
           </div>
@@ -228,8 +228,7 @@ export default class extends React.Component {
                             zIndex: "-1",
                             opacity: ".2",
                           }}
-                        ></div>
-                        Ngày {moment(item.dayFull).format("ll")}
+                        ></div>{translate("Ngày ")}{moment(item.dayFull).format("ll")}
                       </div>
                     </div>
                     <div>
@@ -248,9 +247,7 @@ export default class extends React.Component {
                                 <div
                                   className="text-primary"
                                   onClick={() => this.getImagesOs(k.ID)}
-                                >
-                                  Hình ảnh liệu trình
-                                </div>
+                                >{translate("Hình ảnh liệu trình")}</div>
                               )}
                             </div>
                             <div className="zoom text-sm">
@@ -269,9 +266,7 @@ export default class extends React.Component {
                                   SalaryJSON?.salaryList.length > 0
                                 ) {
                                   return (
-                                    <div className="mt-5px">
-                                      Nhân viên thực hiện :
-                                      <span className="text-black pl-3px">
+                                    <div className="mt-5px">{translate("Nhân viên thực hiện :")}<span className="text-black pl-3px">
                                         {SalaryJSON?.salaryList
                                           .map((x) => x.UserFullName)
                                           .join(", ")}
@@ -319,7 +314,7 @@ export default class extends React.Component {
                   </div>
                 ))}
               {(!List || List.length) === 0 && (
-                <PageNoData text="Bạn chưa có lịch sử !" />
+                <PageNoData text={translate("Bạn chưa có lịch sử !")} />
               )}
             </>
           )}
@@ -327,4 +322,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,8 +1,10 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import Skeleton from "react-loading-skeleton";
 import Slider from "react-slick";
 
-export default class SkeletonCustomer extends React.Component {
+class SkeletonCustomer extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -34,8 +36,8 @@ export default class SkeletonCustomer extends React.Component {
           <Skeleton height={216} />
         </div>
         <div className="note">
-          <span>After</span>
-          <span>Before</span>
+          <span>{translate("Sau")}</span>
+          <span>{translate("Trước")}</span>
         </div>
         <div className="list-client">
           <Slider {...settingsPhoto}>
@@ -60,3 +62,4 @@ export default class SkeletonCustomer extends React.Component {
     );
   }
 }
+export default withLanguage(SkeletonCustomer);

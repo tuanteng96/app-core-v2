@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import { Link } from "framework7-react";
 import React from "react";
 import ReactHtmlParser from "react-html-parser";
@@ -7,7 +9,7 @@ import { toast } from "react-toastify";
 import BookDataService from "../../../../service/book.service";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class ProductItemCategory extends React.Component {
+class ProductItemCategory extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -53,7 +55,7 @@ export default class ProductItemCategory extends React.Component {
       };
       BookDataService.bookContact(p)
         .then(({ data }) => {
-          toast.success("Đăng ký chương trình ưu đãi thành công !", {
+          toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -100,3 +102,4 @@ export default class ProductItemCategory extends React.Component {
     );
   }
 }
+export default withLanguage(ProductItemCategory);

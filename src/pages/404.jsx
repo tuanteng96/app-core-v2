@@ -1,12 +1,14 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from 'react';
 import { Page, Navbar, Block } from 'framework7-react';
 
-export default () => (
+export default withLanguage(() => (
   <Page>
-    <Navbar title="Not found" backLink="Back" />
+    <Navbar title={translate("Không tìm thấy.")} backLink={translate("Quay lại")} />
     <Block strong>
-      <p>Sorry</p>
-      <p>Requested content not found.</p>
+      <p>{translate("Rất tiếc")}</p>
+      <p>{translate("Không tìm thấy nội dung yêu cầu.")}</p>
     </Block>
   </Page>
-);
+));

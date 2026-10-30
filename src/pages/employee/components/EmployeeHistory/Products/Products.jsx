@@ -1,12 +1,12 @@
+import { withLanguage } from "../../../../../i18n/react";
+import { translate } from "../../../../../i18n";
 import React, { forwardRef, Fragment, useEffect, useImperativeHandle, useState } from "react";
 import UserService from "../../../../../service/user.service";
 import { groupbyDDHHMM } from "../../../../../constants/format";
 import LoadingChart from "../../../../../components/Loading/LoadingChart";
 
-import "moment/locale/vi";
 import moment from "moment";
 import PageNoData from "../../../../../components/PageNoData";
-moment.locale("vi");
 
 const Products = forwardRef(({ MemberID }, ref) => {
   const [ListData, setListData] = useState([]);
@@ -42,8 +42,7 @@ const Products = forwardRef(({ MemberID }, ref) => {
             <div className="list-em-history">
               {ListData.map((item, index) => (
                 <div className="item" key={index}>
-                  <div className="text-uppercase fw-600">
-                    Ngày {moment(item.dayFull).format("ll")}
+                  <div className="text-uppercase fw-600">{translate("Ngày ")}{moment(item.dayFull).format("ll")}
                   </div>
                   <div className="item-lst">
                     {item.items &&
@@ -72,4 +71,4 @@ const Products = forwardRef(({ MemberID }, ref) => {
     </div>
   );
 });
-export default Products;
+export default withLanguage(Products);

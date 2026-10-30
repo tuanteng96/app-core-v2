@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Actions,
@@ -24,12 +26,10 @@ import {
 } from "../../../constants/user";
 import staffService from "../../../service/staff.service";
 import moment from "moment";
-import "moment/locale/vi";
 import PageNoData from "../../../components/PageNoData";
 import SkeletonService from "./skeleton/SkeletonService";
 import { groupbyTIME } from "../../../constants/format";
-moment.locale("vi");
-export default class employeeService extends React.Component {
+class employeeService extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -88,17 +88,15 @@ export default class employeeService extends React.Component {
     switch (status) {
       case "done":
         return (
-          <span className="label-inline label-light-success">Hoàn thành</span>
+          <span className="label-inline label-light-success">{translate("Hoàn thành")}</span>
         );
       case "doing":
         return (
-          <span className="label-inline label-light-warning">
-            Đang thực hiện
-          </span>
+          <span className="label-inline label-light-warning">{translate("Đang thực hiện")}</span>
         );
       default:
         return (
-          <span className="label-inline label-light-info">Chưa thực hiện</span>
+          <span className="label-inline label-light-info">{translate("Chưa thực hiện")}</span>
         );
     }
   };
@@ -107,36 +105,33 @@ export default class employeeService extends React.Component {
     switch (item?.Status) {
       case "KHACH_KHONG_DEN":
         return (
-          <span className="label-inline label-light-success">
-            Khách không đến{" "}
+          <span className="label-inline label-light-success">{translate("Khách không đến")}{" "}
             {item?.Member?.MobilePhone !== "0000000000" && (
               <>
-                {item?.Member.IsAnonymous && "- Khách vãng lai"}{" "}
-                {item?.IsNew && "- Khách mới"}
+                {item?.Member.IsAnonymous && translate("- Khách vãng lai")}{" "}
+                {item?.IsNew && translate("- Khách mới")}
               </>
             )}
           </span>
         );
       case "KHACH_DEN":
         return (
-          <span className="label-inline label-light-warning">
-            Khách tới{" "}
+          <span className="label-inline label-light-warning">{translate("Khách tới")}{" "}
             {item?.Member?.MobilePhone === "0000000000" && (
               <>
-                {item?.Member.IsAnonymous && "- Khách vãng lai"}{" "}
-                {item?.IsNew && "- Khách mới"}
+                {item?.Member.IsAnonymous && translate("- Khách vãng lai")}{" "}
+                {item?.IsNew && translate("- Khách mới")}
               </>
             )}
           </span>
         );
       default:
         return (
-          <span className="label-inline label-light-info">
-            Đã xác nhận{" "}
+          <span className="label-inline label-light-info">{translate("Đã xác nhận")}{" "}
             {item?.Member?.MobilePhone === "0000000000" && (
               <>
-                {item?.Member.IsAnonymous && "- Khách vãng lai"}{" "}
-                {item?.IsNew && "- Khách mới"}
+                {item?.Member.IsAnonymous && translate("- Khách vãng lai")}{" "}
+                {item?.IsNew && translate("- Khách mới")}
               </>
             )}
           </span>
@@ -280,8 +275,7 @@ export default class employeeService extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Dịch Vụ{" "}
+              <span className="title">{translate("Dịch Vụ")}{" "}
                 {arrService &&
                   arrService.length > 0 &&
                   `(${arrService.length})`}
@@ -293,12 +287,8 @@ export default class employeeService extends React.Component {
           </div>
           <Subnavbar className="cardservice-tab-head">
             <div className="cardservice-title">
-              <Link noLinkClass className="w-50" tabLink="#sv" tabLinkActive>
-                Dịch vụ
-              </Link>
-              <Link noLinkClass className="w-50" tabLink="#book">
-                Đặt lịch
-              </Link>
+              <Link noLinkClass className="w-50" tabLink="#sv" tabLinkActive>{translate("Dịch vụ")}</Link>
+              <Link noLinkClass className="w-50" tabLink="#book">{translate("Đặt lịch")}</Link>
             </div>
           </Subnavbar>
         </Navbar>
@@ -319,22 +309,22 @@ export default class employeeService extends React.Component {
                             </h3>
                             <ul>
                               <li>
-                                <span>Khách hàng : </span>
+                                <span>{translate("Khách hàng : ")}</span>
                                 <span>{item.member.FullName}</span>
                               </li>
                               <li>
-                                <span>Ngày đặt lịch : </span>
+                                <span>{translate("Ngày đặt lịch : ")}</span>
                                 <span>{moment(item.BookDate).format("L")}</span>
                               </li>
                               <li>
-                                <span>Giờ đặt lịch : </span>
+                                <span>{translate("Giờ đặt lịch : ")}</span>
                                 <span>
                                   {moment(item.BookDate).format("LT")}
                                 </span>
                               </li>
                               <li>
-                                <span>Số phút : </span>
-                                <span>{item.RootMinutes}p/Ca</span>
+                                <span>{translate("Số phút : ")}</span>
+                                <span>{item.RootMinutes}{translate("p/Ca")}</span>
                               </li>
                             </ul>
                             <Button
@@ -351,41 +341,31 @@ export default class employeeService extends React.Component {
                               <ActionsLabel>{item.Title}</ActionsLabel>
                               <ActionsButton
                                 onClick={() => this.handleDetail(item, "os")}
-                              >
-                                Xem chi tiết
-                              </ActionsButton>
+                              >{translate("Xem chi tiết")}</ActionsButton>
                               <ActionsButton
                                 onClick={() => this.handleDiary(item)}
-                              >
-                                Nhật ký
-                              </ActionsButton>
+                              >{translate("Nhật ký")}</ActionsButton>
                               <ActionsButton
                                 onClick={() => this.handleSchedule(item)}
-                              >
-                                Lịch trình
-                              </ActionsButton>
+                              >{translate("Lịch trình")}</ActionsButton>
                               <ActionsButton
                                 onClick={() => this.handleAttachments(item)}
-                              >
-                                Hình ảnh
-                              </ActionsButton>
+                              >{translate("Hình ảnh")}</ActionsButton>
                               {!window?.GlobalConfig?.APP?.Staff
                                 ?.hideHistoryMember && (
                                 <ActionsButton
                                   onClick={() => this.handleHistory(item)}
-                                >
-                                  Lịch sử khách hàng
-                                </ActionsButton>
+                                >{translate("Lịch sử khách hàng")}</ActionsButton>
                               )}
                             </ActionsGroup>
                             <ActionsGroup>
-                              <ActionsButton color="red">Đóng</ActionsButton>
+                              <ActionsButton color="red">{translate("Đóng")}</ActionsButton>
                             </ActionsGroup>
                           </Actions>
                         </div>
                       ))
                     ) : (
-                      <PageNoData text="Bạn không có lịch dịch vụ !" />
+                      <PageNoData text={translate("Bạn không có lịch dịch vụ !")} />
                     )}
                   </>
                 )}
@@ -402,11 +382,11 @@ export default class employeeService extends React.Component {
                           <div className="item">
                             <h3>
                               {this.checkStatusBook(item)}
-                              {item.RootTitles} {item.AtHome && "- Tại nhà"}
+                              {item.RootTitles} {item.AtHome && translate("- Tại nhà")}
                             </h3>
                             <ul>
                               <li>
-                                <span>Khách hàng : </span>
+                                <span>{translate("Khách hàng : ")}</span>
                                 <span>
                                   {item?.FullName || item?.Member?.FullName}
                                 </span>
@@ -414,31 +394,31 @@ export default class employeeService extends React.Component {
                               {!window?.GlobalConfig?.APP?.Staff
                                 ?.hidePhoneMember && (
                                 <li>
-                                  <span>Số điện thoại : </span>
+                                  <span>{translate("Số điện thoại : ")}</span>
                                   <span>
                                     {item?.Phone ||
                                       item?.Member?.MobilePhone ||
-                                      "Không có"}
+                                      translate("Không có")}
                                   </span>
                                 </li>
                               )}
                               <li>
-                                <span>Cơ sở : </span>
+                                <span>{translate("Cơ sở : ")}</span>
                                 <span>{item.Stock.Title}</span>
                               </li>
                               <li>
-                                <span>Ngày đặt lịch : </span>
+                                <span>{translate("Ngày đặt lịch : ")}</span>
                                 <span>{moment(item.BookDate).format("L")}</span>
                               </li>
                               <li>
-                                <span>Giờ đặt lịch : </span>
+                                <span>{translate("Giờ đặt lịch : ")}</span>
                                 <span>
                                   {moment(item.BookDate).format("LT")}
                                 </span>
                               </li>
                               <li className="w-100 p-0">
-                                <span>Ghi chú : </span>
-                                <span>{item.Desc || "Không có"}</span>
+                                <span>{translate("Ghi chú : ")}</span>
+                                <span>{item.Desc || translate("Không có")}</span>
                               </li>
                             </ul>
                             {!item?.Member?.IsAnonymous && (
@@ -457,36 +437,28 @@ export default class employeeService extends React.Component {
                               <ActionsLabel>{item.RootTitles}</ActionsLabel>
                               <ActionsButton
                                 onClick={() => this.handleDetail(item, "book")}
-                              >
-                                Xem chi tiết
-                              </ActionsButton>
+                              >{translate("Xem chi tiết")}</ActionsButton>
                               <ActionsButton
                                 onClick={() => this.handleDiary(item)}
-                              >
-                                Nhật ký
-                              </ActionsButton>
+                              >{translate("Nhật ký")}</ActionsButton>
                               <ActionsButton
                                 onClick={() => this.handleAttachments(item)}
-                              >
-                                Hình ảnh
-                              </ActionsButton>
+                              >{translate("Hình ảnh")}</ActionsButton>
                               {!window?.GlobalConfig?.APP?.Staff
                                 ?.hideHistoryMember && (
                                 <ActionsButton
                                   onClick={() => this.handleHistory(item)}
-                                >
-                                  Lịch sử khách hàng
-                                </ActionsButton>
+                                >{translate("Lịch sử khách hàng")}</ActionsButton>
                               )}
                             </ActionsGroup>
                             <ActionsGroup>
-                              <ActionsButton color="red">Đóng</ActionsButton>
+                              <ActionsButton color="red">{translate("Đóng")}</ActionsButton>
                             </ActionsGroup>
                           </Actions>
                         </div>
                       ))
                     ) : (
-                      <PageNoData text="Bạn không có lịch dịch vụ !" />
+                      <PageNoData text={translate("Bạn không có lịch dịch vụ !")} />
                     )}
                   </>
                 )}
@@ -511,27 +483,27 @@ export default class employeeService extends React.Component {
                 <div className="sheet-pay-body__form">
                   <ul>
                     <ListInput
-                      label="Tên dịch vụ"
+                      label={translate("Tên dịch vụ")}
                       type="text"
-                      placeholder="Tìm theo tên dịch vụ"
+                      placeholder={translate("Tìm theo tên dịch vụ")}
                       clearButton
                       onChange={this.onChangeTextS}
                       onFocus={this.onInputFocus}
                       onInputClear={this.clearInput}
-                      errorMessage="Vui lòng nhập từ khóa hoặc chọn ngày cần tìm kiếm."
+                      errorMessage={translate("Vui lòng nhập từ khóa hoặc chọn ngày cần tìm kiếm.")}
                       errorMessageForce={messageForce}
                     />
                     <ListInput
-                      label="Chọn ngày"
+                      label={translate("Chọn ngày")}
                       type="datepicker"
-                      placeholder="Ngày bắt đầu - Ngày kết thúc"
+                      placeholder={translate("Ngày bắt đầu - Ngày kết thúc")}
                       value={arrDefaultDate}
                       readonly
                       calendarParams={{
                         dateFormat: "dd/mm/yyyy",
                         rangePicker: true,
                         footer: true,
-                        toolbarCloseText: "Xác nhận",
+                        toolbarCloseText: translate("Xác nhận"),
                         backdrop: true,
                       }}
                       clearButton
@@ -546,7 +518,7 @@ export default class employeeService extends React.Component {
                     }`}
                     onClick={() => this.searchSubmit()}
                   >
-                    <span>Tìm dịch vụ</span>
+                    <span>{translate("Tìm dịch vụ")}</span>
                     <div className="loading-icon">
                       <div className="loading-icon__item item-1"></div>
                       <div className="loading-icon__item item-2"></div>
@@ -567,3 +539,4 @@ export default class employeeService extends React.Component {
     );
   }
 }
+export default withLanguage(employeeService);

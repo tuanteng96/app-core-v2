@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { f7, Link, Page } from "framework7-react";
 import userService from "../../service/user.service";
@@ -5,7 +7,7 @@ import { toast } from "react-toastify";
 import { getCssVar, hexToLightColor, iOS } from "../../constants/helpers";
 import { SERVER_APP } from "../../constants/config";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -93,24 +95,17 @@ export default class extends React.Component {
                   fontSize: "1.8rem",
                   letterSpacing: "-0.025em",
                 }}
-              >
-                Quên mật khẩu
-              </div>
-              <div style={{ color: "#64748b" }} className="mb-30px">
-                Hãy nhập số điện thoại đăng ký tài khoản của bạn để khôi phục
-                mật khẩu dễ dàng.
-              </div>
+              >{translate("Quên mật khẩu")}</div>
+              <div style={{ color: "#64748b" }} className="mb-30px">{translate("Hãy nhập số điện thoại đăng ký tài khoản của bạn để khôi phục mật khẩu dễ dàng.")}</div>
               <div>
                 <div
                   className="text-uppercase fw-700 mb-5px"
                   style={{ fontSize: "13px", color: "#94a3b8" }}
-                >
-                  Số điện thoại đăng ký
-                </div>
+                >{translate("Số điện thoại đăng ký")}</div>
                 <div className="position-relative input-sms-code">
                   <input
                     type="text"
-                    placeholder="Nhập số điện thoại"
+                    placeholder={translate("Nhập số điện thoại")}
                     className="w-100 fw-700"
                     style={{
                       height: "60px",
@@ -169,9 +164,7 @@ export default class extends React.Component {
               }}
               className="w-100 fw-700 text-uppercase d--f ai--c jc--c text-white"
               onClick={this.handleSubmit}
-            >
-              Tiếp tục
-              <svg
+            >{translate("Tiếp tục")}<svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
@@ -189,4 +182,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

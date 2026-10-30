@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar, Toolbar } from "framework7-react";
 import bgImage from "../../assets/images/headerbottombgapp.png";
@@ -7,7 +9,7 @@ import { validateEmail } from "../../constants/format";
 import UserService from "../../service/user.service";
 import { toast } from "react-toastify";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -55,7 +57,7 @@ export default class extends React.Component {
     self.$f7.preloader.show();
 
     if (!validateEmail(email)) {
-      toast.error("Email bạn nhập không hợp lệ.", {
+      toast.error(translate("Email bạn nhập không hợp lệ."), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 2000,
       });
@@ -72,7 +74,7 @@ export default class extends React.Component {
               });
               self.resetValue();
             } else {
-              toast.success("Cập nhật Emai mới công !", {
+              toast.success(translate("Cập nhật Emai mới công !"), {
                 position: toast.POSITION.TOP_CENTER,
                 autoClose: 1000,
               });
@@ -104,7 +106,7 @@ export default class extends React.Component {
                 <i className="las la-arrow-left"></i>
               </Link>
             </div>
-            <div className="name">Thay đổi Email</div>
+            <div className="name">{translate("Thay đổi Email")}</div>
             <img src={bgImage} />
           </div>
           <div className="profile-info">
@@ -114,15 +116,12 @@ export default class extends React.Component {
           </div>
           <div className="edit-email__box">
             <form>
-              <div className="note">
-                Bạn muốn thay đổi Email hiện tại. Vui lòng cập nhật đầy đủ thông
-                tin dưới đây.
-              </div>
+              <div className="note">{translate("Bạn muốn thay đổi Email hiện tại. Vui lòng cập nhật đầy đủ thông tin dưới đây.")}</div>
               <div className="box-form">
                 <div className="page-login__form-item">
-                  <label>Email hiện tại</label>
+                  <label>{translate("Email hiện tại")}</label>
                   <input
-                    value={(memberInfo && memberInfo.Email) || "Chưa có Email"}
+                    value={(memberInfo && memberInfo.Email) || translate("Chưa có Email")}
                     type="text"
                     autoComplete="off"
                     className="input-customs"
@@ -130,26 +129,26 @@ export default class extends React.Component {
                   />
                 </div>
                 <div className="page-login__form-item">
-                  <label>Email mới</label>
+                  <label>{translate("Email mới")}</label>
                   <input
                     type="text"
                     name="email"
                     value={this.state.email || ""}
                     autoComplete="off"
                     onChange={this.handleChangeInput}
-                    placeholder="Nhập Email mới"
+                    placeholder={translate("Nhập Email mới")}
                     className="input-customs"
                   />
                 </div>
                 <div className="page-login__form-item">
-                  <label>Mật khẩu</label>
+                  <label>{translate("Mật khẩu")}</label>
                   <input
                     type="password"
                     name="password"
                     autoComplete="off"
                     value={this.state.password || ""}
                     onChange={this.handleChangeInput}
-                    placeholder="Mật khẩu"
+                    placeholder={translate("Mật khẩu")}
                     className="input-customs"
                   />
                 </div>
@@ -159,7 +158,7 @@ export default class extends React.Component {
                     className="btn-login btn-me btn-no-image"
                     onClick={() => this.saveEmail()}
                   >
-                    <span>Lưu thay đổi</span>
+                    <span>{translate("Lưu thay đổi")}</span>
                   </button>
                 </div>
               </div>
@@ -172,4 +171,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

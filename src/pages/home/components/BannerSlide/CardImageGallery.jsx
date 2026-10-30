@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import { Card, CardContent, CardHeader, Link } from "framework7-react";
 import React, { useState } from "react";
 import { useQuery } from "react-query";
@@ -51,7 +53,7 @@ function CardImageGallery(props) {
           className="text-primary text-center pb-15px pt-8px fw-500"
           onClick={() => setIsMore(!isMore)}
         >
-          <span className="pr-5px">{isMore ? "Ẩn bớt" : "Xem thêm"}</span>
+          <span className="pr-5px">{isMore ? translate("Ẩn bớt") : translate("Xem thêm")}</span>
           <i
             className="las la-angle-down"
             style={{
@@ -65,4 +67,4 @@ function CardImageGallery(props) {
   );
 }
 
-export default CardImageGallery;
+export default withLanguage(CardImageGallery);

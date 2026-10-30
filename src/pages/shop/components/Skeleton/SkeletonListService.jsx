@@ -1,8 +1,10 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { Button, Link } from "framework7-react";
 import Skeleton from "react-loading-skeleton";
 
-export default class SkeletonListService extends React.Component {
+class SkeletonListService extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -25,8 +27,7 @@ export default class SkeletonListService extends React.Component {
                     <div className="service-about__content-text">
                       <Skeleton duration={2} />
                     </div>
-                    <Button className="show-more">
-                      Chi tiết <i className="las la-angle-right"></i>
+                    <Button className="show-more">{translate("Chi tiết ")}<i className="las la-angle-right"></i>
                     </Button>
                   </div>
                   <div className="service-about__list">
@@ -86,3 +87,4 @@ export default class SkeletonListService extends React.Component {
     );
   }
 }
+export default withLanguage(SkeletonListService);

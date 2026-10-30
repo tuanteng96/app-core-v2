@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { useQuery } from "react-query";
 import userService from "../../../../service/user.service";
@@ -59,7 +61,7 @@ function GoVoucher({ f7 }) {
   return (
     <div className="px-15px">
       <div className="d--f jc--sb mb-12px">
-        <div className="text-uppercase fw-700">Kho Voucher</div>
+        <div className="text-uppercase fw-700">{translate("Kho voucher")}</div>
         <Link
           href="/voucher/"
           className="fw-500"
@@ -67,9 +69,7 @@ function GoVoucher({ f7 }) {
             color: "var(--ezs-color)",
           }}
           noLinkClass
-        >
-          Xem tất cả
-        </Link>
+        >{translate("Xem tất cả")}</Link>
       </div>
       <div className="page-news__list-ul">
         <Slider {...settingsNews}>
@@ -128,22 +128,20 @@ function GoVoucher({ f7 }) {
                     }}
                   >
                     {item?.Voucher?.Title &&
-                    item?.Voucher?.Title.toUpperCase().indexOf("ĐỔI QUÀ") >
+                    item?.Voucher?.Title.toUpperCase().indexOf(translate("ĐỔI QUÀ")) >
                       -1 ? (
-                      <span>Đổi Quà</span>
+                      <span>{translate("Đổi Quà")}</span>
                     ) : (
-                      <span>Mã</span>
+                      <span>{translate("Mã")}</span>
                     )}
                     <span>{item.ma}</span>
                   </div>
                   <div className="mt-2px">
                     {item?.Voucher?.ValueType === 2 ? (
-                      <>
-                        Đồng giá {formatPriceVietnamese(item.gia_tri.Tien)} VND
+                      <>{translate("Đồng giá ")}{formatPriceVietnamese(item.gia_tri.Tien)} VND
                       </>
                     ) : (
-                      <>
-                        Giảm tối đa{" "}
+                      <>{translate("Giảm tối đa")}{" "}
                         {item?.Voucher?.Discount > 100
                           ? `${formatPriceVietnamese(
                               item?.Voucher?.Discount,
@@ -164,27 +162,23 @@ function GoVoucher({ f7 }) {
                         color: "#9ca3af",
                         fontSize: "13px",
                       }}
-                    >
-                      HSD :{" "}
+                    >{translate("HSD :")}{" "}
                       {item.ngay === null ? (
-                        "Không giới hạn"
+                        translate("Không giới hạn")
                       ) : (
-                        <>
-                          Còn{" "}
+                        <>{translate("Còn")}{" "}
                           <b>
                             {checkDateDiff(item.ngay.To) === 0
                               ? "1"
                               : checkDateDiff(item.ngay.To)}
-                          </b>{" "}
-                          ngày
-                        </>
+                          </b>{" "}{translate("ngày")}</>
                       )}
                     </div>
                     <div>
                       <CopyToClipboard
                         text={item.ma}
                         onCopy={() => {
-                          toast.success("Copy mã thành công !", {
+                          toast.success(translate("Copy mã thành công !"), {
                             position: toast.POSITION.TOP_LEFT,
                             autoClose: 1000,
                           });
@@ -201,9 +195,7 @@ function GoVoucher({ f7 }) {
                             padding: "0.475rem 0.75rem",
                           }}
                           type="button"
-                        >
-                          Dùng ngay
-                        </button>
+                        >{translate("Dùng ngay")}</button>
                       </CopyToClipboard>
                     </div>
                   </div>
@@ -217,4 +209,4 @@ function GoVoucher({ f7 }) {
   );
 }
 
-export default GoVoucher;
+export default withLanguage(GoVoucher);

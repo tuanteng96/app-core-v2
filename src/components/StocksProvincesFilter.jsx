@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate, clearSessionStorage } from "../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -195,19 +197,19 @@ function StocksProvincesFilter({
                 <div className="box-filter">
                   <div>
                     <SelectPicker
-                      placeholder="Tỉnh / TP"
+                      placeholder={translate("Tỉnh / TP")}
                       value={ActiveProvinces}
                       options={ProvincesList || []}
-                      label="Chọn Tỉnh / Thành phố"
+                      label={translate("Chọn Tỉnh / Thành phố")}
                       onChange={(val) => setActiveProvinces(val)}
                     />
                   </div>
                   <div>
                     <SelectPicker
-                      placeholder="Quận / Huyện"
+                      placeholder={translate("Quận / Huyện")}
                       value={ActiveDistricts}
                       options={ActiveProvinces?.Districts || []}
-                      label="Chọn Tỉnh / Thành phố"
+                      label={translate("Chọn Tỉnh / Thành phố")}
                       onChange={(val) => setActiveDistricts(val)}
                       disabled={!ActiveProvinces}
                     />
@@ -281,7 +283,7 @@ function StocksProvincesFilter({
                             
                             window.hasReport = false;
                             
-                            await localStorage.clear();
+                            await clearSessionStorage();
 
                             f7.dialog.close();
                             f7.views.main.router.navigate("/");
@@ -290,7 +292,7 @@ function StocksProvincesFilter({
                           window.UnSubscribe && window.UnSubscribe()
                         } else {
                           f7.dialog.close();
-                          await localStorage.clear();
+                          await clearSessionStorage();
                           f7.views.main.router.navigate("/");
                           onClose();
                         }
@@ -310,4 +312,4 @@ function StocksProvincesFilter({
   );
 }
 
-export default StocksProvincesFilter;
+export default withLanguage(StocksProvincesFilter);

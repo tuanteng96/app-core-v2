@@ -1,9 +1,11 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import { IoCalendarOutline } from "react-icons/io5";
 import { getUser } from "../constants/user";
 
-export default class BooksIcon extends React.Component {
+class BooksIcon extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -17,7 +19,7 @@ export default class BooksIcon extends React.Component {
     const infoUser = getUser();
     if (!infoUser) {
       _this.$f7.dialog.confirm(
-        "Bạn vui lòng đăng nhập tài khoản để sử dụng chức năng ngày.",
+        translate("Bạn vui lòng đăng nhập tài khoản để sử dụng chức năng ngày."),
         () => {
           _this.$f7.views.main.router.navigate("/login/");
         }
@@ -36,3 +38,4 @@ export default class BooksIcon extends React.Component {
     );
   }
 }
+export default withLanguage(BooksIcon);

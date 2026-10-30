@@ -1,10 +1,12 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link } from "framework7-react";
 import { iOS } from "../../constants/helpers";
 import { FormLoginSMS } from "./components";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -67,7 +69,7 @@ export default class extends React.Component {
               <div className="logo">
                 <img src={toAbsoluteUrl("/app/images/logo-app.png")} />
               </div>
-              <div className="title">Xin chào, Bắt đầu đăng nhập nào</div>
+              <div className="title">{translate("Xin chào, Bắt đầu đăng nhập nào")}</div>
             </div>
             <div className="page-login__form">
               <FormLoginSMS f7={this.$f7} f7router={this.$f7router} />
@@ -75,9 +77,8 @@ export default class extends React.Component {
           </div>
           {!window?.GlobalConfig?.APP?.OnlyStaff && (
             <div className="page-login__alert">
-              <div className="ft">
-                Bạn chưa có tài khoản ?{" "}
-                <Link href="/registration/">Đăng ký</Link>
+              <div className="ft">{translate("Bạn chưa có tài khoản ?")}{" "}
+                <Link href="/registration/">{translate("Đăng ký")}</Link>
               </div>
             </div>
           )}
@@ -85,4 +86,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

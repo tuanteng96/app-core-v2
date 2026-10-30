@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar, f7 } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
@@ -11,11 +13,9 @@ import { getUser } from "../../constants/user";
 import { toast } from "react-toastify";
 import Skeleton from "react-loading-skeleton";
 import moment from "moment";
-import "moment/locale/vi";
 import PickerModalReviews from "../../components/PickerModalReviews";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -89,7 +89,7 @@ export default class extends React.Component {
     const memberid = member.ID;
 
     if (arrCheckRv.length === 0) {
-      toast.error("Vui lòng chọn dịch vụ cần đánh giá !", {
+      toast.error(translate("Vui lòng chọn dịch vụ cần đánh giá !"), {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 1500,
       });
@@ -104,7 +104,7 @@ export default class extends React.Component {
             this.setState({
               arrCheckRv: [],
             });
-            toast.success("Đánh giá dịch vụ thành công !", {
+            toast.success(translate("Đánh giá dịch vụ thành công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1500,
             });
@@ -148,7 +148,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Đánh giá dịch vụ</span>
+              <span className="title">{translate("Đánh giá dịch vụ")}</span>
             </div>
             {/* {arrReview && arrReview.length > 0 ? (
               <div className="page-navbar__noti">
@@ -191,8 +191,7 @@ export default class extends React.Component {
                             <span key={i}>{user.FullName}</span>
                           ))}
                         </div>
-                        <div className="time">
-                          Hoàn thành lúc{" "}
+                        <div className="time">{translate("Hoàn thành lúc")}{" "}
                           {moment(item.os.BookDate).format("HH:mm DD/MM/YYYY")}
                         </div>
                         <div className="rating">
@@ -251,7 +250,7 @@ export default class extends React.Component {
                 </div>
               </>
             ) : (
-              <PageNoData text="Không có dịch vụ chưa đánh giá !" />
+              <PageNoData text={translate("Không có dịch vụ chưa đánh giá !")} />
             )}
           </div>
         </div>
@@ -261,4 +260,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

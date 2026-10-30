@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import DatePicker from "react-mobile-datepicker";
@@ -9,32 +11,32 @@ const PickerDate = ({
   children,
   onChange,
   value,
-  confirmText = "Xác nhận",
-  cancelText = "Đóng",
+  confirmText = translate("Xác nhận"),
+  cancelText = translate("Đóng"),
   headerFormat = "hh:mm DD/MM/YYYY",
   config = {
     hour: {
       format: "hh",
-      caption: "Giờ",
+      caption: translate("Giờ"),
       step: 1,
     },
     minute: {
       format: "mm",
-      caption: "Phút",
+      caption: translate("Phút"),
       step: 1,
     },
     date: {
-      caption: "Ngày",
+      caption: translate("Ngày"),
       format: "D",
       step: 1,
     },
     month: {
-      caption: "Tháng",
+      caption: translate("Tháng"),
       format: "M",
       step: 1,
     },
     year: {
-      caption: "Năm",
+      caption: translate("Năm"),
       format: "YYYY",
       step: 1,
     },
@@ -90,4 +92,4 @@ const PickerDate = ({
   );
 };
 
-export default PickerDate;
+export default withLanguage(PickerDate);

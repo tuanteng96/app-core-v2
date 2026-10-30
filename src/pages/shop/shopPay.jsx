@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   formatPriceVietnamese,
@@ -20,7 +22,7 @@ import moment from "moment";
 import { debounce } from "lodash-es";
 import { CartContext } from "../../contexts/CartContext";
 
-export default class ShopPayPage extends React.Component {
+class ShopPayPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -74,7 +76,7 @@ export default class ShopPayPage extends React.Component {
   handleApply = () => {
     const { WalletMe, WalletPay } = this.state;
     if (WalletPay > WalletMe || WalletPay === 0) {
-      toast.error("Số tiền thanh toán không hợp lệ !", {
+      toast.error(translate("Số tiền thanh toán không hợp lệ !"), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 3000,
       });
@@ -213,7 +215,7 @@ export default class ShopPayPage extends React.Component {
     const indexUpdate = items.findIndex((obj) => obj.ID === ID);
     const Qty = items[indexUpdate].Qty;
     if (indexUpdate < 0) return;
-    $$this.$f7.dialog.confirm("Xóa sản phẩm này ?", () => {
+    $$this.$f7.dialog.confirm(translate("Xóa sản phẩm này ?"), () => {
       const itemsNew = items.filter((item) => item.ID !== ID);
       const itemDelete = {
         ID: ID,
@@ -269,7 +271,7 @@ export default class ShopPayPage extends React.Component {
             });
             vcode &&
               !data?.order?.VCode &&
-              toast.error("Mã giảm giá không hợp lệ.", {
+              toast.error(translate("Mã giảm giá không hợp lệ."), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 1500,
               });
@@ -292,7 +294,7 @@ export default class ShopPayPage extends React.Component {
               self.$f7.preloader.hide();
               vcode &&
                 !data?.order?.VCode &&
-                toast.error("Mã giảm giá không hợp lệ.", {
+                toast.error(translate("Mã giảm giá không hợp lệ."), {
                   position: toast.POSITION.TOP_LEFT,
                   autoClose: 1500,
                 });
@@ -519,7 +521,7 @@ export default class ShopPayPage extends React.Component {
             });
           } else {
             if (VCode && !data?.order?.VoucherCode) {
-              toast.warning("Mã giảm giá bị loại bỏ.", {
+              toast.warning(translate("Mã giảm giá bị loại bỏ."), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 1500,
               });
@@ -541,7 +543,7 @@ export default class ShopPayPage extends React.Component {
     e.preventDefault();
 
     if (!voucherSearch) {
-      toast.error("Vui lòng nhập mã giảm giá.", {
+      toast.error(translate("Vui lòng nhập mã giảm giá."), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 2000,
       });
@@ -715,7 +717,7 @@ export default class ShopPayPage extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Giỏ hàng</span>
+              <span className="title">{translate("Giỏ hàng")}</span>
             </div>
             {/* {deletedsOrder.length > 0 || editsOrder.length > 0 ? (
               <div
@@ -880,7 +882,7 @@ export default class ShopPayPage extends React.Component {
                         </div>
                       </div>
                     ))
-                  : "Chưa có đơn hàng"}
+                  : translate("Chưa có đơn hàng")}
               </div>
             )}
             <div className="page-pay__total">
@@ -955,11 +957,11 @@ export default class ShopPayPage extends React.Component {
                               ? () => this.setPopupOpen()
                               : () =>
                                   this.setErr(
-                                    "Giỏ hàng trống. Vui lòng đặt hàng.",
+                                    translate("Giỏ hàng trống. Vui lòng đặt hàng."),
                                   )
                           }
                         >
-                          <span>Chọn hoặc nhập mã</span>
+                          <span>{translate("Chọn hoặc nhập mã")}</span>
                           <svg
                             enableBackground="new 0 0 11 11"
                             viewBox="0 0 11 11"
@@ -980,14 +982,14 @@ export default class ShopPayPage extends React.Component {
                                 ? () => this.setPopupOpen()
                                 : () =>
                                     this.setErr(
-                                      "Giỏ hàng trống. Vui lòng đặt hàng.",
+                                      translate("Giỏ hàng trống. Vui lòng đặt hàng."),
                                     )
                             }
                           >
                             (
                             {VDiscount && Number(VDiscount) <= 100
                               ? `${VDiscount}%`
-                              : `${VItem?.ValueType === 2 ? "Đồng giá " : ""}${formatPriceVietnamese(VDiscount)}đ`}
+                              : translate("{{value0}}{{value1}}đ", { value0: VItem?.ValueType === 2 ? translate("Đồng giá ") : "", value1: formatPriceVietnamese(VDiscount) })}
                             ) {VCode}
                           </span>
                           <i
@@ -1000,9 +1002,7 @@ export default class ShopPayPage extends React.Component {
                   </div>
                 </li>
                 <li className="total">
-                  <div className="title">
-                    Tổng tiền :
-                    <span>
+                  <div className="title">{translate("Tổng tiền :")}<span>
                       {formatPriceVietnamese(TotalOrder)}
                       <b>₫</b>
                     </span>
@@ -1015,7 +1015,7 @@ export default class ShopPayPage extends React.Component {
                       onClick={this.handlePay}
                       type="button"
                     >
-                      <span>Thanh toán</span>
+                      <span>{translate("Thanh toán")}</span>
                       <div className="loader">
                         <div className="loader-item"></div>
                         <div className="loader-item"></div>
@@ -1036,7 +1036,7 @@ export default class ShopPayPage extends React.Component {
         >
           <div className="voucher-popup-swipe__close"></div>
           <div className="head">
-            <div className="head-title">Mã khuyến mãi</div>
+            <div className="head-title">{translate("Mã khuyến mãi")}</div>
             <div className="head-close" onClick={() => this.setPopupClose()}>
               <i className="las la-times"></i>
             </div>
@@ -1045,7 +1045,7 @@ export default class ShopPayPage extends React.Component {
             <form className="form-voucher" onSubmit={this.onSearchVoucher}>
               <input
                 type="text"
-                placeholder="Nhập mã"
+                placeholder={translate("Nhập mã")}
                 onChange={(evt) =>
                   this.setState({
                     voucherSearch: evt.target.value.toUpperCase(),
@@ -1056,7 +1056,7 @@ export default class ShopPayPage extends React.Component {
                 className={`btn-submit-order ${loadingBtn && "loading"}`}
                 type="submit"
               >
-                <span>Thêm mã</span>
+                <span>{translate("Thêm mã")}</span>
                 <div className="loading-icon">
                   <div className="loading-icon__item item-1"></div>
                   <div className="loading-icon__item item-2"></div>
@@ -1066,7 +1066,7 @@ export default class ShopPayPage extends React.Component {
             {(!voucherList || voucherList.length === 0) &&
             (!contactMiniGame || contactMiniGame.length === 0) ? (
               <ul>
-                <li>Bạn không có mã khuyến mại.</li>
+                <li>{translate("Bạn không có mã khuyến mại.")}</li>
               </ul>
             ) : (
               ""
@@ -1084,10 +1084,9 @@ export default class ShopPayPage extends React.Component {
                       <div className="coupon-title">{item.Title}</div>
                       <div className="coupon-value">
                         {item.Content}{" "}
-                        <span className="coupon-end">
-                          ( HSD :{" "}
+                        <span className="coupon-end">{translate("( HSD :")}{" "}
                           {!item.EndDate ? (
-                            "Không giới hạn"
+                            translate("Không giới hạn")
                           ) : (
                             <React.Fragment>
                               {moment(item.EndDate).format("HH:mm DD-MM-YYYY")}
@@ -1099,12 +1098,10 @@ export default class ShopPayPage extends React.Component {
                     </div>
                     <div
                       onClick={() =>
-                        toast.error("Liên hệ để sử dụng Voucher này.")
+                        toast.error(translate("Liên hệ để sử dụng Voucher này."))
                       }
                       className="apply-coupon"
-                    >
-                      Chọn mã
-                    </div>
+                    >{translate("Chọn mã")}</div>
                   </li>
                 ))}
               {voucherList &&
@@ -1119,21 +1116,17 @@ export default class ShopPayPage extends React.Component {
                       }}
                     >
                       <div className="coupon">
-                        <div className="coupon-title">
-                          Mã <span>{item.Code}</span>
+                        <div className="coupon-title">{translate("Mã ")}<span>{item.Code}</span>
                         </div>
                         <div className="coupon-value">
                           {item?.ValueType === 2 ? (
-                            <>
-                              Đồng giá{" "}
+                            <>{translate("Đồng giá")}{" "}
                               <span>
                                 {formatPriceVietnamese(item.Discount)} VND
                               </span>
                             </>
                           ) : (
-                            <>
-                              Ưu đãi
-                              <span>
+                            <>{translate("Ưu đãi")}<span>
                                 {item.Discount > 100
                                   ? `${formatPriceVietnamese(
                                       item.Discount,
@@ -1143,23 +1136,18 @@ export default class ShopPayPage extends React.Component {
                             </>
                           )}
                         </div>
-                        <div className="coupon-end">
-                          HSD :{" "}
+                        <div className="coupon-end">{translate("HSD :")}{" "}
                           {item.EndDate === null
-                            ? "Không giới hạn"
-                            : `Còn ${
-                                checkDateDiff(item.EndDate) === 0
+                            ? translate("Không giới hạn")
+                            : translate("Còn {{value0}} ngày", { value0: checkDateDiff(item.EndDate) === 0
                                   ? "1"
-                                  : checkDateDiff(item.EndDate)
-                              } ngày`}
+                                  : checkDateDiff(item.EndDate) })}
                         </div>
                       </div>
                       <div
                         onClick={() => this.handleVcode(item)}
                         className="apply-coupon"
-                      >
-                        Chọn mã
-                      </div>
+                      >{translate("Chọn mã")}</div>
                     </li>
                   ))}
             </ul>
@@ -1174,7 +1162,7 @@ export default class ShopPayPage extends React.Component {
         >
           <div className="voucher-popup-swipe__close"></div>
           <div className="head">
-            <div className="head-title">Thanh toán ví</div>
+            <div className="head-title">{translate("Thanh toán ví")}</div>
             <div
               className="head-close"
               onClick={() => this.setPopupWalletClose()}
@@ -1183,24 +1171,20 @@ export default class ShopPayPage extends React.Component {
             </div>
           </div>
           <div className="body">
-            <div className="body-wallet">
-              Số dư ví của bạn :{" "}
+            <div className="body-wallet">{translate("Số dư ví của bạn :")}{" "}
               <span>
                 {formatPriceVietnamese(WalletMe)}
                 <b>₫</b>
               </span>
             </div>
             {WalletMe <= 0 && (
-              <div className="body-wallet--error">
-                Số tiền trong ví của bạn đã hết. Vui lòng nạp tiền vào ví để có
-                thể sử dụng ví thanh toán.
-              </div>
+              <div className="body-wallet--error">{translate("Số tiền trong ví của bạn đã hết. Vui lòng nạp tiền vào ví để có thể sử dụng ví thanh toán.")}</div>
             )}
             <div className="body-wallet--form">
               <NumberFormat
                 value={WalletPay && WalletPay > 0 ? WalletPay : ""}
                 thousandSeparator={true}
-                placeholder="Nhập số tiền ..."
+                placeholder={translate("Nhập số tiền ...")}
                 onValueChange={(val) => {
                   this.handleWalet(val.floatValue ? val.floatValue : val.value);
                 }}
@@ -1209,9 +1193,7 @@ export default class ShopPayPage extends React.Component {
                 className={`${WalletMe > 0 ? "" : "btn-no-click"}`}
                 onClick={() => this.handleApply()}
                 type="button"
-              >
-                Áp dụng
-              </button>
+              >{translate("Áp dụng")}</button>
             </div>
           </div>
         </Popup>
@@ -1219,5 +1201,6 @@ export default class ShopPayPage extends React.Component {
     );
   }
 }
+export default withLanguage(ShopPayPage);
 
 ShopPayPage.contextType = CartContext;

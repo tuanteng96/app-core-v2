@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
@@ -29,8 +31,8 @@ function PickerConfirm({ children, initialValue }) {
   }, [initialValue]);
 
   const sendSchema = Yup.object().shape({
-    Fullname: Yup.string().required("Vui lòng nhập."),
-    Phone: Yup.string().required("Vui lòng nhập."),
+    Fullname: Yup.string().required(() => translate("Vui lòng nhập.")),
+    Phone: Yup.string().required(() => translate("Vui lòng nhập.")),
   });
 
   const close = () => {
@@ -44,7 +46,7 @@ function PickerConfirm({ children, initialValue }) {
   const onSubmit = (values) => {
     let StockID = getStockIDStorage();
     if (!StockID) {
-      toast.error("Vui lòng chọn cơ sở !", {
+      toast.error(translate("Vui lòng chọn cơ sở !"), {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 1000,
       });
@@ -61,7 +63,7 @@ function PickerConfirm({ children, initialValue }) {
 
       updateMutation.mutate(p, {
         onSuccess: () => {
-          toast.success("Đặt lịch thành công !", {
+          toast.success(translate("Đặt lịch thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -119,7 +121,7 @@ function PickerConfirm({ children, initialValue }) {
                                   : ""
                               }`}
                               type="text"
-                              placeholder="Họ và tên"
+                              placeholder={translate("Họ và tên")}
                               name="Fullname"
                               value={values.Fullname}
                               onChange={handleChange}
@@ -133,7 +135,7 @@ function PickerConfirm({ children, initialValue }) {
                               }`}
                               value={values.Phone}
                               thousandSeparator={false}
-                              placeholder="Số điện thoại"
+                              placeholder={translate("Số điện thoại")}
                               onValueChange={(val) => {
                                 setFieldValue(
                                   "Phone",
@@ -146,17 +148,15 @@ function PickerConfirm({ children, initialValue }) {
                         )}
                       </div>
                       <div className="dialog-buttons">
-                        <div className="dialog-button" onClick={close}>
-                          Đóng
-                        </div>
+                        <div className="dialog-button" onClick={close}>{translate("Đóng")}</div>
                         <div className="dialog-button dialog-button-bold">
                           <button
                             type="submit"
                             disabled={updateMutation?.isLoading}
                           >
                             {updateMutation.isLoading
-                              ? "Đang gửi ..."
-                              : "Gửi liên hệ"}
+                              ? translate("Đang gửi ...")
+                              : translate("Gửi liên hệ")}
                           </button>
                         </div>
                       </div>
@@ -172,4 +172,4 @@ function PickerConfirm({ children, initialValue }) {
   );
 }
 
-export default PickerConfirm;
+export default withLanguage(PickerConfirm);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../../i18n/react";
+import { translate } from "../../../../../i18n";
 import React, {
   forwardRef,
   Fragment,
@@ -9,9 +11,7 @@ import UserService from "../../../../../service/user.service";
 import PageNoData from "../../../../../components/PageNoData";
 import LoadingChart from "../../../../../components/Loading/LoadingChart";
 
-import "moment/locale/vi";
 import moment from "moment";
-moment.locale("vi");
 
 const TheRest = forwardRef(({ MemberID }, ref) => {
   const [ListData, setListData] = useState([]);
@@ -82,23 +82,18 @@ const TheRest = forwardRef(({ MemberID }, ref) => {
                   </div>
                   <div className="mb-3px">
                     {item.TabIndex === 1 ? (
-                      <span className="text-danger fw-500">Thẻ bảo hành</span>
+                      <span className="text-danger fw-500">{translate("Thẻ bảo hành")}</span>
                     ) : (
-                      <>
-                        Số buổi còn{" "}
+                      <>{translate("Số buổi còn")}{" "}
                         <span className="text-danger fw-500 px-5px">
                           {item.Services.length}
-                        </span>
-                        buổi
-                      </>
+                        </span>{translate("buổi")}</>
                     )}
                   </div>
-                  <div>
-                    Buổi gần nhất
-                    <span className="fw-500 pl-5px">
+                  <div>{translate("Buổi gần nhất")}<span className="fw-500 pl-5px">
                       {item.LastSession
                         ? moment(item.LastSession).format("HH:mm DD-MM-YYYY")
-                        : "Thẻ mới chưa thực hiện"}
+                        : translate("Thẻ mới chưa thực hiện")}
                     </span>
                   </div>
                 </div>
@@ -112,4 +107,4 @@ const TheRest = forwardRef(({ MemberID }, ref) => {
     </div>
   );
 });
-export default TheRest;
+export default withLanguage(TheRest);

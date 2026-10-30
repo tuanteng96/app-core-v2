@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -18,13 +20,11 @@ import { toast } from "react-toastify";
 import Skeleton from "react-loading-skeleton";
 
 import moment from "moment";
-import "moment/locale/vi";
 import { REMOVE_BADGE, SET_BADGE } from "../../constants/prom21";
 import { iOS } from "../../constants/helpers";
 import { toAbsoluteUrl } from "../../constants/assetPath";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -173,7 +173,7 @@ export default class extends React.Component {
     UserService.deleteNotification(data)
       .then((response) => {
         if (response.data) {
-          toast.success(" Xóa thành công !", {
+          toast.success(translate(" Xóa thành công !"), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 3000,
           });
@@ -237,7 +237,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Thông báo</span>
+              <span className="title">{translate("Thông báo")}</span>
             </div>
 
             <div className="page-navbar__noti" onClick={this.handleCheckAll}>
@@ -245,7 +245,7 @@ export default class extends React.Component {
                 {isCheckAll === false ? (
                   <i className="las la-check-double"></i>
                 ) : (
-                  <span className="text-close-noti">Hủy</span>
+                  <span className="text-close-noti">{translate("Hủy")}</span>
                 )}
               </Link>
             </div>
@@ -345,15 +345,11 @@ export default class extends React.Component {
         >
           <ActionsGroup>
             <ActionsLabel>{itemActions && itemActions.Title}</ActionsLabel>
-            <ActionsButton onClick={() => this.handleDetail(itemActions)}>
-              Xem chi tiết
-            </ActionsButton>
+            <ActionsButton onClick={() => this.handleDetail(itemActions)}>{translate("Xem chi tiết")}</ActionsButton>
             <ActionsButton
               color="red"
               onClick={() => this.handleDelete(itemActions?.ID)}
-            >
-              Xóa thông báo
-            </ActionsButton>
+            >{translate("Xóa thông báo")}</ActionsButton>
           </ActionsGroup>
           {/* <ActionsGroup>
               <ActionsButton color="red">Đóng</ActionsButton>
@@ -380,4 +376,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Link, Navbar, Page, Toolbar } from "framework7-react";
 import ToolBarBottom from "../../components/ToolBarBottom";
@@ -5,7 +7,7 @@ import NotificationIcon from "../../components/NotificationIcon";
 import SelectStock from "../../components/SelectStock";
 import IframeReport from "./IframeReport";
 
-export default class Report extends React.Component {
+class Report extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -33,9 +35,7 @@ export default class Report extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Báo cáo chi tiết
-              </span>
+              <span className="title">{translate("Báo cáo chi tiết")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -63,3 +63,4 @@ export default class Report extends React.Component {
     );
   }
 }
+export default withLanguage(Report);

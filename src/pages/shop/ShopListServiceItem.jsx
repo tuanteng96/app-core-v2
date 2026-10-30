@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import clsx from "clsx";
 import { Link } from "framework7-react";
 import React, { useState } from "react";
@@ -47,7 +49,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 autoClose: 1500,
               });
             } else {
-              toast.success(`Thêm mặt hàng vào giỏ hàng thành công !`, {
+              toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
@@ -147,7 +149,7 @@ function ShopListServiceItem({ item, CateId, f7router, lines }) {
                         {subitem.IsDisplayPrice === 0 ? (
                           <>
                             {window?.GlobalConfig?.APP?.ContactPrice ? (
-                              <span className="price-to">Liên hệ</span>
+                              <span className="price-to">{translate("Liên hệ")}</span>
                             ) : (
                               <></>
                             )}
@@ -156,11 +158,11 @@ function ShopListServiceItem({ item, CateId, f7router, lines }) {
                           <React.Fragment>
                             <span className="price-to">
                               {formatPriceVietnamese(subitem.PriceProduct)}
-                              <b>đ</b>
+                              <b>{translate("đ")}</b>
                             </span>
                             <span className="price-sale pl-8px">
                               {formatPriceVietnamese(subitem.PriceSale)}
-                              <b>đ</b>
+                              <b>{translate("đ")}</b>
                             </span>
                           </React.Fragment>
                         )}
@@ -196,7 +198,7 @@ function ShopListServiceItem({ item, CateId, f7router, lines }) {
                       {subitem.IsDisplayPrice === 0 ? (
                         <>
                           {window?.GlobalConfig?.APP?.ContactPrice ? (
-                            <span className="price-to">Liên hệ</span>
+                            <span className="price-to">{translate("Liên hệ")}</span>
                           ) : (
                             <></>
                           )}
@@ -206,11 +208,11 @@ function ShopListServiceItem({ item, CateId, f7router, lines }) {
                         <React.Fragment>
                           <span className="price-to">
                             {formatPriceVietnamese(subitem.PriceProduct)}
-                            <b>đ</b>
+                            <b>{translate("đ")}</b>
                           </span>
                           <span className="price-sale">
                             {formatPriceVietnamese(subitem.PriceSale)}
-                            <b>đ</b>
+                            <b>{translate("đ")}</b>
                           </span>
                         </React.Fragment>
                       )}
@@ -224,12 +226,11 @@ function ShopListServiceItem({ item, CateId, f7router, lines }) {
         <button
           className="btn-more-service"
           onClick={() => setItemShow(itemShow + 5)}
-        >
-          Xem thêm <i className="las la-angle-down"></i>
+        >{translate("Xem thêm ")}<i className="las la-angle-down"></i>
         </button>
       )}
     </div>
   );
 }
 
-export default ShopListServiceItem;
+export default withLanguage(ShopListServiceItem);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { getStockIDStorage, getUser } from "../../constants/user";
 import { SERVER_APP } from "../../constants/config";
@@ -12,7 +14,7 @@ function IframeReport({ f7 }) {
   useEffect(() => {
     var $ = Dom7;
     if ($(".dialog-preloader").length === 0) {
-      f7.dialog.preloader("Đang tải báo cáo ... ");
+      f7.dialog.preloader(translate("Đang tải báo cáo ... "));
     }
     if (window.hasReport) {
       setIsShow(true);
@@ -73,4 +75,4 @@ function IframeReport({ f7 }) {
   );
 }
 
-export default IframeReport;
+export default withLanguage(IframeReport);

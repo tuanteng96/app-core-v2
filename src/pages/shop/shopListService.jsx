@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Fragment } from "react";
 import { SERVER_APP } from "./../../constants/config";
 import { formatPriceVietnamese, checkSale } from "../../constants/format";
@@ -30,7 +32,7 @@ import { CartContext, useCart } from "../../contexts/CartContext";
 const CancelToken = axios.CancelToken;
 let cancel;
 
-export default class ShopListServicePage extends React.Component {
+class ShopListServicePage extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -341,8 +343,8 @@ export default class ShopListServicePage extends React.Component {
             expandable
             customSearch={true}
             disableButton={!this.$theme.aurora}
-            placeholder="Dịch vụ cần tìm ?"
-            disableButtonText="Đóng"
+            placeholder={translate("Dịch vụ cần tìm ?")}
+            disableButtonText={translate("Đóng")}
             clearButton={true}
             onChange={this.handleInputSearch}
             onClickClear={() => this.hideSearch()}
@@ -444,9 +446,7 @@ export default class ShopListServicePage extends React.Component {
                                               : "/login/",
                                           );
                                         }}
-                                      >
-                                        Đặt lịch
-                                      </div>
+                                      >{translate("Đặt lịch")}</div>
                                     </div>
                                   </div>
                                   {window.GlobalConfig.APP.Prod
@@ -526,9 +526,7 @@ export default class ShopListServicePage extends React.Component {
                                         : "/login/"
                                     }
                                     className="_btn"
-                                  >
-                                    Đặt lịch ngay
-                                  </Link>
+                                  >{translate("Đặt lịch ngay")}</Link>
                                 </div>
                                 <div
                                   className={clsx(
@@ -549,9 +547,7 @@ export default class ShopListServicePage extends React.Component {
                                           : "/login/"
                                       }
                                       className="_btn"
-                                    >
-                                      Đặt lịch
-                                    </Link>
+                                    >{translate("Đặt lịch")}</Link>
                                   ) : (
                                     ""
                                   )}
@@ -571,8 +567,7 @@ export default class ShopListServicePage extends React.Component {
                                           fill
                                           className="show-more"
                                           onClick={open}
-                                        >
-                                          Chi tiết{" "}
+                                        >{translate("Chi tiết")}{" "}
                                           <i className="las la-angle-right"></i>
                                         </Button>
                                       )}
@@ -664,9 +659,7 @@ export default class ShopListServicePage extends React.Component {
                                       <>
                                         {window?.GlobalConfig?.APP
                                           ?.ContactPrice ? (
-                                          <span className="price-to">
-                                            Liên hệ
-                                          </span>
+                                          <span className="price-to">{translate("Liên hệ")}</span>
                                         ) : (
                                           <></>
                                         )}
@@ -678,13 +671,13 @@ export default class ShopListServicePage extends React.Component {
                                           {formatPriceVietnamese(
                                             item.source.PriceProduct,
                                           )}
-                                          <b>đ</b>
+                                          <b>{translate("đ")}</b>
                                         </span>
                                         <span className="price-sale">
                                           {formatPriceVietnamese(
                                             item.source.PriceSale,
                                           )}
-                                          <b>đ</b>
+                                          <b>{translate("đ")}</b>
                                         </span>
                                       </React.Fragment>
                                     )}
@@ -719,5 +712,6 @@ export default class ShopListServicePage extends React.Component {
     if (self.sheet) self.sheet.destroy();
   }
 }
+export default withLanguage(ShopListServicePage);
 
 ShopListServicePage.contextType = CartContext;

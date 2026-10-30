@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Button,
@@ -16,11 +18,9 @@ import { formatPriceVietnamese } from "../../../constants/format";
 import staffService from "../../../service/staff.service";
 import DatePicker from "react-mobile-datepicker";
 import moment from "moment";
-import "moment/locale/vi";
 import SkeletonStatistical from "./skeleton/SkeletonStatistical";
-moment.locale("vi");
 
-export default class employeeStatistical extends React.Component {
+class employeeStatistical extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -134,7 +134,7 @@ export default class employeeStatistical extends React.Component {
   handleSelectDate = async (date) => {
     const dateFull = moment(date).format("DD/MM/YYYY");
     const month = moment(date).format("MM/YYYY");
-    f7.dialog.preloader(`Đang tải thống kê tháng ${month}`);
+    f7.dialog.preloader(translate("Đang tải thống kê tháng {{value0}}", { value0: month }));
     this.setState({
       isOpenDate: false,
       isLoading: true,
@@ -235,12 +235,12 @@ export default class employeeStatistical extends React.Component {
     } = this.state;
     const dateConfig = {
       month: {
-        caption: "Tháng",
+        caption: translate("Tháng"),
         format: "M",
         step: 1,
       },
       year: {
-        caption: "Năm",
+        caption: translate("Năm"),
         format: "YYYY",
         step: 1,
       },
@@ -261,8 +261,7 @@ export default class employeeStatistical extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Thống kê ({monthCurrent && monthCurrent})
+              <span className="title">{translate("Thống kê (")}{monthCurrent && monthCurrent})
               </span>
             </div>
             <div className="page-navbar__noti">
@@ -291,9 +290,7 @@ export default class employeeStatistical extends React.Component {
                     className="d-flex justify-content-between p-12px"
                     onClick={() => this.OpenSheet("sheet3")}
                   >
-                    <div className="text-danger fw-500 font-size-xs">
-                      Đã giữ lương {dataSalary?.THU_GIU_LUONG.length} tháng
-                    </div>
+                    <div className="text-danger fw-500 font-size-xs">{translate("Đã giữ lương ")}{dataSalary?.THU_GIU_LUONG.length}{translate(" tháng")}</div>
                     <div className="text-danger fw-600 font-size-xs">
                       <span>
                         {dataSalary &&
@@ -313,11 +310,11 @@ export default class employeeStatistical extends React.Component {
                   (dataSalary.CHI_LUONG_TAT_CA &&
                     dataSalary.CHI_LUONG_TAT_CA.length > 0) ? (
                     <div className="employee-statistical__item">
-                      <div className="title">Đã trả lương</div>
+                      <div className="title">{translate("Đã trả lương")}</div>
                       {dataSalary.CHI_LUONG_TAT_CA.map((o, idx) => (
                         <div className="tfooter" key={idx}>
                           <div className="tr">
-                            <div className="td">Đã trả lần {idx + 1}</div>
+                            <div className="td">{translate("Đã trả lần ")}{idx + 1}</div>
                             <div className="td">
                               {dataSalary && formatPriceVietnamese(o.Value)}
                             </div>
@@ -327,10 +324,10 @@ export default class employeeStatistical extends React.Component {
                     </div>
                   ) : (
                     <div className="employee-statistical__item">
-                      <div className="title">Chưa trả lương</div>
+                      <div className="title">{translate("Chưa trả lương")}</div>
                       <div className="tfooter">
                         <div className="tr">
-                          <div className="td">Dự kiến</div>
+                          <div className="td">{translate("Dự kiến")}</div>
                           <div className="td">
                             {dataSalary &&
                               formatPriceVietnamese(
@@ -345,21 +342,19 @@ export default class employeeStatistical extends React.Component {
               )}
 
               <div className="employee-statistical__item">
-                <div className="title" onClick={() => this.OpenSheet("sheet2")}>
-                  Lương theo chấm công
-                  <i className="las la-exclamation-circle text-warning pl-5px font-size-md"></i>
+                <div className="title" onClick={() => this.OpenSheet("sheet2")}>{translate("Lương theo chấm công")}<i className="las la-exclamation-circle text-warning pl-5px font-size-md"></i>
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
                   <div className="tr">
                     <div className="td w-1">1</div>
-                    <div className="td w-2">Lương cơ bản</div>
+                    <div className="td w-2">{translate("Lương cơ bản")}</div>
                     <div className="td w-3">
                       {dataSalary &&
                         formatPriceVietnamese(dataSalary.LUONG_CO_BAN)}
@@ -370,9 +365,7 @@ export default class employeeStatistical extends React.Component {
                     <div
                       className="td w-2"
                       onClick={() => this.OpenSheet("sheet1")}
-                    >
-                      Trừ lương nghỉ
-                      {dataSalary &&
+                    >{translate("Trừ lương nghỉ")}{dataSalary &&
                         dataSalary.NGAY_NGHI &&
                         dataSalary.NGAY_NGHI.length > 0 && (
                           <i className="las la-exclamation-circle font-size-md text-warning pl-5px"></i>
@@ -387,7 +380,7 @@ export default class employeeStatistical extends React.Component {
                   </div>
                   <div className="tr">
                     <div className="td w-1">3</div>
-                    <div className="td w-2">Phụ cấp</div>
+                    <div className="td w-2">{translate("Phụ cấp")}</div>
                     <div className="td w-3">
                       {dataSalary && formatPriceVietnamese(dataSalary.PHU_CAP)}
                     </div>
@@ -395,7 +388,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng</div>
+                    <div className="td">{translate("Tổng")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(
@@ -429,12 +422,12 @@ export default class employeeStatistical extends React.Component {
                 </Button>
                 <PageContent>
                   <div className="employee-statistical__item mb-0">
-                    <div className="title">Chi tiết giữ lương</div>
+                    <div className="title">{translate("Chi tiết giữ lương")}</div>
                     <div className="head">
                       <div className="tr">
-                        <div className="td w-1">STT</div>
-                        <div className="td w-2">Hạng mục</div>
-                        <div className="td w-3">Giá trị</div>
+                        <div className="td w-1">{translate("STT")}</div>
+                        <div className="td w-2">{translate("Hạng mục")}</div>
+                        <div className="td w-3">{translate("Giá trị")}</div>
                       </div>
                     </div>
                     <div className="tbody">
@@ -443,7 +436,7 @@ export default class employeeStatistical extends React.Component {
                           <div className="tr" key={idx}>
                             <div className="td w-1">{idx + 1}</div>
                             <div className="td w-2">
-                              {item.Desc} - Tháng {item.Rel}
+                              {item.Desc}{translate(" - Tháng ")}{item.Rel}
                             </div>
                             <div className="td w-3">
                               {formatPriceVietnamese(item.Value)}
@@ -476,18 +469,18 @@ export default class employeeStatistical extends React.Component {
                 </Button>
                 <PageContent>
                   <div className="employee-statistical__item mb-0">
-                    <div className="title">Lương chính sách</div>
+                    <div className="title">{translate("Lương chính sách")}</div>
                     <div className="head">
                       <div className="tr">
-                        <div className="td w-1">STT</div>
-                        <div className="td w-2">Hạng mục</div>
-                        <div className="td w-3">Giá trị</div>
+                        <div className="td w-1">{translate("STT")}</div>
+                        <div className="td w-2">{translate("Hạng mục")}</div>
+                        <div className="td w-3">{translate("Giá trị")}</div>
                       </div>
                     </div>
                     <div className="tbody">
                       <div className="tr">
                         <div className="td w-1">1</div>
-                        <div className="td w-2">Lương cơ bản</div>
+                        <div className="td w-2">{translate("Lương cơ bản")}</div>
                         <div className="td w-3">
                           {dataSalary &&
                             formatPriceVietnamese(
@@ -497,14 +490,14 @@ export default class employeeStatistical extends React.Component {
                       </div>
                       <div className="tr">
                         <div className="td w-1">2</div>
-                        <div className="td w-2">Ngày công yêu cầu</div>
+                        <div className="td w-2">{translate("Ngày công yêu cầu")}</div>
                         <div className="td w-3">
                           {dataSalary && dataSalary.NGAY_CONG}
                         </div>
                       </div>
                       <div className="tr">
                         <div className="td w-1">3</div>
-                        <div className="td w-2">Ngày nghỉ cho phép</div>
+                        <div className="td w-2">{translate("Ngày nghỉ cho phép")}</div>
                         <div className="td w-3">
                           {dataSalary
                             ? this.getValueConfig(
@@ -516,7 +509,7 @@ export default class employeeStatistical extends React.Component {
                       </div>
                       <div className="tr">
                         <div className="td w-1">4</div>
-                        <div className="td w-2">Phụ cấp</div>
+                        <div className="td w-2">{translate("Phụ cấp")}</div>
                         <div className="td w-3">
                           {dataSalary &&
                             formatPriceVietnamese(dataSalary.PHU_CAP)}
@@ -549,12 +542,12 @@ export default class employeeStatistical extends React.Component {
                 <PageContent>
                   {dataSalary && dataSalary.DS_NGAY_NGHI.length > 0 && (
                     <div className="employee-statistical__item mb-0">
-                      <div className="title">Ngày nghỉ</div>
+                      <div className="title">{translate("Ngày nghỉ")}</div>
                       <div className="head">
                         <div className="tr">
-                          <div className="td w-1">STT</div>
-                          <div className="td w-2">Số buổi</div>
-                          <div className="td w-3">Tiền trừ</div>
+                          <div className="td w-1">{translate("STT")}</div>
+                          <div className="td w-2">{translate("Số buổi")}</div>
+                          <div className="td w-3">{translate("Tiền trừ")}</div>
                         </div>
                       </div>
                       <div className="tbody">
@@ -562,8 +555,7 @@ export default class employeeStatistical extends React.Component {
                           <div className="tr" key={index}>
                             <div className="td w-1">{index + 1}</div>
                             <div className="td w-2">
-                              {item.Meta && JSON.parse(item.Meta)?.day} ngày
-                            </div>
+                              {item.Meta && JSON.parse(item.Meta)?.day}{translate(" ngày")}</div>
                             <div className="td w-3">
                               <div className="text-danger fw-500">
                                 -{formatPriceVietnamese(item.Value)}
@@ -578,15 +570,13 @@ export default class employeeStatistical extends React.Component {
               </Sheet>
 
               <div className="employee-statistical__item">
-                <div className="title">
-                  Cộng tiền (
-                  <span>{dataSalary && dataSalary.Bonus.length}</span>)
+                <div className="title">{translate("Cộng tiền (")}<span>{dataSalary && dataSalary.Bonus.length}</span>)
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -595,7 +585,7 @@ export default class employeeStatistical extends React.Component {
                       <div className="tr" key={index}>
                         <div className="td w-1">{index + 1}</div>
                         <div className="td w-2">
-                          {item.Desc || "Thưởng"} - ({" "}
+                          {item.Desc || translate("Thưởng")} - ({" "}
                           {moment(item.CreateDate).format("llll")} )
                         </div>
                         <div className="td w-3">
@@ -606,7 +596,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng</div>
+                    <div className="td">{translate("Tổng")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(this.numTotal(dataSalary.Bonus))}
@@ -616,12 +606,12 @@ export default class employeeStatistical extends React.Component {
               </div>
 
               <div className="employee-statistical__item">
-                <div className="title">Trừ tiền</div>
+                <div className="title">{translate("Trừ tiền")}</div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -630,7 +620,7 @@ export default class employeeStatistical extends React.Component {
                       <div className="tr" key={index}>
                         <div className="td w-1">{index + 1}</div>
                         <div className="td w-2">
-                          {item.Desc || "Phạt"} - Ngày{" "}
+                          {item.Desc || translate("Phạt")}{translate(" - Ngày")}{" "}
                           {moment(item.CreateDate).format("llll")}
                         </div>
                         <div className="td w-3">
@@ -641,7 +631,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng phạt</div>
+                    <div className="td">{translate("Tổng phạt")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(this.numTotal(dataSalary.PHAT))}
@@ -650,15 +640,13 @@ export default class employeeStatistical extends React.Component {
                 </div>
               </div>
               <div className="employee-statistical__item">
-                <div className="title">
-                  Lương dịch vụ (
-                  <span>{dataSalary && dataSalary.SalaryServices.length}</span>)
+                <div className="title">{translate("Lương dịch vụ (")}<span>{dataSalary && dataSalary.SalaryServices.length}</span>)
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -677,8 +665,8 @@ export default class employeeStatistical extends React.Component {
                                 }`}
                               >
                                 {item.OSStatus === "done"
-                                  ? "Hoàn thành"
-                                  : "Đang thực hiện"}
+                                  ? translate("Hoàn thành")
+                                  : translate("Đang thực hiện")}
                               </span>
                               {item.ProdTitle} - ({" "}
                               {moment(item.CreateDate).format("llll")} )
@@ -698,7 +686,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng </div>
+                    <div className="td">{translate("Tổng ")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(
@@ -709,18 +697,16 @@ export default class employeeStatistical extends React.Component {
                 </div>
               </div>
               <div className="employee-statistical__item">
-                <div className="title">
-                  Hoa hồng bán hàng (
-                  <span>
+                <div className="title">{translate("Hoa hồng bán hàng (")}<span>
                     {(dataSalary && dataSalary.BonusSales?.length) || 0}
                   </span>
                   )
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -728,8 +714,7 @@ export default class employeeStatistical extends React.Component {
                     dataSalary.BonusSales?.map((item, index) => (
                       <div className="tr" key={index}>
                         <div className="td w-1">{index + 1}</div>
-                        <div className="td w-2">
-                          Hoa hồng - ( {moment(item.CreateDate).format("llll")}{" "}
+                        <div className="td w-2">{translate("Hoa hồng - ( ")}{moment(item.CreateDate).format("llll")}{" "}
                           )<div>{item.ProdTitle}</div>
                         </div>
                         <div className="td w-3">
@@ -740,7 +725,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng</div>
+                    <div className="td">{translate("Tổng")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(
@@ -759,9 +744,9 @@ export default class employeeStatistical extends React.Component {
                   </div>
                   <div className="head">
                     <div className="tr">
-                      <div className="td w-1">STT</div>
-                      <div className="td w-2">Hạng mục</div>
-                      <div className="td w-3">Giá trị</div>
+                      <div className="td w-1">{translate("STT")}</div>
+                      <div className="td w-2">{translate("Hạng mục")}</div>
+                      <div className="td w-3">{translate("Giá trị")}</div>
                     </div>
                   </div>
                   <div className="tbody">
@@ -789,7 +774,7 @@ export default class employeeStatistical extends React.Component {
                           <div className="tr" key={index}>
                             <div className="td w-1">{index + 1}</div>
                             <div className="td w-2">
-                              {item.Desc || "Doanh số"} - ({" "}
+                              {item.Desc || translate("Doanh số")} - ({" "}
                               {moment(item.CreateDate).format("llll")} )
                               <div>{item.ProdTitle}</div>
                             </div>
@@ -806,8 +791,7 @@ export default class employeeStatistical extends React.Component {
                           dataSalary?.Kpi2Result?.ItemList.length +
                           1}
                       </div>
-                      <div className="td w-2">
-                        KPI lương Tour <br />{" "}
+                      <div className="td w-2">{translate("KPI lương Tour ")}<br />{" "}
                         {dataSalary?.KpiTourResult?.KpiTour?.Condts &&
                           dataSalary?.KpiTourResult?.KpiTour?.Condts.map(
                             (x) => `${x.From} - ${x.To} : ${x.CalValue}`
@@ -823,7 +807,7 @@ export default class employeeStatistical extends React.Component {
                   <div className="tfooter">
                     {window.GlobalConfig?.Admin?.kpi2 ? (
                       <div className="tr">
-                        <div className="td">Tổng</div>
+                        <div className="td">{translate("Tổng")}</div>
                         <div className="td">
                           {formatPriceVietnamese(
                             dataSalary?.Kpi2Result?.Value +
@@ -834,7 +818,7 @@ export default class employeeStatistical extends React.Component {
                     ) : (
                       <>
                         <div className="tr">
-                          <div className="td">Tổng</div>
+                          <div className="td">{translate("Tổng")}</div>
                           <div className="td">
                             {formatPriceVietnamese(
                               this.numTotal(dataSalary.DOANH_SO) +
@@ -850,7 +834,7 @@ export default class employeeStatistical extends React.Component {
                                 <div className="td">
                                   {appy.Type === 0
                                     ? "KPI Chung"
-                                    : `KPI nhóm ${appy.Type}`}
+                                    : translate("KPI nhóm {{value0}}", { value0: appy.Type })}
                                 </div>
                                 <div className="td">
                                   {formatPriceVietnamese(appy.Value)}
@@ -862,7 +846,7 @@ export default class employeeStatistical extends React.Component {
                         {dataSalary.CHI_LUONG &&
                           dataSalary.CHI_LUONG.length === 0 && (
                             <div className="tr">
-                              <div className="td">Dự kiến thưởng KPI</div>
+                              <div className="td">{translate("Dự kiến thưởng KPI")}</div>
                               <div className="td">
                                 {dataSalary?.THUONG_HOA_HONG_DOANH_SO?.Bonus >
                                   0 && (
@@ -889,15 +873,13 @@ export default class employeeStatistical extends React.Component {
                 </div>
               )}
               <div className="employee-statistical__item">
-                <div className="title">
-                  Tạm ứng (
-                  <span>{dataSalary && dataSalary.TAM_UNG.length}</span>)
+                <div className="title">{translate("Tạm ứng (")}<span>{dataSalary && dataSalary.TAM_UNG.length}</span>)
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -906,7 +888,7 @@ export default class employeeStatistical extends React.Component {
                       <div className="tr" key={index}>
                         <div className="td w-1">{index + 1}</div>
                         <div className="td w-2">
-                          {item.Desc || "Tạm ứng"} - ({" "}
+                          {item.Desc || translate("Tạm ứng")} - ({" "}
                           {moment(item.CreateDate).format("llll")} )
                         </div>
                         <div className="td w-3">
@@ -917,7 +899,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng</div>
+                    <div className="td">{translate("Tổng")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(
@@ -928,15 +910,13 @@ export default class employeeStatistical extends React.Component {
                 </div>
               </div>
               <div className="employee-statistical__item">
-                <div className="title">
-                  Hoàn ứng (
-                  <span>{dataSalary && dataSalary.THU_HOAN_UNG.length}</span>)
+                <div className="title">{translate("Hoàn ứng (")}<span>{dataSalary && dataSalary.THU_HOAN_UNG.length}</span>)
                 </div>
                 <div className="head">
                   <div className="tr">
-                    <div className="td w-1">STT</div>
-                    <div className="td w-2">Hạng mục</div>
-                    <div className="td w-3">Giá trị</div>
+                    <div className="td w-1">{translate("STT")}</div>
+                    <div className="td w-2">{translate("Hạng mục")}</div>
+                    <div className="td w-3">{translate("Giá trị")}</div>
                   </div>
                 </div>
                 <div className="tbody">
@@ -945,7 +925,7 @@ export default class employeeStatistical extends React.Component {
                       <div className="tr" key={index}>
                         <div className="td w-1">{index + 1}</div>
                         <div className="td w-2">
-                          {item.Desc || "Hoàn ứng"} - ({" "}
+                          {item.Desc || translate("Hoàn ứng")} - ({" "}
                           {moment(item.CreateDate).format("llll")} )
                         </div>
                         <div className="td w-3">
@@ -956,7 +936,7 @@ export default class employeeStatistical extends React.Component {
                 </div>
                 <div className="tfooter">
                   <div className="tr">
-                    <div className="td">Tổng</div>
+                    <div className="td">{translate("Tổng")}</div>
                     <div className="td">
                       {dataSalary &&
                         formatPriceVietnamese(
@@ -968,17 +948,17 @@ export default class employeeStatistical extends React.Component {
               </div>
               {dataSalary && dataSalary?.CHI_LUONG.length === 0 && (
                 <div className="employee-statistical__item">
-                  <div className="title">Lương của bạn</div>
+                  <div className="title">{translate("Lương của bạn")}</div>
                   <div className="tfooter">
                     <div className="tr">
-                      <div className="td">Dự kiến</div>
+                      <div className="td">{translate("Dự kiến")}</div>
                       <div className="td">
                         {dataSalary &&
                           formatPriceVietnamese(this.basicSalary(dataSalary))}
                       </div>
                     </div>
                     <div className="tr">
-                      <div className="td">Giữ lương</div>
+                      <div className="td">{translate("Giữ lương")}</div>
                       <div className="td">
                         {dataSalary &&
                           formatPriceVietnamese(
@@ -992,7 +972,7 @@ export default class employeeStatistical extends React.Component {
                       </div>
                     </div>
                     <div className="tr">
-                      <div className="td">Tạm ứng còn lại</div>
+                      <div className="td">{translate("Tạm ứng còn lại")}</div>
                       <div className="td">
                         {dataSalary &&
                           formatPriceVietnamese(
@@ -1002,7 +982,7 @@ export default class employeeStatistical extends React.Component {
                       </div>
                     </div>
                     <div className="tr">
-                      <div className="td">Lương thực nhận</div>
+                      <div className="td">{translate("Lương thực nhận")}</div>
                       <div className="td">
                         {dataSalary &&
                           formatPriceVietnamese(
@@ -1028,8 +1008,8 @@ export default class employeeStatistical extends React.Component {
         )}
         <DatePicker
           theme="ios"
-          cancelText="Đóng"
-          confirmText="Cập nhật"
+          cancelText={translate("Đóng")}
+          confirmText={translate("Cập nhật")}
           headerFormat="MM/YYYY"
           showCaption={true}
           dateConfig={dateConfig}
@@ -1045,3 +1025,4 @@ export default class employeeStatistical extends React.Component {
     );
   }
 }
+export default withLanguage(employeeStatistical);

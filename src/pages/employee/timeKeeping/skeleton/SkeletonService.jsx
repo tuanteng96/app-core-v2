@@ -1,8 +1,10 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import { Col, Row } from "framework7-react";
 import React from "react";
 import Skeleton from "react-loading-skeleton";
 
-export default class SkeletonService extends React.Component {
+class SkeletonService extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -23,20 +25,20 @@ export default class SkeletonService extends React.Component {
                 </h3>
                 <ul>
                   <li>
-                    <span>Khách hàng : </span>
+                    <span>{translate("Khách hàng : ")}</span>
                     <span>{<Skeleton width={50} height={18} />}</span>
                   </li>
                   <li>
-                    <span>Ngày đặt lịch : </span>
+                    <span>{translate("Ngày đặt lịch : ")}</span>
                     <span>{<Skeleton width={50} height={18} />}</span>
                   </li>
                   <li>
-                    <span>Giờ đặt lịch : </span>
+                    <span>{translate("Giờ đặt lịch : ")}</span>
                     <span>{<Skeleton width={50} height={18} />}</span>
                   </li>
                   <li>
-                    <span>Số phút : </span>
-                    <span>{<Skeleton width={30} height={18} />} p/Ca</span>
+                    <span>{translate("Số phút : ")}</span>
+                    <span>{<Skeleton width={30} height={18} />} {translate("p/Ca")}</span>
                   </li>
                 </ul>
               </div>
@@ -46,3 +48,4 @@ export default class SkeletonService extends React.Component {
     );
   }
 }
+export default withLanguage(SkeletonService);

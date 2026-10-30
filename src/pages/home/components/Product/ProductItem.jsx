@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { checkSale, formatPriceVietnamese } from "../../../../constants/format";
 import { Link } from "framework7-react";
@@ -5,7 +7,7 @@ import RenderTagsProd from "../../../shop/components/RenderTagsProd";
 import { TruncateLines } from "react-truncate-lines";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class ProductItem extends React.Component {
+class ProductItem extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -50,7 +52,7 @@ export default class ProductItem extends React.Component {
                 </span>
               </>
             ) : (
-              <span className="price">Liên hệ</span>
+              <span className="price">{translate("Liên hệ")}</span>
             )}
           </div>
         </div>
@@ -58,3 +60,4 @@ export default class ProductItem extends React.Component {
     );
   }
 }
+export default withLanguage(ProductItem);

@@ -1,9 +1,11 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import { useQuery } from "react-query";
 import NewsDataService from "../../../service/news.service";
 import { fixedContentDomain } from "../../../constants/helpers";
 
-export default function PolicyContent() {
+function PolicyContent() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["Policy"],
     queryFn: async () => {
@@ -24,19 +26,17 @@ export default function PolicyContent() {
 
   if (isError && !data) {
     return (
-      <div role="alert">
-        Không thể tải điều khoản sử dụng. Vui lòng thử lại sau.
-      </div>
+      <div role="alert">{translate("Không thể tải điều khoản sử dụng. Vui lòng thử lại sau.")}</div>
     );
   }
 
   if (!isLoading && data?.length === 0) {
-    return <div>Chưa có nội dung điều khoản sử dụng.</div>;
+    return <div>{translate("Chưa có nội dung điều khoản sử dụng.")}</div>;
   }
 
   return (
     <>
-      {isLoading && "Đang tải ..."}
+      {isLoading && translate("Đang tải ...")}
       {data &&
         data.map((item, index) => (
           <div key={index}>
@@ -62,3 +62,4 @@ export default function PolicyContent() {
     </>
   );
 }
+export default withLanguage(PolicyContent);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Link,
@@ -19,12 +21,10 @@ import { clsx } from "clsx";
 import ConfigServiceAPI from "../../service/config.service";
 import BookDataService from "../../service/book.service";
 import Select from "react-select";
-import "moment/locale/vi";
 import StocksProvincesFilter from "../StocksProvincesFilter";
 
 import moment from "moment";
 import { isTimeValid } from "../../constants/format";
-moment.locale("vi");
 
 window.moment = moment;
 
@@ -40,17 +40,17 @@ const dateConfig = {
   //   step: 1,
   // },
   date: {
-    caption: "Ngày",
+    get caption() { return translate("Ngày"); },
     format: "D",
     step: 1,
   },
   month: {
-    caption: "Tháng",
+    get caption() { return translate("Tháng"); },
     format: "M",
     step: 1,
   },
   year: {
-    caption: "Năm",
+    get caption() { return translate("Năm"); },
     format: "YYYY",
     step: 1,
   },
@@ -99,7 +99,7 @@ function missingItems(arr, n) {
   return missingItems;
 }
 
-export default class ScheduleSpa extends React.Component {
+class ScheduleSpa extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -153,7 +153,7 @@ export default class ScheduleSpa extends React.Component {
   }
 
   getDisableTime = async () => {
-    this.$f7.dialog.preloader("Đang tải ...");
+    this.$f7.dialog.preloader(translate("Đang tải ..."));
     ConfigServiceAPI.getConfigName("giocam")
       .then(({ data }) => {
         this.$f7.dialog.close();
@@ -315,7 +315,7 @@ export default class ScheduleSpa extends React.Component {
     let dataCheck = null;
 
     if (window?.GlobalConfig?.Admin?.SettingBookOnline) {
-      f7.dialog.preloader("Đang tải ...");
+      f7.dialog.preloader(translate("Đang tải ..."));
       let { DateTimeBook } = this.props;
 
       let { data: dataConfig } = await BookDataService.getListBookConfig({
@@ -573,8 +573,7 @@ export default class ScheduleSpa extends React.Component {
           className={`support-scroll && ${nextDisabled ? "d-none" : ""}`}
           onClick={nextSlide}
         >
-          <div className="support-scroll__text">
-            Chọn khung giờ khác {nextDisabled}
+          <div className="support-scroll__text">{translate("Chọn khung giờ khác ")}{nextDisabled}
           </div>
           <div className="support-scroll__icon">
             {/* <div className="line"></div> */}
@@ -593,7 +592,7 @@ export default class ScheduleSpa extends React.Component {
         <div className="pt-8px"></div>
         {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
           <div className="page-schedule__location">
-            <h5>1. Chọn cơ sở đặt lịch</h5>
+            <h5>{translate("1. Chọn cơ sở đặt lịch")}</h5>
             <div className="page-schedule__location-list">
               <Row>
                 {isLoadingStock && <SkeletonStock />}
@@ -603,14 +602,12 @@ export default class ScheduleSpa extends React.Component {
                       <>
                         <div className="mb-8px">
                           {DateTimeBook.nameStock ? (
-                            <div>
-                              Bạn đang đặt lịch tại
-                              <span className="pl-6px text-app2 fw-600">
+                            <div>{translate("Bạn đang đặt lịch tại")}<span className="pl-6px text-app2 fw-600">
                                 {DateTimeBook.nameStock || ""}
                               </span>
                             </div>
                           ) : (
-                            "Bạn chưa chọn cơ sở đặt lịch."
+                            translate("Bạn chưa chọn cơ sở đặt lịch.")
                           )}
 
                           <div
@@ -622,8 +619,8 @@ export default class ScheduleSpa extends React.Component {
                             }
                           >
                             {DateTimeBook.nameStock
-                              ? "Thay đổi cơ sở ?"
-                              : "Chọn cơ sở ?"}
+                              ? translate("Thay đổi cơ sở ?")
+                              : translate("Chọn cơ sở ?")}
                           </div>
                         </div>
                         <StocksProvincesFilter
@@ -682,13 +679,13 @@ export default class ScheduleSpa extends React.Component {
                               }}
                               onClick={() => this.setState({ openStock: true })}
                             >
-                              <Select
+                              <Select loadingMessage={() => translate("Đang tải...")}
                                 isDisabled
                                 options={arrStock}
                                 className="select-control"
                                 classNamePrefix="select"
-                                placeholder="Chọn cơ sở"
-                                noOptionsMessage={() => "Không có dữ liệu"}
+                                placeholder={translate("Chọn cơ sở")}
+                                noOptionsMessage={() => translate("Không có dữ liệu")}
                                 value={
                                   DateTimeBook?.stock
                                     ? arrStock.filter(
@@ -761,7 +758,7 @@ export default class ScheduleSpa extends React.Component {
                                 </div>
                               </ActionsGroup>
                               <ActionsGroup>
-                                <ActionsButton color="red">Đóng</ActionsButton>
+                                <ActionsButton color="red">{translate("Đóng")}</ActionsButton>
                               </ActionsGroup>
                             </Actions>
                           </Col>
@@ -777,7 +774,7 @@ export default class ScheduleSpa extends React.Component {
 
         <div className="page-schedule__time">
           {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
-            <h5>2. Chọn thời gian</h5>
+            <h5>{translate("2. Chọn thời gian")}</h5>
           )}
 
           <div className={clsx("page-schedule__date mb-15px", window?.GlobalConfig?.APP?.khong_thay_doi_cs && "pt-0")}>
@@ -793,7 +790,7 @@ export default class ScheduleSpa extends React.Component {
                         }}
                       >
                         <span className={clsx(index === isActive && "active")}>
-                          {index === isActive ? DateTimeBook.date : "Ngày khác"}
+                          {index === isActive ? DateTimeBook.date : translate("Ngày khác")}
                         </span>
                       </div>
                     ) : (
@@ -813,9 +810,9 @@ export default class ScheduleSpa extends React.Component {
                         <span className={clsx(index === isActive && "active")}>
                           {moment(item.day).calendar({
                             sameDay: (now) =>
-                              `[Hôm nay] ${moment(item.day).format("DD/MM")}`,
+                              translate("[Hôm nay] {{value0}}", { value0: moment(item.day).format("DD/MM") }),
                             nextDay: (now) =>
-                              `[Ngày mai] ${moment(item.day).format("DD/MM")}`,
+                              translate("[Ngày mai] {{value0}}", { value0: moment(item.day).format("DD/MM") }),
                           })}
                         </span>
                       </div>
@@ -825,9 +822,9 @@ export default class ScheduleSpa extends React.Component {
             </Row>
             <DatePicker
               theme="ios"
-              cancelText="Đóng"
-              confirmText="Chọn"
-              headerFormat="Ngày DD/MM/YYYY"
+              cancelText={translate("Đóng")}
+              confirmText={translate("Chọn")}
+              headerFormat={translate("Ngày DD/MM/YYYY")}
               showCaption={true}
               dateConfig={dateConfig}
               value={
@@ -891,12 +888,10 @@ export default class ScheduleSpa extends React.Component {
           </Tabs>
         </div>
         {!window.GlobalConfig?.APP?.Booking?.hideNoteWarning && (
-          <div className="text-danger bg-white p-15px font-size-xs line-height-sm">
-            (*) Nếu khung giờ bạn chọn đã kín lịch, chúng tôi sẽ liên hệ trực
-            tiếp để thông báo.
-          </div>
+          <div className="text-danger bg-white p-15px font-size-xs line-height-sm">{translate("(*) Nếu khung giờ bạn chọn đã kín lịch, chúng tôi sẽ liên hệ trực tiếp để thông báo.")}</div>
         )}
       </div>
     );
   }
 }
+export default withLanguage(ScheduleSpa);

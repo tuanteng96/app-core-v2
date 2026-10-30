@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import bgImage from "../../assets/images/headerbottombgapp.png";
 import { checkAvt } from "../../constants/format";
@@ -7,7 +9,7 @@ import UserService from "../../service/user.service";
 import Barcode from "react-barcode";
 import { database } from "../../firebase/firebase";
 import { ref, set } from "firebase/database";
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -51,7 +53,7 @@ export default class extends React.Component {
     if ($widthRs === 100) {
       clearInterval(this.playBarCode);
       $this.$f7.dialog.confirm(
-        "Mã Check In đã hết bạn. Bạn có muốn làm mới không ?",
+        translate("Mã Check In đã hết bạn. Bạn có muốn làm mới không ?"),
         () => {
           this.getBarCode(MemberID);
           $this.barCodePlay();
@@ -110,7 +112,7 @@ export default class extends React.Component {
               <div className="group">
                 {member.acc_group > 0
                   ? member.MemberGroups[0].Title
-                  : "Khách thường"}
+                  : translate("Khách thường")}
               </div>
             </div>
           </div>
@@ -118,7 +120,7 @@ export default class extends React.Component {
             <div className="barcode-qr__box">
               <div className="barcode-qr__box-text">
                 {/* <i className="las la-camera"></i> */}
-                <span>Vui lòng quét mã vạch của bạn</span>
+                <span>{translate("Vui lòng quét mã vạch của bạn")}</span>
               </div>
               <Barcode value={code && code} />
               <div className="line-qr"></div>
@@ -128,4 +130,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

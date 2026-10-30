@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { f7, Link } from "framework7-react";
 import Slider from "react-slick";
@@ -9,7 +11,7 @@ import ShopListServiceItem from "../../../shop/shopListServiceItem";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class ServiceHot extends React.Component {
+class ServiceHot extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -170,9 +172,7 @@ export default class ServiceHot extends React.Component {
                                           : "/login/"
                                       }
                                       className="_btn"
-                                    >
-                                      Đặt lịch
-                                    </Link>
+                                    >{translate("Đặt lịch")}</Link>
                                   </div>
                                   <div className="service-about__content children-p-0 px-15px">
                                     {item.root?.Desc ? (
@@ -241,9 +241,7 @@ export default class ServiceHot extends React.Component {
 
                                       <span className="fw-400 pl-5px" style={{
                                         color: "#999"
-                                      }}>
-                                        Xem chi tiết
-                                      </span>
+                                      }}>{translate("Xem chi tiết")}</span>
                                     </div>
 
                                     <svg
@@ -288,3 +286,4 @@ export default class ServiceHot extends React.Component {
     );
   }
 }
+export default withLanguage(ServiceHot);

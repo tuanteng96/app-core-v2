@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React, { useState } from "react";
 import ShopDataService from "../../../../service/shop.service";
 import { Col, Link, Row } from "framework7-react";
@@ -48,7 +50,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 autoClose: 1500,
               });
             } else {
-              toast.success(`Thêm mặt hàng vào giỏ hàng thành công !`, {
+              toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
@@ -78,7 +80,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
   );
 };
 
-export default class ProductList extends React.Component {
+class ProductList extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -124,8 +126,7 @@ export default class ProductList extends React.Component {
               <div className="home-page__product">
                 <div className="head">
                   <h5>
-                    <Link href="/shop/794/">
-                      Sản phẩm hot <i className="las la-angle-right"></i>
+                    <Link href="/shop/794/">{translate("Sản phẩm hot ")}<i className="las la-angle-right"></i>
                     </Link>
                   </h5>
                 </div>
@@ -165,7 +166,7 @@ export default class ProductList extends React.Component {
                                 }
                               >
                                 {item.source.IsDisplayPrice === 0 ? (
-                                  <span className="price">Liên hệ</span>
+                                  <span className="price">{translate("Liên hệ")}</span>
                                 ) : (
                                   <React.Fragment>
                                     <span className="price">
@@ -203,10 +204,9 @@ export default class ProductList extends React.Component {
         {isLoading && (
           <div className="home-page__product">
             <div className="head">
-              <h5>Sản phẩm hot</h5>
+              <h5>{translate("Sản phẩm hot")}</h5>
               <div className="all">
-                <Link href="/shop/794/">
-                  Xem tất cả <i className="las la-angle-right"></i>
+                <Link href="/shop/794/">{translate("Xem tất cả ")}<i className="las la-angle-right"></i>
                 </Link>
               </div>
             </div>
@@ -219,3 +219,4 @@ export default class ProductList extends React.Component {
     );
   }
 }
+export default withLanguage(ProductList);

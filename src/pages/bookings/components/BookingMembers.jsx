@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useRef } from "react";
 import { useFormikContext } from "formik";
 import { useQuery, useQueryClient } from "react-query";
@@ -14,7 +16,7 @@ const selectProps = {
   styles: { menuPortal: (base) => ({ ...base, zIndex: 10002 }) },
 };
 
-export default function BookingMembers() {
+function BookingMembers() {
   const { values, setValues, setFieldValue } = useFormikContext();
   const queryClient = useQueryClient();
   const enabled = Boolean(window?.GlobalConfig?.Admin?.isMultipleMembersBook);
@@ -139,24 +141,18 @@ export default function BookingMembers() {
 
   return (
     <div className="page-schedule__location" style={{ paddingBottom: "15px" }}>
-      <h5>Dịch vụ theo khách</h5>
+      <h5>{translate("Dịch vụ theo khách")}</h5>
       {!stockID && (
-        <div className="text-muted font-size-xs mt-10px">
-          Vui lòng chọn cơ sở trước khi chọn dịch vụ.
-        </div>
+        <div className="text-muted font-size-xs mt-10px">{translate("Vui lòng chọn cơ sở trước khi chọn dịch vụ.")}</div>
       )}
       {showStaff && staff.isError && (
         <div className="mt-10px">
-          <div className="text-danger font-size-xs">
-            Không thể tải danh sách nhân viên.
-          </div>
+          <div className="text-danger font-size-xs">{translate("Không thể tải danh sách nhân viên.")}</div>
           <button
             type="button"
             className="button"
             onClick={() => staff.refetch()}
-          >
-            Thử lại
-          </button>
+          >{translate("Thử lại")}</button>
         </div>
       )}
       <div
@@ -203,10 +199,10 @@ export default function BookingMembers() {
               >
                 K{index + 1}
               </span>
-              <span className="fw-600">{member.GroupTitle}</span>
+              <span className="fw-600">{translate("Khách {{number}}", { number: index + 1 })}</span>
               <button
                 type="button"
-                aria-label={`Xóa ${member.GroupTitle}`}
+                aria-label={translate("Xóa {{value0}}", { value0: translate("Khách {{number}}", { number: index + 1 }) })}
                 disabled={members.length <= 1}
                 onClick={() => removeMember(index)}
                 style={{
@@ -232,9 +228,7 @@ export default function BookingMembers() {
             <label
               htmlFor={`booking-services-${index}`}
               className="d-block font-size-xs fw-500 mb-5px"
-            >
-              Dịch vụ
-            </label>
+            >{translate("Dịch vụ")}</label>
             <AsyncPaginate
               {...selectProps}
               key={`${stockID}-${memberID}`}
@@ -242,15 +236,15 @@ export default function BookingMembers() {
               menuPortalTarget={document.body}
               isClearable
               isDisabled={!stockID}
-              placeholder="Chọn dịch vụ"
+              placeholder={translate("Chọn dịch vụ")}
               value={member.RootIdS}
               loadOptions={loadServices}
               additional={{ page: 1 }}
               debounceTimeout={300}
               reloadOnErrorTimeout={3000}
               onChange={(service) => selectService(index, service)}
-              loadingMessage={() => "Đang tải dịch vụ..."}
-              noOptionsMessage={() => "Không có dịch vụ."}
+              loadingMessage={() => translate("Đang tải dịch vụ...")}
+              noOptionsMessage={() => translate("Không có dịch vụ.")}
             />
             <PickerServices
               values={values}
@@ -259,14 +253,14 @@ export default function BookingMembers() {
             >
               {({ open }) => (
                 <div onClick={open}>
-                  {member?.RootIdS?.label || "Chọn dịch vụ"}
+                  {member?.RootIdS?.label || translate("Chọn dịch vụ")}
                 </div>
               )}
             </PickerServices>
 
             {showStaff && (
               <div className="mt-6px">
-                <Select
+                <Select loadingMessage={() => translate("Đang tải...")}
                   {...selectProps}
                   menuPortalTarget={document.body}
                   isMulti
@@ -274,7 +268,7 @@ export default function BookingMembers() {
                   isLoading={staff.isLoading}
                   isDisabled={!stockID || staff.isLoading || staff.isError}
                   options={staff.data || []}
-                  placeholder="Chọn nhân viên"
+                  placeholder={translate("Chọn nhân viên")}
                   value={member.UserServiceIDs || []}
                   onChange={(selected) =>
                     setFieldValue(
@@ -282,7 +276,7 @@ export default function BookingMembers() {
                       selected || [],
                     )
                   }
-                  noOptionsMessage={() => "Không có nhân viên."}
+                  noOptionsMessage={() => translate("Không có nhân viên.")}
                 />
               </div>
             )}
@@ -292,3 +286,4 @@ export default function BookingMembers() {
     </div>
   );
 }
+export default withLanguage(BookingMembers);

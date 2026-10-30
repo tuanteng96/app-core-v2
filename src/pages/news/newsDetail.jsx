@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { SERVER_APP } from "./../../constants/config";
 import Skeleton from "react-loading-skeleton";
@@ -10,7 +12,7 @@ import { OPEN_LINK } from "../../constants/prom21";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { fixedContentDomain } from "../../constants/helpers";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -80,7 +82,7 @@ export default class extends React.Component {
               {arrayItem ? (
                 <span className="title">{arrayItem.Title}</span>
               ) : (
-                <span className="title">Loading ...</span>
+                <span className="title">{translate("Đang tải ...")}</span>
               )}
             </div>
             <div className="page-navbar__noti">
@@ -197,4 +199,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

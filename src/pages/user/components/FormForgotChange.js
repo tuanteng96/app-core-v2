@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translateMessage, translate } from "../../../i18n";
 import clsx from "clsx";
 import { Form, Formik } from "formik";
 import React, { useEffect, useState } from "react";
@@ -7,14 +9,14 @@ import UserService from "../../../service/user.service";
 import { toast } from "react-toastify";
 
 const forgotSchema = Yup.object().shape({
-  secure: Yup.string().required("Vui lòng nhập mã xác nhận."),
-  new_password: Yup.string().required("Vui lòng nhập mật khẩu mới."),
+  secure: Yup.string().required(() => translate("Vui lòng nhập mã xác nhận.")),
+  new_password: Yup.string().required(() => translate("Vui lòng nhập mật khẩu mới.")),
   re_newpassword: Yup.string()
     .oneOf(
       [Yup.ref("new_password"), null],
-      "Nhập lại khẩu mới không trừng khớp"
+      () => translate("Nhập lại khẩu mới không trừng khớp")
     )
-    .required("Vui lòng nhập lại mật khẩu mới."),
+    .required(() => translate("Vui lòng nhập lại mật khẩu mới.")),
 });
 
 function FormForgotChange({ f7route, f7router }) {
@@ -64,7 +66,7 @@ function FormForgotChange({ f7route, f7router }) {
                   autoClose: 3000,
                 });
               } else {
-                toast.success("Thay đổi mật khẩu thành công !", {
+                toast.success(translate("Thay đổi mật khẩu thành công !"), {
                   position: toast.POSITION.TOP_LEFT,
                   autoClose: 3000,
                 });
@@ -74,7 +76,7 @@ function FormForgotChange({ f7route, f7router }) {
           });
         })
         .catch((error) => {
-          toast.error("Mã OTP không chính xác. Vui lòng kiểm tra lại.", {
+          toast.error(translate("Mã OTP không chính xác. Vui lòng kiểm tra lại."), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 3000,
           });
@@ -95,7 +97,7 @@ function FormForgotChange({ f7route, f7router }) {
               autoClose: 3000,
             });
           } else {
-            toast.success("Thay đổi mật khẩu thành công !", {
+            toast.success(translate("Thay đổi mật khẩu thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -117,13 +119,13 @@ function FormForgotChange({ f7route, f7router }) {
             if (data?.error === "SECURE_WRONG") {
               setFieldError(
                 "secure",
-                "Mã xác thực đã hết hạn hoặc không hợp lệ."
+                translate("Mã xác thực đã hết hạn hoặc không hợp lệ.")
               );
             } else {
               setFieldError("secure", data?.error);
             }
           } else {
-            toast.success("Thay đổi mật khẩu thành công !", {
+            toast.success(translate("Thay đổi mật khẩu thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -167,7 +169,7 @@ function FormForgotChange({ f7route, f7router }) {
                     value={values.secure}
                     name="secure"
                     autoComplete="off"
-                    placeholder="Mã xác nhận"
+                    placeholder={translate("Mã xác nhận")}
                     onChange={handleChange}
                     onBlur={handleBlur}
                   />
@@ -184,7 +186,7 @@ function FormForgotChange({ f7route, f7router }) {
                 </div>
                 {errors.secure && touched.secure && (
                   <div className="text-danger font-size-min mt-3px text-left">
-                    {errors.secure}
+                    {translateMessage(errors.secure)}
                   </div>
                 )}
               </div>
@@ -205,7 +207,7 @@ function FormForgotChange({ f7route, f7router }) {
                   autoComplete="off"
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Mật khẩu mới"
+                  placeholder={translate("Mật khẩu mới")}
                 />
                 {values.new_password && (
                   <div
@@ -220,7 +222,7 @@ function FormForgotChange({ f7route, f7router }) {
               </div>
               {errors.new_password && touched.new_password && (
                 <div className="text-danger font-size-min mt-3px text-left">
-                  {errors.new_password}
+                  {translateMessage(errors.new_password)}
                 </div>
               )}
             </div>
@@ -239,7 +241,7 @@ function FormForgotChange({ f7route, f7router }) {
                   autoComplete="off"
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Nhập lại mật khẩu mới"
+                  placeholder={translate("Nhập lại mật khẩu mới")}
                 />
                 {values.re_newpassword && (
                   <div
@@ -254,7 +256,7 @@ function FormForgotChange({ f7route, f7router }) {
               </div>
               {errors.re_newpassword && touched.re_newpassword && (
                 <div className="text-danger font-size-min mt-3px text-left">
-                  {errors.re_newpassword}
+                  {translateMessage(errors.re_newpassword)}
                 </div>
               )}
             </div>
@@ -266,7 +268,7 @@ function FormForgotChange({ f7route, f7router }) {
                   resetMutation.isLoading && "loading"
                 )}
               >
-                <span>Đổi mật khẩu</span>
+                <span>{translate("Đổi mật khẩu")}</span>
               </button>
             </div>
           </Form>
@@ -276,4 +278,4 @@ function FormForgotChange({ f7route, f7router }) {
   );
 }
 
-export default FormForgotChange;
+export default withLanguage(FormForgotChange);

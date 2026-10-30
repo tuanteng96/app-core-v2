@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Fragment, useState } from "react";
 import { formatPriceVietnamese, checkSale } from "../../constants/format";
 import {
@@ -64,7 +66,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 autoClose: 1500,
               });
             } else {
-              toast.success(`Thêm mặt hàng vào giỏ hàng thành công !`, {
+              toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
@@ -116,7 +118,7 @@ const ButtonCart = ({ item, f7, f7router }) => {
   );
 };
 
-export default class ShopListProductPage extends React.Component {
+class ShopListProductPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -205,7 +207,7 @@ export default class ShopListProductPage extends React.Component {
 
       if (CateID === "hot") {
         this.setState({
-          titlePage: "Hôm nay Sale gì ?",
+          titlePage: translate("Hôm nay Sale gì ?"),
           isTag: "hot",
         });
         this.getDataList(CateID, "1", itemView, "hot", "");
@@ -270,7 +272,7 @@ export default class ShopListProductPage extends React.Component {
 
       if (CateID === "hot") {
         this.setState({
-          titlePage: "Hôm nay Sale gì ?",
+          titlePage: translate("Hôm nay Sale gì ?"),
           isTag: "hot",
         });
         this.getDataList(CateID, "1", itemView, "hot", "");
@@ -438,8 +440,8 @@ export default class ShopListProductPage extends React.Component {
             expandable
             customSearch={true}
             disableButton={!this.$theme.aurora}
-            placeholder="Bạn cần tìm ?"
-            disableButtonText="Đóng"
+            placeholder={translate("Bạn cần tìm ?")}
+            disableButtonText={translate("Đóng")}
             clearButton={true}
             onChange={this.handleInputSearch}
             onClickClear={() => this.hideSearch()}
@@ -544,7 +546,7 @@ export default class ShopListProductPage extends React.Component {
                                     }
                                   >
                                     {item.source.IsDisplayPrice === 0 ? (
-                                      <span className="price">Liên hệ</span>
+                                      <span className="price">{translate("Liên hệ")}</span>
                                     ) : (
                                       <React.Fragment>
                                         <span className="price">
@@ -608,7 +610,7 @@ export default class ShopListProductPage extends React.Component {
                                     }
                                   >
                                     {item.source.IsDisplayPrice === 0 ? (
-                                      <span className="price">Liên hệ</span>
+                                      <span className="price">{translate("Liên hệ")}</span>
                                     ) : (
                                       <React.Fragment>
                                         <span className="price">
@@ -631,7 +633,7 @@ export default class ShopListProductPage extends React.Component {
                         </Fragment>
                       ))
                     ) : (
-                      <PageNoData text={"Không có dữ liêu"} />
+                      <PageNoData text={translate("Không có dữ liêu")} />
                     )}
                   </React.Fragment>
                 )}
@@ -671,5 +673,6 @@ export default class ShopListProductPage extends React.Component {
     );
   }
 }
+export default withLanguage(ShopListProductPage);
 
 ShopListProductPage.contextType = CartContext;

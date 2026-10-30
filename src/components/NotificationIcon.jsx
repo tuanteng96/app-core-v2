@@ -1,10 +1,12 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import { FaRegBell } from "react-icons/fa";
 import { getUser } from "../constants/user";
 import UserService from "../service/user.service";
 
-export default class NotificationIcon extends React.Component {
+class NotificationIcon extends React.Component {
   constructor() {
     super();
       this.state = {
@@ -35,7 +37,7 @@ export default class NotificationIcon extends React.Component {
     const infoUser = getUser();
     if (!infoUser) {
       _this.$f7.dialog.confirm(
-        "Bạn vui lòng đăng nhập tài khoản để sử dụng chức năng ngày.",
+        translate("Bạn vui lòng đăng nhập tài khoản để sử dụng chức năng ngày."),
         () => {
           _this.$f7.views.main.router.navigate("/login/");
         }
@@ -58,3 +60,4 @@ export default class NotificationIcon extends React.Component {
     );
   }
 }
+export default withLanguage(NotificationIcon);

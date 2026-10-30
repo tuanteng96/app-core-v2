@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { SERVER_APP } from "./../../constants/config";
 import { formatPriceVietnamese, checkSale } from "../../constants/format";
@@ -27,7 +29,7 @@ import Slider from "react-slick";
 import moment from "moment";
 import { CartContext } from "../../contexts/CartContext";
 
-export default class ShopDetailPage extends React.Component {
+class ShopDetailPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -200,7 +202,7 @@ export default class ShopDetailPage extends React.Component {
     if (ProdAddMax === 0) {
       if (!this.toastRef) {
         this.toastRef = toast.error(
-          "Bạn không thể mua mặt hàng này do đã mua hoặc không đủ điều kiện mua.",
+          translate("Bạn không thể mua mặt hàng này do đã mua hoặc không đủ điều kiện mua."),
           {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 2500,
@@ -304,7 +306,7 @@ export default class ShopDetailPage extends React.Component {
       this.$f7router.navigate("/login/");
       return false;
     } else if (window.GlobalConfig?.APP?.cam_mua_hang) {
-      toast.error("Không được mua hàng.");
+      toast.error(translate("Không được mua hàng."));
       return
     } else {
       const { arrProduct, quantity } = this.state;
@@ -345,7 +347,7 @@ export default class ShopDetailPage extends React.Component {
                 autoClose: 1500,
               });
             } else {
-              toast.success(`Thêm mặt hàng vào giỏ hàng thành công !`, {
+              toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
@@ -398,7 +400,7 @@ export default class ShopDetailPage extends React.Component {
           if (response.data.success) {
             self.$f7.preloader.hide();
             self.setStateLoading(false);
-            toast.success("Thêm mặt hàng vào giỏ hàng thành công !", {
+            toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -417,9 +419,7 @@ export default class ShopDetailPage extends React.Component {
 
     return (
       <li className="size" onClick={() => this.openProbablySheet()}>
-        <div className="size-title">
-          Sản phẩm lẽ trong bộ
-          <span>( {arrRelProds && arrRelProds.length} sản phẩm )</span>
+        <div className="size-title">{translate("Sản phẩm lẽ trong bộ")}<span>( {arrRelProds && arrRelProds.length}{translate(" sản phẩm )")}</span>
         </div>
         <div className="probably-list">
           {arrRelProds &&
@@ -443,14 +443,14 @@ export default class ShopDetailPage extends React.Component {
                         <b>₫</b>
                       </span>
                     </div>
-                    <div className="option-btn">Mua Ngay</div>
+                    <div className="option-btn">{translate("Mua ngay")}</div>
                   </div>
                 </div>
               );
             })}
           {arrRelProds && arrRelProds.length > 2 ? (
             <div className="show-more">
-              <span>Xem thêm</span>
+              <span>{translate("Xem thêm")}</span>
             </div>
           ) : (
             ""
@@ -464,7 +464,7 @@ export default class ShopDetailPage extends React.Component {
     const { arrOptions, activeID } = this.state;
     return (
       <div className="sheet-pay-body__size">
-        <h4>Phân loại</h4>
+        <h4>{translate("Phân loại")}</h4>
         <ul>
           {arrOptions &&
             arrOptions.map((item, index) => {
@@ -487,9 +487,7 @@ export default class ShopDetailPage extends React.Component {
     if (arrOptions.length > 0) {
       return (
         <li className="size" onClick={() => this.openSheet()}>
-          <div className="size-title">
-            Phân loại
-            <span>( {arrOptions.length} Loại )</span>
+          <div className="size-title">{translate("Phân loại")}<span>( {arrOptions.length}{translate(" Loại )")}</span>
           </div>
           <div
             className={
@@ -609,7 +607,7 @@ export default class ShopDetailPage extends React.Component {
             </div>
             <div className="page-navbar__title">
               <span className="title">
-                {!statusLoading ? arrProductCurrent.Title : "Đang tải ..."}
+                {!statusLoading ? arrProductCurrent.Title : translate("Đang tải ...")}
               </span>
             </div>
             <div className="page-navbar__cart">
@@ -620,7 +618,7 @@ export default class ShopDetailPage extends React.Component {
         <PhotoBrowser
           photos={photos}
           theme="dark"
-          popupCloseLinkText="Đóng"
+          popupCloseLinkText={translate("Đóng")}
           navbarOfText="/"
           ref={(el) => {
             this.standaloneDark = el;
@@ -686,21 +684,19 @@ export default class ShopDetailPage extends React.Component {
                     <div className="text">{arrProductCurrent.Title}</div>
                   </li>
                   <li>
-                    <div className="title">Mã sản phẩm</div>
+                    <div className="title">{translate("Mã sản phẩm")}</div>
                     <div className="text">{arrProductCurrent.DynamicID}</div>
                   </li>
                   {arrProductCurrent?.IsService !== 1 ? (
                     <>
                       <li className="product">
-                        <div className="title">
-                          Giá
-                          {arrProductCurrent.IsDisplayPrice !== 0 &&
+                        <div className="title">{translate("Giá")}{arrProductCurrent.IsDisplayPrice !== 0 &&
                           checkSale(
                             arrProductCurrent.SaleBegin,
                             arrProductCurrent.SaleEnd,
                             arrProductCurrent.PriceSale,
                           ) === true
-                            ? " gốc"
+                            ? translate(" gốc")
                             : ""}
                         </div>
                         <div>
@@ -723,8 +719,7 @@ export default class ShopDetailPage extends React.Component {
                                       arrProductCurrent?.VAT,
                                     ) &&
                                     arrProductCurrent.IsDisplayPrice !== 0 && (
-                                      <div className="fw-400 mt-3px text-warning">
-                                        (Giá chưa bao gồm{" "}
+                                      <div className="fw-400 mt-3px text-warning">{translate("(Giá chưa bao gồm")}{" "}
                                         {arrProductCurrent?.VAT}% VAT)
                                       </div>
                                     )}
@@ -735,14 +730,14 @@ export default class ShopDetailPage extends React.Component {
                             </>
                           )}
                           {arrProductCurrent.IsDisplayPrice !== 1 && (
-                            <div className="text">Liên hệ</div>
+                            <div className="text">{translate("Liên hệ")}</div>
                           )}
                         </div>
                       </li>
                       {arrProductCurrent.IsDisplayPrice !== 0 && (
                         <li className="product-sale">
                           <div className="title">
-                            <span>Giảm</span>
+                            <span>{translate("Giảm")}</span>
                           </div>
 
                           <div className="d--f fd--c text-right">
@@ -753,8 +748,7 @@ export default class ShopDetailPage extends React.Component {
                               <b>₫</b>
                             </div>
                             {this.hasPriceExclVAT(arrProductCurrent?.VAT) && (
-                              <div className="fw-400 mt-3px text-warning">
-                                (Giá chưa bao gồm {arrProductCurrent?.VAT}% VAT)
+                              <div className="fw-400 mt-3px text-warning">{translate("(Giá chưa bao gồm ")}{arrProductCurrent?.VAT}% VAT)
                               </div>
                             )}
                           </div>
@@ -766,15 +760,13 @@ export default class ShopDetailPage extends React.Component {
                       {arrProductCurrent.IsDisplayPrice !== 0 ? (
                         <>
                           <li className="product">
-                            <div className="title">
-                              Giá
-                              {arrProductCurrent.IsDisplayPrice !== 0 &&
+                            <div className="title">{translate("Giá")}{arrProductCurrent.IsDisplayPrice !== 0 &&
                               checkSale(
                                 arrProductCurrent.SaleBegin,
                                 arrProductCurrent.SaleEnd,
                                 arrProductCurrent.PriceSale,
                               ) === true
-                                ? " gốc"
+                                ? translate(" gốc")
                                 : ""}
                             </div>
                             <div className="text">
@@ -791,8 +783,7 @@ export default class ShopDetailPage extends React.Component {
                                       {this.hasPriceExclVAT(
                                         arrProductCurrent?.VAT,
                                       ) && (
-                                        <div className="fw-400 mt-3px text-warning">
-                                          (Giá chưa bao gồm{" "}
+                                        <div className="fw-400 mt-3px text-warning">{translate("(Giá chưa bao gồm")}{" "}
                                           {arrProductCurrent?.VAT}% VAT)
                                         </div>
                                       )}
@@ -803,14 +794,14 @@ export default class ShopDetailPage extends React.Component {
                                 </>
                               )}
                               {arrProductCurrent.IsDisplayPrice !== 1 && (
-                                <>Liên hệ</>
+                                <>{translate("Liên hệ")}</>
                               )}
                             </div>
                           </li>
                           {arrProductCurrent.IsDisplayPrice !== 0 && (
                             <li className="product-sale">
                               <div className="title">
-                                <span>Giảm</span>
+                                <span>{translate("Giảm")}</span>
                               </div>
 
                               <div className="d--f fd--c text-right">
@@ -823,8 +814,7 @@ export default class ShopDetailPage extends React.Component {
                                 {this.hasPriceExclVAT(
                                   arrProductCurrent?.VAT,
                                 ) && (
-                                  <div className="fw-400 mt-3px text-warning">
-                                    (Giá chưa bao gồm {arrProductCurrent?.VAT}%
+                                  <div className="fw-400 mt-3px text-warning">{translate("(Giá chưa bao gồm ")}{arrProductCurrent?.VAT}%
                                     VAT)
                                   </div>
                                 )}
@@ -841,7 +831,7 @@ export default class ShopDetailPage extends React.Component {
                   {arrProductCurrent.SaleDecs && (
                     <li>
                       <div className="title">
-                        <span>Tặng</span>
+                        <span>{translate("Tặng")}</span>
                         {/* <div className="badges badges-danger">
                           {percentagesSale(
                             arrProductCurrent.PriceProduct,
@@ -892,19 +882,17 @@ export default class ShopDetailPage extends React.Component {
                     aff.aff_link &&
                     aff.aff_value && (
                       <li className="content">
-                        <div className="content-title">Hoa hồng giới thiệu</div>
+                        <div className="content-title">{translate("Hoa hồng giới thiệu")}</div>
                         <div className="content-post">
                           <div className="content-bonus">
-                            <span>
-                              Nguyên giá :{" "}
+                            <span>{translate("Nguyên giá :")}{" "}
                               <b>
                                 {aff.aff_value.NG > 100
                                   ? `${formatPriceVietnamese(aff.aff_value.NG)}`
                                   : `${aff.aff_value.NG}%`}
                               </b>
                             </span>
-                            <span>
-                              Khuyến mãi :{" "}
+                            <span>{translate("Khuyến mãi :")}{" "}
                               <b>
                                 {" "}
                                 {aff.aff_value.KM > 100
@@ -918,7 +906,7 @@ export default class ShopDetailPage extends React.Component {
                             onCopy={() => {
                               this.setState({ copied: true });
                               setTimeout(() => {
-                                toast.success("Copy đường dẫn thành công !", {
+                                toast.success(translate("Copy đường dẫn thành công !"), {
                                   position: toast.POSITION.TOP_LEFT,
                                   autoClose: 1000,
                                 });
@@ -933,7 +921,7 @@ export default class ShopDetailPage extends React.Component {
                               disabled={copied}
                             >
                               <i className="las la-share-alt"></i>{" "}
-                              {copied ? "Đang Copy ..." : "Copy đường dẫn"}
+                              {copied ? translate("Đang Copy ...") : translate("Copy đường dẫn")}
                             </button>
                           </CopyToClipboard>
                         </div>
@@ -945,7 +933,7 @@ export default class ShopDetailPage extends React.Component {
                   OriginalCurrent?.Desc ||
                   OriginalCurrent?.Detail ? (
                     <li className="content">
-                      <div className="content-title">Chi tiết sản phẩm</div>
+                      <div className="content-title">{translate("Chi tiết sản phẩm")}</div>
                       {statusLoading ? (
                         <>
                           <div className="content-post">
@@ -1060,7 +1048,7 @@ export default class ShopDetailPage extends React.Component {
                         </p>
                       </React.Fragment>
                     ) : (
-                      <p className="price-p">Liên hệ</p>
+                      <p className="price-p">{translate("Liên hệ")}</p>
                     )}
                   </div>
                   {window?.GlobalConfig?.Admin?.isPriceExclVAT && (
@@ -1069,8 +1057,7 @@ export default class ShopDetailPage extends React.Component {
                       style={{
                         fontSize: "14px",
                       }}
-                    >
-                      (Giá đã bao gồm {arrProduct.VAT}% VAT)
+                    >{translate("(Giá đã bao gồm ")}{arrProduct.VAT}% VAT)
                     </div>
                   )}
                 </div>
@@ -1079,7 +1066,7 @@ export default class ShopDetailPage extends React.Component {
                 {arrOptions.length > 0 ? this.classifiHTML() : ""}
                 <div className="sheet-pay-body__qty">
                   <div>
-                    <h4>Số lượng</h4>
+                    <h4>{translate("Số lượng")}</h4>
                   </div>
                   <div className="qty-form">
                     <button
@@ -1123,7 +1110,7 @@ export default class ShopDetailPage extends React.Component {
                     }
                     onClick={() => this.orderSubmit()}
                   >
-                    <span>Mua hàng ngay</span>
+                    <span>{translate("Mua hàng ngay")}</span>
                     <div className="loading-icon">
                       <div className="loading-icon__item item-1"></div>
                       <div className="loading-icon__item item-2"></div>
@@ -1150,7 +1137,7 @@ export default class ShopDetailPage extends React.Component {
             <div className="sheet-modal-swipe__close"></div>
             <div className="sheet-swipe-product__content">
               <div className="sheet-pay-head">
-                <h3>Sản phẩm bán lẻ</h3>
+                <h3>{translate("Sản phẩm bán lẻ")}</h3>
               </div>
               <div>
                 <div className="probably-list">
@@ -1178,7 +1165,7 @@ export default class ShopDetailPage extends React.Component {
                               <b>₫</b>
                             </span>
                           </div>
-                          <div className="option-btn">Mua Ngay</div>
+                          <div className="option-btn">{translate("Mua ngay")}</div>
                         </div>
                       </div>
                     ))}
@@ -1206,7 +1193,7 @@ export default class ShopDetailPage extends React.Component {
                     )
                   }
                 >
-                  <span>Đặt lịch ngay</span>
+                  <span>{translate("Đặt lịch ngay")}</span>
                 </button>
                 {!window?.GlobalConfig?.APP?.Services?.HideButtonOrder &&
                   arrProductCurrent.IsDisplayPrice !== 0 && (
@@ -1218,7 +1205,7 @@ export default class ShopDetailPage extends React.Component {
                       }`}
                       onClick={() => this.openSheet()}
                     >
-                      <span>Đặt hàng</span>
+                      <span>{translate("Đặt hàng")}</span>
                       <div className="loading-icon">
                         <div className="loading-icon__item item-1"></div>
                         <div className="loading-icon__item item-2"></div>
@@ -1240,7 +1227,7 @@ export default class ShopDetailPage extends React.Component {
                     this.openSheet();
                   }}
                 >
-                  <span>Đặt hàng</span>
+                  <span>{translate("Đặt hàng")}</span>
                   <div className="loading-icon">
                     <div className="loading-icon__item item-1"></div>
                     <div className="loading-icon__item item-2"></div>
@@ -1253,7 +1240,7 @@ export default class ShopDetailPage extends React.Component {
           </div>
         </Toolbar>
 
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<div>{translate("Đang tải...")}</div>}>
           <SelectStock
             isOpenStock={isOpenStock}
             nameStock={(name) => this.nameStock(name)}
@@ -1263,5 +1250,6 @@ export default class ShopDetailPage extends React.Component {
     );
   }
 }
+export default withLanguage(ShopDetailPage);
 
 ShopDetailPage.contextType = CartContext;

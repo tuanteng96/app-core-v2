@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Link, Navbar, Page, Sheet, Toolbar } from "framework7-react";
 import ReportKGForm from "./ReportKGForm";
@@ -8,7 +10,7 @@ import { getUser } from "../../constants/user";
 import moment from "moment";
 import { toast } from "react-toastify";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -44,7 +46,7 @@ export default class extends React.Component {
           moment().format("MM/DD/YYYY")
       );
     if (index > -1) {
-      toast.warning("Hôm nay bạn đã thực hiện báo KG rồi.");
+      toast.warning(translate("Hôm nay bạn đã thực hiện báo KG rồi."));
       this.setState({
         loading: false,
       });
@@ -81,12 +83,12 @@ export default class extends React.Component {
 
     const dateConfig = {
       month: {
-        caption: "Tháng",
+        caption: translate("Tháng"),
         format: "M",
         step: 1,
       },
       year: {
-        caption: "Năm",
+        caption: translate("Năm"),
         format: "YYYY",
         step: 1,
       },
@@ -125,7 +127,7 @@ export default class extends React.Component {
                 flexDirection: "column",
               }}
             >
-              <span className="title">Báo Kilogram</span>
+              <span className="title">{translate("Báo Kilogram")}</span>
               <div
                 style={{
                   fontSize: "11px",
@@ -156,8 +158,8 @@ export default class extends React.Component {
         />
         <DatePicker
           theme="ios"
-          cancelText="Đóng"
-          confirmText="Lọc ngay"
+          cancelText={translate("Đóng")}
+          confirmText={translate("Lọc ngay")}
           headerFormat="MM/YYYY"
           showCaption={true}
           dateConfig={dateConfig}
@@ -208,10 +210,10 @@ export default class extends React.Component {
             onClick={this.onReportKg}
             disabled={loading}
           >
-            {loading ? "Đang kiểm tra ..." : "Báo KG hôm nay"}
+            {loading ? translate("Đang kiểm tra ...") : translate("Báo KG hôm nay")}
           </button>
         </Toolbar>
       </Page>
     );
   }
-}
+});

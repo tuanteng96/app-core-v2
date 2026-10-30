@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { createRef } from "react";
 import { Page, Link, Navbar, Toolbar } from "framework7-react";
 import { getUser, getPassword } from "../../constants/user";
@@ -8,12 +10,10 @@ import ToolBarBottom from "../../components/ToolBarBottom";
 import ReactHtmlParser from "react-html-parser";
 import NotificationIcon from "../../components/NotificationIcon";
 import moment from "moment";
-import "moment/locale/vi";
 import { SERVER_APP } from "../../constants/config";
 import { OPEN_LINK } from "../../constants/prom21";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -107,7 +107,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Nhật ký</span>
+              <span className="title">{translate("Nhật ký")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -150,7 +150,7 @@ export default class extends React.Component {
                 </div>
               ))
             ) : (
-              <PageNoData text="Bạn chưa có nhật ký !" />
+              <PageNoData text={translate("Bạn chưa có nhật ký !")} />
             )}
           </div>
         </div>
@@ -160,4 +160,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

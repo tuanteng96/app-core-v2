@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translateMessage, translate } from "../../../i18n";
 import React, { useState } from "react";
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
@@ -24,17 +26,17 @@ const phoneRegExp = /((09|03|07|08|05)+([0-9]{8})\b)/g;
 
 const regSchema = Yup.object().shape({
   fullname: Yup.string()
-    .min(4, "Họ tên phải có ít nhất 4 kí tự.")
-    .required("Vui lòng nhập họ tên."),
+    .min(4, () => translate("Họ tên phải có ít nhất 4 kí tự."))
+    .required(() => translate("Vui lòng nhập họ tên.")),
   password: Yup.string()
-    .min(4, "Mật khẩu phải có ít nhất 4 kí tự.")
-    .required("Vui lòng nhập mật khẩu."),
+    .min(4, () => translate("Mật khẩu phải có ít nhất 4 kí tự."))
+    .required(() => translate("Vui lòng nhập mật khẩu.")),
   phone: Yup.string()
-    .required("Vui lòng nhập số điện thoại.")
-    .matches(phoneRegExp, "Số điện thoại không hợp lệ."),
+    .required(() => translate("Vui lòng nhập số điện thoại."))
+    .matches(phoneRegExp, () => translate("Số điện thoại không hợp lệ.")),
   gender: Yup.string().test(
     "custom-condition",
-    "Vui lòng chọn giới tính.",
+    () => translate("Vui lòng chọn giới tính."),
     function (value) {
       const { gender } = this.parent;
       // Có thể dùng biến ngoài scope tại đây nếu cần
@@ -44,7 +46,7 @@ const regSchema = Yup.object().shape({
   ),
   isPolicy: Yup.boolean().test(
     "policy-required",
-    "Vui lòng đồng ý chính sách.",
+    () => translate("Vui lòng đồng ý chính sách."),
     function (value) {
       if (!window?.GlobalConfig?.APP?.isPolicy) return true; // không bật -> khỏi validate
       return value === true; // bật -> phải true
@@ -98,7 +100,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
       openSelectStock();
     } else {
       if (window?.GlobalConfig?.SMSOTP) {
-        f7.dialog.preloader("Đang gửi OTP ...");
+        f7.dialog.preloader(translate("Đang gửi OTP ..."));
         existPhoneMutation.mutate(
           { phone: values.phone },
           {
@@ -145,7 +147,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                                 });
                                 f7.preloader.hide();
                               } else {
-                                toast.success("Đăng ký thành công.", {
+                                toast.success(translate("Đăng ký thành công."), {
                                   position: toast.POSITION.TOP_LEFT,
                                   autoClose: 500,
                                   onClose: () => {
@@ -167,7 +169,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                 f7.dialog.close();
                 formikProps.setFieldError(
                   "phone",
-                  "Số điện thoại đã được sử dụng."
+                  translate("Số điện thoại đã được sử dụng.")
                 );
               }
             },
@@ -186,7 +188,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                 });
                 f7.preloader.hide();
               } else {
-                toast.success("Đăng ký thành công.", {
+                toast.success(translate("Đăng ký thành công."), {
                   position: toast.POSITION.TOP_LEFT,
                   autoClose: 500,
                   onClose: () => {
@@ -215,8 +217,8 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
               if (data.error || data?.Status === -1) {
                 toast.error(
                   data?.Status === -1
-                    ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                    : "Tài khoản & mật khẩu không chính xác.",
+                    ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                    : translate("Tài khoản & mật khẩu không chính xác."),
                   {
                     position: toast.POSITION.TOP_LEFT,
                     autoClose: 3000,
@@ -301,7 +303,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
 
             return (
               <Form>
-                <div className="title">Tạo tài khoản mới</div>
+                <div className="title">{translate("Tạo tài khoản mới")}</div>
                 <div className="page-login__form-item">
                   <div>
                     <input
@@ -311,7 +313,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                       value={values.fullname}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      placeholder="Họ và tên"
+                      placeholder={translate("Họ và tên")}
                       className={clsx(
                         "input-customs",
                         errors.fullname &&
@@ -322,7 +324,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                   </div>
                   {errors.fullname && touched.fullname && (
                     <div className="text-danger font-size-min mt-3px">
-                      {errors.fullname}
+                      {translateMessage(errors.fullname)}
                     </div>
                   )}
                 </div>
@@ -339,7 +341,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                       )}
                       value={values.phone}
                       thousandSeparator={false}
-                      placeholder="Số điện thoại"
+                      placeholder={translate("Số điện thoại")}
                       onValueChange={(val) => {
                         setFieldValue("phone", val.value);
                       }}
@@ -348,7 +350,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                   </div>
                   {errors.phone && touched.phone && (
                     <div className="text-danger font-size-min mt-3px">
-                      {errors.phone}
+                      {translateMessage(errors.phone)}
                     </div>
                   )}
                 </div>
@@ -366,18 +368,16 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                         value={values.gender}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        placeholder="Giới tính"
+                        placeholder={translate("Giới tính")}
                       >
-                        <option value="" disabled selected>
-                          Chọn giới tính
-                        </option>
-                        <option value="0">Nữ ♀</option>
-                        <option value="1">Nam ♂</option>
+                        <option value="" disabled selected>{translate("Chọn giới tính")}</option>
+                        <option value="0">{translate("Nữ ♀")}</option>
+                        <option value="1">{translate("Nam ♂")}</option>
                       </select>
                     </div>
                     {errors.gender && touched.gender && (
                       <div className="text-danger font-size-min mt-3px">
-                        {errors.gender}
+                        {translateMessage(errors.gender)}
                       </div>
                     )}
                   </div>
@@ -391,7 +391,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                       type="password"
                       name="password"
                       autoComplete="off"
-                      placeholder="Mật khẩu"
+                      placeholder={translate("Mật khẩu")}
                       value={values.password}
                       onChange={handleChange}
                       onBlur={handleBlur}
@@ -405,7 +405,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                   </div>
                   {errors.password && touched.password && (
                     <div className="text-danger font-size-min mt-3px">
-                      {errors.password}
+                      {translateMessage(errors.password)}
                     </div>
                   )}
                 </div>
@@ -446,17 +446,13 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
                           style={{
                             color: "#2d2d2d",
                           }}
-                        >
-                          Tôi đồng ý với các
-                          <span
+                        >{translate("Tôi đồng ý với các")}<span
                             className="text-primary px-4px fw-500"
                             onClick={(e) => {
                               e.stopPropagation();
                               open();
                             }}
-                          >
-                            điều khoản sử dụng
-                          </span>
+                          >{translate("điều khoản sử dụng")}</span>
                         </div>
                       </div>
                     )}
@@ -465,7 +461,7 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
 
                 <div className="page-login__form-item">
                   <button type="submit" className="btn-login btn-me">
-                    <span>Đăng ký</span>
+                    <span>{translate("Đăng ký")}</span>
                   </button>
                 </div>
               </Form>
@@ -477,4 +473,4 @@ function FormRegistration({ f7, f7router, openSelectStock }) {
   );
 }
 
-export default FormRegistration;
+export default withLanguage(FormRegistration);

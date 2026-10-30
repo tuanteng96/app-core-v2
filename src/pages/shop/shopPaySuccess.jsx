@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import {
   Navbar,
   Toolbar,
@@ -59,14 +61,14 @@ const RenderQR = ({ ValueBank, Total, ID, MaND }) => {
         <div className="bg-white position-absolute h-40px w-100 bg-white top-0 left-0"></div>
         <img
           src={`https://img.vietqr.io/image/${ValueBank.ma_nh}-${ValueBank.stk}-compact2.jpg?amount=${Total}&addInfo=${MaND}${ID}&accountName=${ValueBank.ten}`}
-          alt="Mã QR Thanh toán"
+          alt={translate("Mã QR Thanh toán")}
         />
       </div>
     </div>
   );
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -136,7 +138,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Thành công</span>
+              <span className="title">{translate("Thành công")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -148,7 +150,7 @@ export default class extends React.Component {
             <img
               className="w-125px"
               src={IconSucces}
-              alt="Đơn hàng được gửi thành công!"
+              alt={translate("Đơn hàng được gửi thành công!")}
             />
           </div>
           {/* <div className="text">
@@ -175,12 +177,12 @@ export default class extends React.Component {
               )}
             {Banks && Banks.length > 1 && (
               <div className="mt-10px">
-                <Select
+                <Select loadingMessage={() => translate("Đang tải...")}
                   options={Banks}
                   className="select-control"
                   classNamePrefix="select"
-                  placeholder="Chọn ngân hàng"
-                  noOptionsMessage={() => "Không có dữ liệu"}
+                  placeholder={translate("Chọn ngân hàng")}
+                  noOptionsMessage={() => translate("Không có dữ liệu")}
                   value={ValueBank}
                   onChange={(val) => this.setState({ ValueBank: val })}
                   isClearable={true}
@@ -206,10 +208,8 @@ export default class extends React.Component {
             )}
           </div>
           <div className="btn">
-            <Link href="/order/">Đơn hàng của bạn</Link>
-            <Link className="mb-0" href="/shop/">
-              Tiếp tục mua hàng
-            </Link>
+            <Link href="/order/">{translate("Đơn hàng của bạn")}</Link>
+            <Link className="mb-0" href="/shop/">{translate("Tiếp tục mua hàng")}</Link>
           </div>
         </div>
         <Toolbar tabbar position="bottom">
@@ -218,4 +218,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

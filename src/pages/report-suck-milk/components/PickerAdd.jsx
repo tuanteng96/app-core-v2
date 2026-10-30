@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import PickerDate from "./PickerDate";
@@ -46,8 +48,8 @@ const svgStyle = {
 };
 
 const valiSchema = Yup.object().shape({
-  LeftChest: Yup.string().required("Vui lòng nhập số lượng."),
-  RightChest: Yup.string().required("Vui lòng nhập số lượng."),
+  LeftChest: Yup.string().required(() => translate("Vui lòng nhập số lượng.")),
+  RightChest: Yup.string().required(() => translate("Vui lòng nhập số lượng.")),
 });
 
 function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
@@ -108,7 +110,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
   const onSubmit = (values) => {
     const member = getUser();
     if (!member) return false;
-    f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.preloader(translate("Đang thực hiện ..."));
     const MemberID = member.ID;
     let data = {
       ID: values?.ID || 0,
@@ -126,7 +128,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
       {
         onSuccess: () => {
           f7.dialog.close();
-          toast.success("Thêm mới thành công !", {
+          toast.success(translate("Thêm mới thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -139,8 +141,8 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
   };
 
   const onDelete = () => {
-    f7.dialog.confirm("Bạn có chắc chắn muốn xoá?", "Xác nhận", () => {
-      f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.confirm(translate("Bạn có chắc chắn muốn xoá?"), translate("Xác nhận"), () => {
+      f7.dialog.preloader(translate("Đang thực hiện ..."));
       deleteMutation.mutate(
         {
           delete: [item?.ID],
@@ -148,7 +150,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
         {
           onSuccess: () => {
             f7.dialog.close();
-            toast.success("Xoá thành công !", {
+            toast.success(translate("Xoá thành công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1000,
             });
@@ -227,14 +229,14 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                           {isSuckMilk ? (
                             <>
                               {item?.ID > 0
-                                ? "Chỉnh sửa giờ bú sữa"
-                                : "Thêm giờ bú sữa"}
+                                ? translate("Chỉnh sửa giờ bú sữa")
+                                : translate("Thêm giờ bú sữa")}
                             </>
                           ) : (
                             <>
                               {item?.ID > 0
-                                ? "Chỉnh sửa giờ hút sữa"
-                                : "Thêm giờ hút sữa"}
+                                ? translate("Chỉnh sửa giờ hút sữa")
+                                : translate("Thêm giờ hút sữa")}
                             </>
                           )}
 
@@ -261,7 +263,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                         </div>
                         <div className="px-15px">
                           <div className="mb-15px last-mb-0">
-                            <div className="mb-2px text-muted">Thời gian</div>
+                            <div className="mb-2px text-muted">{translate("Thời gian")}</div>
                             <div
                               className="d--f"
                               style={{
@@ -352,12 +354,12 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                     config={{
                                       hour: {
                                         format: "hh",
-                                        caption: "Giờ",
+                                        caption: translate("Giờ"),
                                         step: 1,
                                       },
                                       minute: {
                                         format: "mm",
-                                        caption: "Phút",
+                                        caption: translate("Phút"),
                                         step: 1,
                                       },
                                     }}
@@ -399,17 +401,17 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                 }}
                                 config={{
                                   date: {
-                                    caption: "Ngày",
+                                    caption: translate("Ngày"),
                                     format: "D",
                                     step: 1,
                                   },
                                   month: {
-                                    caption: "Tháng",
+                                    caption: translate("Tháng"),
                                     format: "M",
                                     step: 1,
                                   },
                                   year: {
-                                    caption: "Năm",
+                                    caption: translate("Năm"),
                                     format: "YYYY",
                                     step: 1,
                                   },
@@ -437,9 +439,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                           )}
                                         </span>
                                       ) : (
-                                        <span className="text-muted">
-                                          Chọn thời gian
-                                        </span>
+                                        <span className="text-muted">{translate("Chọn thời gian")}</span>
                                       )}
                                     </div>
                                     <div
@@ -480,7 +480,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                           </div>
                           <div className="mb-15px last-mb-0">
                             <div className="mb-2px text-muted">
-                              {isSuckMilk ? "Bú bình" : "Ngực phải"}
+                              {isSuckMilk ? translate("Bú bình") : translate("Ngực phải")}
                             </div>
                             <div className="position-relative">
                               <NumberFormat
@@ -488,7 +488,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                 className="w-100 pl-12px"
                                 value={values.LeftChest}
                                 thousandSeparator={false}
-                                placeholder="Nhập số lượng"
+                                placeholder={translate("Nhập số lượng")}
                                 onValueChange={(val) => {
                                   setFieldValue(
                                     "LeftChest",
@@ -530,7 +530,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                           </div>
                           <div className="mb-15px last-mb-0">
                             <div className="mb-2px text-muted">
-                              {isSuckMilk ? "Bú mẹ" : "Ngực trái"}
+                              {isSuckMilk ? translate("Bú mẹ") : translate("Ngực trái")}
                             </div>
                             <div className="position-relative">
                               <NumberFormat
@@ -538,7 +538,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                 className="w-100 pl-12px"
                                 value={values.RightChest}
                                 thousandSeparator={false}
-                                placeholder="Nhập số lượng"
+                                placeholder={translate("Nhập số lượng")}
                                 onValueChange={(val) => {
                                   setFieldValue(
                                     "RightChest",
@@ -579,7 +579,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                             </div>
                           </div>
                           <div className="mb-15px last-mb-0">
-                            <div className="mb-2px text-muted">Ghi chú</div>
+                            <div className="mb-2px text-muted">{translate("Ghi chú")}</div>
                             <textarea
                               className="p-12px w-100"
                               style={{
@@ -592,7 +592,7 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                               value={values.Desc}
                               onChange={handleChange}
                               onBlur={handleBlur}
-                              placeholder="Nhập ghi chú"
+                              placeholder={translate("Nhập ghi chú")}
                               rows={4}
                             ></textarea>
                           </div>
@@ -606,13 +606,11 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
                                 width: "100px",
                               }}
                               onClick={onDelete}
-                            >
-                              Xoá
-                            </button>
+                            >{translate("Xoá")}</button>
                           )}
 
                           <button type="submit" className="btn-reviews">
-                            {item?.ID ? "Lưu thay đổi" : "Thêm mới"}
+                            {item?.ID ? translate("Lưu thay đổi") : translate("Thêm mới")}
                           </button>
                         </div>
                       </Form>
@@ -629,4 +627,4 @@ function PickerAdd({ children, refetch, item, onClose, isSuckMilk = false }) {
   );
 }
 
-export default PickerAdd;
+export default withLanguage(PickerAdd);

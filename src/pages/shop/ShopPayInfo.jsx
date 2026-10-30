@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { formatPriceVietnamese } from "../../constants/format";
 import { getStockIDStorage, getUser } from "../../constants/user";
@@ -11,7 +13,7 @@ import clsx from "clsx";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { CartContext } from "../../contexts/CartContext";
 
-export default class ShopPayInfoPage extends React.Component {
+class ShopPayInfoPage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -96,7 +98,7 @@ export default class ShopPayInfoPage extends React.Component {
             });
             this.$f7router.navigate("/pay/");
           } else {
-            toast.success("Đặt hàng thành công !", {
+            toast.success(translate("Đặt hàng thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -141,7 +143,7 @@ export default class ShopPayInfoPage extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Thanh Toán</span>
+              <span className="title">{translate("Thanh Toán")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -153,9 +155,7 @@ export default class ShopPayInfoPage extends React.Component {
             <div className="page-pay-1">
               <div className="page-pay__information">
                 <h4>
-                  <FaShippingFast />
-                  Địa chỉ nhận hàng
-                </h4>
+                  <FaShippingFast />{translate("Địa chỉ nhận hàng")}</h4>
                 <div className="item">
                   <span>{infoUser && infoUser.FullName}</span>
                   <span>
@@ -166,7 +166,7 @@ export default class ShopPayInfoPage extends React.Component {
                   <textarea
                     name="SenderAddress"
                     className="w-100 mt-12px"
-                    placeholder="Nhập địa chỉ nhận hàng ..."
+                    placeholder={translate("Nhập địa chỉ nhận hàng ...")}
                     value={SenderAddress}
                     onChange={(evt) =>
                       this.setState({ SenderAddress: evt.target.value })
@@ -177,7 +177,7 @@ export default class ShopPayInfoPage extends React.Component {
                 </div>
                 <div className="line"></div>
               </div>
-              <h6 className="page-pay__title">Đơn hàng của bạn</h6>
+              <h6 className="page-pay__title">{translate("Đơn hàng của bạn")}</h6>
               {isLoading && <SkeletonPayInfo />}
               {!isLoading && (
                 <div className="page-pay__list page-pay__list2">
@@ -223,14 +223,14 @@ export default class ShopPayInfoPage extends React.Component {
                           </div>
                         </div>
                       ))
-                    : "Chưa có đơn hàng"}
+                    : translate("Chưa có đơn hàng")}
                 </div>
               )}
               <div className="page-pay__note">
                 <div className="item">
-                  <p>Ghi chú :</p>
+                  <p>{translate("Ghi chú :")}</p>
                   <textarea
-                    placeholder="Để lại lưu ý ..."
+                    placeholder={translate("Để lại lưu ý ...")}
                     type="text"
                     onChange={(e) => this.handleNote(e.target.value)}
                   ></textarea>
@@ -304,7 +304,7 @@ export default class ShopPayInfoPage extends React.Component {
                     <div className="box-text p-0">
                       <span className="vcode">
                         {order && order.VoucherCode === ""
-                          ? "Chưa có"
+                          ? translate("Chưa có")
                           : order.VoucherCode}
                       </span>
                     </div>
@@ -348,9 +348,7 @@ export default class ShopPayInfoPage extends React.Component {
                   </div>
                 </li> */}
                 <li className="total">
-                  <div className="title">
-                    Thành tiền :
-                    <span>
+                  <div className="title">{translate("Thành tiền :")}<span>
                       {formatPriceVietnamese(
                         order && Math.abs(order.RemainPay)
                       )}
@@ -363,7 +361,7 @@ export default class ShopPayInfoPage extends React.Component {
                       type="button"
                       onClick={() => this.handleSubmit()}
                     >
-                      <span>Đặt hàng</span>
+                      <span>{translate("Đặt hàng")}</span>
                       <div className="loader">
                         <div className="loader-item"></div>
                         <div className="loader-item"></div>
@@ -380,5 +378,6 @@ export default class ShopPayInfoPage extends React.Component {
     );
   }
 }
+export default withLanguage(ShopPayInfoPage);
 
 ShopPayInfoPage.contextType = CartContext;

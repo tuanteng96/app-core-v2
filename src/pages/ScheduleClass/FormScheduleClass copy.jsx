@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useEffect, useState } from "react";
 import userService from "../../service/user.service";
 import BookDataService from "../../service/book.service";
@@ -24,17 +26,17 @@ const dateConfig = {
   //   step: 1,
   // },
   date: {
-    caption: "Ngày",
+    get caption() { return translate("Ngày"); },
     format: "D",
     step: 1,
   },
   month: {
-    caption: "Tháng",
+    get caption() { return translate("Tháng"); },
     format: "M",
     step: 1,
   },
   year: {
-    caption: "Năm",
+    get caption() { return translate("Năm"); },
     format: "YYYY",
     step: 1,
   },
@@ -46,7 +48,7 @@ const SubmitListener = ({ item, onUpdate }) => {
   useEffect(() => {
     if (item?.Date) {
       (async function () {
-        f7.dialog.preloader("Đang kiểm tra ...");
+        f7.dialog.preloader(translate("Đang kiểm tra ..."));
         let CrDate = item?.Date;
         try {
           let filter = {
@@ -318,8 +320,7 @@ const RenderOs = ({ item, index, arrayHelpers }) => {
             flex: "1",
             paddingRight: "10px",
           }}
-        >
-          Buổi {index + 1} - {item?.Os?.OrderTitle}
+        >{translate("Buổi ")}{index + 1} - {item?.Os?.OrderTitle}
         </h5>
         <div
           style={{
@@ -329,7 +330,7 @@ const RenderOs = ({ item, index, arrayHelpers }) => {
           }}
           className="text-danger"
           onClick={() => {
-            f7.dialog.confirm("Xác nhận xoá buổi đặt lịch này ?", () => {
+            f7.dialog.confirm(translate("Xác nhận xoá buổi đặt lịch này ?"), () => {
               arrayHelpers.remove(index);
             });
           }}
@@ -379,14 +380,14 @@ const RenderOs = ({ item, index, arrayHelpers }) => {
             }}
             onClick={() => setIsOpen(true)}
           >
-            {item.Date ? moment(item.Date).format("DD-MM-YYYY") : "Chọn ngày"}
+            {item.Date ? moment(item.Date).format("DD-MM-YYYY") : translate("Chọn ngày")}
           </div>
         </div>
         <DatePicker
           theme="ios"
-          cancelText="Đóng"
-          confirmText="Chọn"
-          headerFormat="Ngày DD/MM/YYYY"
+          cancelText={translate("Đóng")}
+          confirmText={translate("Chọn")}
+          headerFormat={translate("Ngày DD/MM/YYYY")}
           showCaption={true}
           dateConfig={dateConfig}
           value={item.Date ? new Date(item.Date) : new Date()}
@@ -476,13 +477,13 @@ const RenderOs = ({ item, index, arrayHelpers }) => {
                           return;
 
                         if (sub?.disabled) {
-                          toast.error("Bạn đã chọn lịch khung giờ này.");
+                          toast.error(translate("Bạn đã chọn lịch khung giờ này."));
                           return;
                         }
 
                         if (isDisabled(sub)) {
                           toast.error(
-                            "Đã sát giờ học, vui lòng liên hệ cơ sở để được hỗ trợ."
+                            translate("Đã sát giờ học, vui lòng liên hệ cơ sở để được hỗ trợ.")
                           );
                           return;
                         }
@@ -531,10 +532,7 @@ const RenderOs = ({ item, index, arrayHelpers }) => {
           </>
         )}
         {(!item.Events || item.Events.length === 0) && (
-          <div>
-            Chưa tìm thấy lớp học phù hợp. Vui lòng thay đổi ngày hoặc thẻ liệu
-            trình.
-          </div>
+          <div>{translate("Chưa tìm thấy lớp học phù hợp. Vui lòng thay đổi ngày hoặc thẻ liệu trình.")}</div>
         )}
       </div>
       <SubmitListener
@@ -585,15 +583,15 @@ function FormScheduleClass(props) {
 
   const onSubmit = async (values) => {
     if (!values.StockID) {
-      toast.error("Vui lòng chọn cơ sở");
+      toast.error(translate("Vui lòng chọn cơ sở"));
     } else if (!values.Date) {
-      toast.error("Vui lòng chọn thời gian");
+      toast.error(translate("Vui lòng chọn thời gian"));
     } else if (!values.ProdIDs) {
-      toast.error("Vui lòng chọn thẻ liệu trình");
+      toast.error(translate("Vui lòng chọn thẻ liệu trình"));
     } else if (!values.Books) {
-      toast.error("Vui lòng chọn lớp học");
+      toast.error(translate("Vui lòng chọn lớp học"));
     } else {
-      f7.dialog.preloader("Đang đặt lịch ...");
+      f7.dialog.preloader(translate("Đang đặt lịch ..."));
       let { Books, ProdIDs, StockID } = values;
       let member = getUser();
       if (!values.ClassInfo) {
@@ -668,10 +666,10 @@ function FormScheduleClass(props) {
               } - Dịch vụ thẻ ${ProdIDs?.OS?.Title}`,
             },
           });
-          toast.success("Đặt lịch học thành công.");
+          toast.success(translate("Đặt lịch học thành công."));
           f7.views.main.router.navigate("/");
         } else {
-          toast.success("Xảy ra lỗi. Vui lòng thử lại");
+          toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
         }
         f7.dialog.close();
       } else {
@@ -738,10 +736,10 @@ function FormScheduleClass(props) {
               } - Dịch vụ thẻ ${ProdIDs?.OS?.Title}`,
             },
           });
-          toast.success("Đặt lịch học thành công.");
+          toast.success(translate("Đặt lịch học thành công."));
           f7.views.main.router.navigate("/");
         } else {
-          toast.success("Xảy ra lỗi. Vui lòng thử lại");
+          toast.success(translate("Xảy ra lỗi. Vui lòng thử lại"));
         }
         f7.dialog.close();
       }
@@ -790,27 +788,23 @@ function FormScheduleClass(props) {
                     margin: 0,
                     textTransform: "uppercase",
                   }}
-                >
-                  1. Chọn cơ sở đặt lịch
-                </h5>
+                >{translate("1. Chọn cơ sở đặt lịch")}</h5>
                 <div className="mt-15px">
                   <div>
                     {values.StockID ? (
-                      <div>
-                        Bạn đang đặt lịch tại
-                        <span className="pl-6px text-app2 fw-600">
+                      <div>{translate("Bạn đang đặt lịch tại")}<span className="pl-6px text-app2 fw-600">
                           {values.StockID?.label}
                         </span>
                       </div>
                     ) : (
-                      "Bạn chưa chọn cơ sở đặt lịch."
+                      translate("Bạn chưa chọn cơ sở đặt lịch.")
                     )}
 
                     <div
                       className="text-primary mt-2px text-underline"
                       onClick={() => setVisible(true)}
                     >
-                      {values?.StockID ? "Thay đổi cơ sở ?" : "Chọn cơ sở ?"}
+                      {values?.StockID ? translate("Thay đổi cơ sở ?") : translate("Chọn cơ sở ?")}
                     </div>
                   </div>
                   <StocksProvincesFilter
@@ -843,36 +837,31 @@ function FormScheduleClass(props) {
                     margin: 0,
                     textTransform: "uppercase",
                   }}
-                >
-                  2. Chọn thẻ liệu trình
-                </h5>
+                >{translate("2. Chọn thẻ liệu trình")}</h5>
                 <div className="mt-15px">
                   <div>
                     {values.ProdIDs ? (
-                      <div>
-                        Bạn đang chọn thẻ
-                        <span className="pl-6px text-app2 fw-600">
-                          {values.ProdIDs?.label} (Còn{" "}
-                          {values?.ProdIDs?.OSList?.length || 0} buổi)
-                        </span>
+                      <div>{translate("Bạn đang chọn thẻ")}<span className="pl-6px text-app2 fw-600">
+                          {values.ProdIDs?.label}{translate(" (Còn")}{" "}
+                          {values?.ProdIDs?.OSList?.length || 0}{translate(" buổi)")}</span>
                       </div>
                     ) : (
-                      "Bạn chưa chọn thẻ liệu trình."
+                      translate("Bạn chưa chọn thẻ liệu trình.")
                     )}
 
                     <div
                       className="text-primary mt-2px text-underline"
                       onClick={() => {
                         if (!values.StockID) {
-                          toast.error("Vui lòng chọn cơ sở trước.");
+                          toast.error(translate("Vui lòng chọn cơ sở trước."));
                         } else {
                           setVisibleCard(true);
                         }
                       }}
                     >
                       {values?.ProdIDs
-                        ? "Thay đổi thẻ liệu trình ?"
-                        : "Chọn thẻ liệu trình ?"}
+                        ? translate("Thay đổi thẻ liệu trình ?")
+                        : translate("Chọn thẻ liệu trình ?")}
                     </div>
                   </div>
                 </div>
@@ -965,12 +954,9 @@ function FormScheduleClass(props) {
                                     });
                                   }
                                 }}
-                              >
-                                Đặt thêm buổi (Còn{" "}
+                              >{translate("Đặt thêm buổi (Còn")}{" "}
                                 {values.ProdIDs?.OSList?.length -
-                                  values?.Bookings?.length}{" "}
-                                buổi)
-                              </button>
+                                  values?.Bookings?.length}{" "}{translate("buổi)")}</button>
                             </div>
                           )}
                       </>
@@ -987,7 +973,7 @@ function FormScheduleClass(props) {
                 )}
                 type="submit"
               >
-                <span>Đặt lịch ngay</span>
+                <span>{translate("Đặt lịch ngay")}</span>
                 <div className="loading-icon">
                   <div className="loading-icon__item item-1"></div>
                   <div className="loading-icon__item item-2"></div>
@@ -1003,4 +989,4 @@ function FormScheduleClass(props) {
   );
 }
 
-export default FormScheduleClass;
+export default withLanguage(FormScheduleClass);

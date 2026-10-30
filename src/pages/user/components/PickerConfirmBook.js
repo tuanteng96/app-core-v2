@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import clsx from "clsx";
 import { FieldArray, Form, Formik } from "formik";
 import { Col, Row, Sheet } from "framework7-react";
@@ -131,9 +133,7 @@ function PickerConfirmBook({
             <Form>
               <div className="sheet-modal-swipe__close"></div>
               <div className="sheet-swipe-product__content sheet-swipe-service__content">
-                <div className="sheet-pay-head sheet-service-header">
-                  Xác nhận đặt lịch
-                </div>
+                <div className="sheet-pay-head sheet-service-header">{translate("Xác nhận đặt lịch")}</div>
                 <div className="sheet-pay-body sheet-service-body">
                   <div
                     style={{
@@ -144,8 +144,7 @@ function PickerConfirmBook({
                     <div className="sheet-service-body__content">
                       <div className="location">
                         <div className="icon">
-                          <TiLocation /> Cơ sở
-                          <span>{DateTimeBook && DateTimeBook.nameStock}</span>
+                          <TiLocation />{translate(" Cơ sở")}<span>{DateTimeBook && DateTimeBook.nameStock}</span>
                         </div>
                       </div>
                       <div className="time">
@@ -153,9 +152,7 @@ function PickerConfirmBook({
                           <Col width="50">
                             <div className="time-box">
                               <div className="icon">
-                                <TiCalendarOutline />
-                                Ngày
-                              </div>
+                                <TiCalendarOutline />{translate("Ngày")}</div>
                               <div className="text">
                                 {DateTimeBook && DateTimeBook.date}
                               </div>
@@ -164,9 +161,7 @@ function PickerConfirmBook({
                           <Col width="50">
                             <div className="time-box">
                               <div className="icon">
-                                <TiTime />
-                                Giờ
-                              </div>
+                                <TiTime />{translate("Giờ")}</div>
                               <div className="text">
                                 {DateTimeBook && DateTimeBook.time}
                               </div>
@@ -176,9 +171,7 @@ function PickerConfirmBook({
                       </div>
                       <div className="service">
                         <div className="icon">
-                          <TiHeart />
-                          Dịch vụ đã chọn
-                        </div>
+                          <TiHeart />{translate("Dịch vụ đã chọn")}</div>
                         {selectedService &&
                           selectedService.map((item, index) => (
                             <div className="text" key={index}>
@@ -191,9 +184,7 @@ function PickerConfirmBook({
                     {window.GlobalConfig?.APP?.Booking?.AtHome && (
                       <div className="sheet-service-body__athome">
                         <div>
-                          <i className="las la-home"></i> Sử dụng dịch vụ tại
-                          nhà
-                        </div>
+                          <i className="las la-home"></i>{translate(" Sử dụng dịch vụ tại nhà")}</div>
                         <label>
                           <input
                             type="checkbox"
@@ -216,10 +207,8 @@ function PickerConfirmBook({
 
                     {window.GlobalConfig?.APP?.SL_khach && (
                       <div className="sheet-service-body__content">
-                        <div className="fw-500 mb-5px font-size-xs">
-                          Số lượng khách
-                        </div>
-                        <Select
+                        <div className="fw-500 mb-5px font-size-xs">{translate("Số lượng khách")}</div>
+                        <Select loadingMessage={() => translate("Đang tải...")}
                           //isSearchable
                           isOptionDisabled={(option) => option.isDisabled}
                           isClearable={false}
@@ -227,13 +216,13 @@ function PickerConfirmBook({
                           options={Array(10)
                             .fill()
                             .map((_, x) => ({
-                              label: x + 1 + " khách",
+                              label: x + 1 + translate(" khách"),
                               value: x + 1,
                               isDisabled: DateTimeBook?.maxPeople?.unlimited
                                 ? !DateTimeBook?.maxPeople?.unlimited
                                 : x + 1 > DateTimeBook?.maxPeople?.RemainBook,
                             }))}
-                          placeholder="Chọn số khách"
+                          placeholder={translate("Chọn số khách")}
                           value={AmountPeople}
                           onChange={(value) => {
                             setParentState({ AmountPeople: value });
@@ -248,7 +237,7 @@ function PickerConfirmBook({
                             }
                           }}
                           blurInputOnSelect={true}
-                          noOptionsMessage={() => "Không có dữ liệu."}
+                          noOptionsMessage={() => translate("Không có dữ liệu.")}
                           // menuPortalTarget={document.body}
                           // menuPosition="fixed"
                           // styles={{
@@ -277,9 +266,7 @@ function PickerConfirmBook({
                             !isAdvanced && "mb-5px",
                           )}
                         >
-                          <div className="fw-500 font-size-xs">
-                            Nhân viên thực hiện
-                          </div>
+                          <div className="fw-500 font-size-xs">{translate("Nhân viên thực hiện")}</div>
                           {/* {window?.GlobalConfig?.Admin
                             ?.isMultipleMembersBook && (
                             <div
@@ -293,20 +280,20 @@ function PickerConfirmBook({
                           )} */}
                         </div>
                         {!isAdvanced && (
-                          <Select
+                          <Select loadingMessage={() => translate("Đang tải...")}
                             //isSearchable
                             isClearable
                             classNamePrefix="select"
                             options={options}
                             isOptionDisabled={(option) => option.isDisabled}
-                            placeholder="Chọn nhân viên"
+                            placeholder={translate("Chọn nhân viên")}
                             value={StaffSelected}
                             onChange={(value) =>
                               setParentState({ StaffSelected: value })
                             }
                             components={{ Option: CustomOption }}
                             blurInputOnSelect={true}
-                            noOptionsMessage={() => "Không có nhân viên."}
+                            noOptionsMessage={() => translate("Không có nhân viên.")}
                             // menuPortalTarget={document.body}
                             // menuPosition="fixed"
                             // styles={{
@@ -372,7 +359,7 @@ function PickerConfirmBook({
                                       K{index + 1}
                                     </div>
                                     <div className="fw-600 text-uppercase">
-                                      {members.GroupTitle}
+                                      {translate("Khách {{number}}", { number: index + 1 })}
                                     </div>
                                   </div>
                                   <div
@@ -450,7 +437,7 @@ function PickerConfirmBook({
                                           {window.GlobalConfig?.Admin
                                             ?.dat_lich_nhan_vien === 1 && (
                                             <div className="mt-6px">
-                                              <Select
+                                              <Select loadingMessage={() => translate("Đang tải...")}
                                                 //isSearchable
                                                 isClearable
                                                 classNamePrefix="select"
@@ -459,7 +446,7 @@ function PickerConfirmBook({
                                                 //   option.isDisabled
                                                 // }
                                                 isMulti
-                                                placeholder="Chọn nhân viên"
+                                                placeholder={translate("Chọn nhân viên")}
                                                 value={member.UserServiceIDs}
                                                 onChange={(value) =>
                                                   setFieldValue(
@@ -472,7 +459,7 @@ function PickerConfirmBook({
                                                 }}
                                                 blurInputOnSelect={true}
                                                 noOptionsMessage={() =>
-                                                  "Không có nhân viên."
+                                                  translate("Không có nhân viên.")
                                                 }
                                                 // menuPortalTarget={document.body}
                                                 // menuPosition="fixed"
@@ -497,7 +484,7 @@ function PickerConfirmBook({
                     <div className="sheet-service-body__note">
                       <textarea
                         onChange={handleNote}
-                        placeholder="Cho chúng tôi biết lưu ý thêm của bạn"
+                        placeholder={translate("Cho chúng tôi biết lưu ý thêm của bạn")}
                         value={serviceNote}
                       ></textarea>
                     </div>
@@ -567,7 +554,7 @@ function PickerConfirmBook({
                         }
                       }}
                     >
-                      <span>Đặt Lịch</span>
+                      <span>{translate("Đặt Lịch")}</span>
                       <div className="loading-icon">
                         <div className="loading-icon__item item-1"></div>
                         <div className="loading-icon__item item-2"></div>
@@ -586,4 +573,4 @@ function PickerConfirmBook({
   );
 }
 
-export default PickerConfirmBook;
+export default withLanguage(PickerConfirmBook);

@@ -1,16 +1,16 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar, Subnavbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
 import { getUser } from "../../constants/user";
 import moment from "moment";
-import "moment/locale/vi";
 import { PickerViewPoint } from "./components";
 import { checkImageProduct } from "../../constants/format";
 
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -114,7 +114,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Tích điểm đổi quà</span>
+              <span className="title">{translate("Tích điểm đổi quà")}</span>
             </div>
           </div>
           <Subnavbar className="sub-nav-bar">
@@ -124,15 +124,10 @@ export default class extends React.Component {
                 fontSize: "15px",
               }}
             >
+              <div>{translate("Tổng điểm tích luỹ")}{" "}
+                <span className="text-primary fw-500">{TotalPoint || 0}</span>{" "}{translate("điểm")}</div>
               <div>
-                Tổng điểm tích luỹ{" "}
-                <span className="text-primary fw-500">{TotalPoint || 0}</span>{" "}
-                điểm
-              </div>
-              <div>
-                <Link href="/points/" className="text-primary" noLinkClass>
-                  Xem chi tiết
-                </Link>
+                <Link href="/points/" className="text-primary" noLinkClass>{translate("Xem chi tiết")}</Link>
               </div>
             </div>
           </Subnavbar>
@@ -241,8 +236,7 @@ export default class extends React.Component {
                                 {item.Title}
                               </div>
                               <div className="text-danger fw-500 mb-2px">
-                                {item.Point} điểm
-                              </div>
+                                {item.Point}{translate(" điểm")}</div>
                               <div
                                 className="text-muted"
                                 style={{
@@ -262,9 +256,7 @@ export default class extends React.Component {
                             <div
                               //onClick={() => this.handleVcode(item)}
                               className="bg-primary text-center text-white mt-10px py-3px rounded"
-                            >
-                              Chi tiết
-                            </div>
+                            >{translate("Chi tiết")}</div>
                           </div>
                         </li>
                       )}
@@ -273,7 +265,7 @@ export default class extends React.Component {
                 </ul>
               )}
               {(!items || items.length === 0) && (
-                <PageNoData text="Không có người giới thiệu !" />
+                <PageNoData text={translate("Không có người giới thiệu !")} />
               )}
             </>
           )}
@@ -281,4 +273,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

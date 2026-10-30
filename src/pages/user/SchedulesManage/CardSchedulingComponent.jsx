@@ -1,13 +1,13 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import SkeletonCardScheduling from "./SkeletonCardScheduling";
 import PageNoData from "../../../components/PageNoData";
 import moment from "moment";
-import "moment/locale/vi";
 import { Col, Row } from "framework7-react";
 import clsx from "clsx";
-moment.locale("vi");
 
-export default class CardSchedulingComponent extends React.Component {
+class CardSchedulingComponent extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -20,54 +20,54 @@ export default class CardSchedulingComponent extends React.Component {
       return {
         Bg: "#e1f0ff",
         Color: "#3699ff",
-        Text: "Xác nhận",
+        Text: translate("Xác nhận"),
       };
     }
     if (Status === "CHUA_XAC_NHAN") {
       return {
         Bg: "#ffedd5",
         Color: "#ea580c",
-        Text: "Chưa xác nhận",
+        Text: translate("Chưa xác nhận"),
       };
     }
     if (Status === "KHACH_KHONG_DEN") {
       return {
         Bg: "#FFE2E5",
         Color: "#f64e60",
-        Text: "Khách không đến",
+        Text: translate("Khách không đến"),
       };
     }
     if (Status === "KHACH_DEN") {
       return {
         Bg: "#d1fae5",
         Color: "#059669",
-        Text: "Khách đến",
+        Text: translate("Khách đến"),
       };
     }
     if (Status === "TU_CHOI") {
       return {
         Bg: "#FFE2E5",
         Color: "#f64e60",
-        Text: "Khách huỷ lịch",
+        Text: translate("Khách huỷ lịch"),
       };
     }
     if (Status === "doing") {
       return {
         Bg: "#ffedd5",
         Color: "#ea580c",
-        Text: "Đang thực hiện",
+        Text: translate("Đang thực hiện"),
       };
     }
     if (Status === "done") {
       return {
         Bg: "#d1fae5",
         Color: "#059669",
-        Text: "Hoàn thành",
+        Text: translate("Hoàn thành"),
       };
     }
     return {
       Color: "warning",
-      Text: "Chưa xác định",
+      Text: translate("Chưa xác định"),
     };
   };
 
@@ -119,7 +119,7 @@ export default class CardSchedulingComponent extends React.Component {
                             fontSize: "16px",
                           }}
                         >
-                          {item.RootTitles || "Chưa có dịch vụ"}
+                          {item.RootTitles || translate("Chưa có dịch vụ")}
                         </div>
                         <div
                           className="mt-6px d--f"
@@ -215,9 +215,7 @@ export default class CardSchedulingComponent extends React.Component {
                                 f7.navigate(`/schedule/${item.ID}?userid=${item?.UserID || ''}`)
                               }
                               className="bg-primary text-white fw-600"
-                            >
-                              Thay đổi lịch
-                            </button>
+                            >{translate("Thay đổi lịch")}</button>
                             <button
                               style={{
                                 border: "none",
@@ -226,15 +224,13 @@ export default class CardSchedulingComponent extends React.Component {
                               }}
                               onClick={() => onDelete(item)}
                               className="bg-danger text-white fw-600"
-                            >
-                              Hủy Lịch
-                            </button>
+                            >{translate("Hủy Lịch")}</button>
                           </div>
                         )}
                       </div>
                     ))
                 ) : (
-                  <PageNoData text="Bạn chưa có lịch dịch vụ nào ?" />
+                  <PageNoData text={translate("Bạn chưa có lịch dịch vụ nào ?")} />
                 )}
               </>
             )}
@@ -272,7 +268,7 @@ export default class CardSchedulingComponent extends React.Component {
                             fontSize: "16px",
                           }}
                         >
-                          {item.RootTitles || "Chưa có dịch vụ"}
+                          {item.RootTitles || translate("Chưa có dịch vụ")}
                         </div>
                         <div
                           className="mt-6px d--f"
@@ -440,7 +436,7 @@ export default class CardSchedulingComponent extends React.Component {
                       // </div>
                     ))
                 ) : (
-                  <PageNoData text="Bạn chưa có lịch dịch vụ nào ?" />
+                  <PageNoData text={translate("Bạn chưa có lịch dịch vụ nào ?")} />
                 )}
               </>
             )}
@@ -450,3 +446,4 @@ export default class CardSchedulingComponent extends React.Component {
     );
   }
 }
+export default withLanguage(CardSchedulingComponent);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import NewsDataService from "../../../../service/news.service";
@@ -12,7 +14,7 @@ import { OPEN_LINK } from "../../../../constants/prom21";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 import PickerCardView from "./PickerCardView";
 
-export default class SlideListNail extends React.Component {
+class SlideListNail extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -68,7 +70,7 @@ export default class SlideListNail extends React.Component {
       };
       BookDataService.bookContact(p)
         .then(({ data }) => {
-          toast.success("Đăng ký chương trình ưu đãi thành công !", {
+          toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -181,3 +183,4 @@ export default class SlideListNail extends React.Component {
     );
   }
 }
+export default withLanguage(SlideListNail);

@@ -1,3 +1,4 @@
+import { translate } from "../i18n";
 import { f7 } from "framework7-react";
 import { SERVER_APP } from "./config";
 import { getToken } from "./user";
@@ -135,7 +136,7 @@ export const SEND_TOKEN_FIREBASE = () => {
     });
   } else {
     return new Promise((resolve, reject) => {
-      resolve({ error: "Yêu cầu nâng cấp lên phiên bản mới nhất." });
+      resolve({ error: translate("Yêu cầu nâng cấp lên phiên bản mới nhất.") });
     });
   }
 };

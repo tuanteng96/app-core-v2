@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import ReactHtmlParser from "react-html-parser";
 import NewsDataService from "../../service/news.service";
@@ -25,7 +27,7 @@ function findNodeHasChildren(arr, targetId) {
   return [];
 }
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -73,7 +75,7 @@ export default class extends React.Component {
         if (!Childrens || Childrens.length <= 1) {
           showCate = false;
         }
-        newCates = [{ ID: Id, Title: "Tất cả" }].concat(Childrens || []);
+        newCates = [{ ID: Id, Title: translate("Tất cả") }].concat(Childrens || []);
       }
     } else {
       newCates = this.state.cates || [];
@@ -183,7 +185,7 @@ export default class extends React.Component {
                     </div>
                   )}
                   {(!arrNews || arrNews.length === 0) && (
-                    <div>Chưa có bài viết nào.</div>
+                    <div>{translate("Chưa có bài viết nào.")}</div>
                   )}
                 </>
               )}
@@ -197,4 +199,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

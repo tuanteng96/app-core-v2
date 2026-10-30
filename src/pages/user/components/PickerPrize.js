@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -60,9 +62,7 @@ function PrizePicker({ children, data }) {
                   borderBottom: "1px solid #e5e7eb",
                 }}
               >
-                <div style={{ fontSize: "1.125rem", fontWeight: "700" }}>
-                  Cơ cấu giải thưởng
-                </div>
+                <div style={{ fontSize: "1.125rem", fontWeight: "700" }}>{translate("Cơ cấu giải thưởng")}</div>
                 <div
                   onClick={onHide}
                   style={{
@@ -166,4 +166,4 @@ function PrizePicker({ children, data }) {
   );
 }
 
-export default PrizePicker;
+export default withLanguage(PrizePicker);

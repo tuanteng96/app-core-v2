@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useState } from "react";
 import { Link, Navbar, Page, f7 } from "framework7-react";
 import axios from "axios";
@@ -30,9 +32,9 @@ const brandSchema = Yup.object().shape({
   Domain: Yup.string()
     .matches(
       /((https?):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
-      "Tên miền không hợp lệ",
+      () => translate("Tên miền không hợp lệ"),
     )
-    .required("Vui lòng nhập mật tên miền."),
+    .required(() => translate("Vui lòng nhập mật tên miền.")),
 });
 
 const FormSubmit = ({ onSubmit }) => {
@@ -69,7 +71,7 @@ const FormSubmit = ({ onSubmit }) => {
             }}
           >
             <div>
-              <div className="mb-5px fw-500">Tên miền chi nhánh</div>
+              <div className="mb-5px fw-500">{translate("Tên miền chi nhánh")}</div>
               <div className="position-relative">
                 <div
                   className="position-absolute top-0 left-0 d--f ai--c jc--c h-100"
@@ -105,7 +107,7 @@ const FormSubmit = ({ onSubmit }) => {
                   }}
                   className="bg-white w-100 input-brand fw-500"
                   type="text"
-                  placeholder="vd: spa.tienmien.com"
+                  placeholder={translate("vd: spa.tienmien.com")}
                   value={values.Domain}
                   name="Domain"
                   onChange={handleChange}
@@ -114,7 +116,7 @@ const FormSubmit = ({ onSubmit }) => {
               </div>
             </div>
             <div>
-              <div className="mb-5px fw-500">Tên tài khoản</div>
+              <div className="mb-5px fw-500">{translate("Tên tài khoản")}</div>
               <div className="position-relative">
                 <div
                   className="position-absolute top-0 left-0 d--f ai--c jc--c h-100"
@@ -151,7 +153,7 @@ const FormSubmit = ({ onSubmit }) => {
                   }}
                   className="bg-white w-100 input-brand fw-500"
                   type="text"
-                  placeholder="Số điện thoại hoặc tài khoản"
+                  placeholder={translate("Số điện thoại hoặc tài khoản")}
                   name="Username"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -159,7 +161,7 @@ const FormSubmit = ({ onSubmit }) => {
               </div>
             </div>
             <div>
-              <div className="mb-5px fw-500">Mật khẩu</div>
+              <div className="mb-5px fw-500">{translate("Mật khẩu")}</div>
               <div className="position-relative">
                 <div
                   className="position-absolute top-0 left-0 d--f ai--c jc--c h-100"
@@ -196,7 +198,7 @@ const FormSubmit = ({ onSubmit }) => {
                   }}
                   className="bg-white w-100 input-brand fw-500"
                   type="password"
-                  placeholder="Nhập mật khẩu"
+                  placeholder={translate("Nhập mật khẩu")}
                   name="Password"
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -222,9 +224,7 @@ const FormSubmit = ({ onSubmit }) => {
                       : "1",
                 }}
                 type="submit"
-              >
-                Đăng nhập
-              </button>
+              >{translate("Đăng nhập")}</button>
             </div>
           </Form>
         );
@@ -233,7 +233,7 @@ const FormSubmit = ({ onSubmit }) => {
   );
 };
 
-export default class Report extends React.Component {
+class Report extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -242,7 +242,7 @@ export default class Report extends React.Component {
   componentDidMount() {}
 
   onSubmit = (values, { resetForm, setFieldError }) => {
-    f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.preloader(translate("Đang thực hiện ..."));
 
     let Domain =
       "https://" +
@@ -262,7 +262,7 @@ export default class Report extends React.Component {
               )
               .then((rs) => {
                 if (rs?.data?.error) {
-                  toast.error("Tài khoản hoặc mật khẩu không hợp lệ.");
+                  toast.error(translate("Tài khoản hoặc mật khẩu không hợp lệ."));
                   f7.dialog.close();
                 } else {
                   // Set New Brands
@@ -286,6 +286,7 @@ export default class Report extends React.Component {
                   }
 
                   window.GlobalConfig = data;
+                  window.dispatchEvent(new Event("app:config-ready"));
 
                   window.SERVER = Domain;
 
@@ -351,7 +352,7 @@ export default class Report extends React.Component {
       })
       .catch(() => {
         f7.dialog.close();
-        setFieldError("Domain", "Tên miền không hợp lệ.");
+        setFieldError("Domain", translate("Tên miền không hợp lệ."));
       });
   };
 
@@ -399,9 +400,7 @@ export default class Report extends React.Component {
               style={{
                 fontSize: "16px",
               }}
-            >
-              Đăng nhập
-            </div>
+            >{translate("Đăng nhập")}</div>
             <div
               style={{
                 width: "48px",
@@ -414,3 +413,4 @@ export default class Report extends React.Component {
     );
   }
 }
+export default withLanguage(Report);

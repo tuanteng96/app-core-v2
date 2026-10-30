@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translateMessage, translate } from "../../../i18n";
 import React, { useState } from "react";
 import PickerVerify from "./PickerVerify";
 import { Form, Formik } from "formik";
@@ -8,21 +10,21 @@ import { useMutation } from "react-query";
 import { toast } from "react-toastify";
 
 const forgotSchema = Yup.object().shape({
-  phone: Yup.string().required("Vui lòng nhập Số điện thoại hoặc Email."),
+  phone: Yup.string().required(() => translate("Vui lòng nhập Số điện thoại hoặc Email.")),
 });
 
 const convertError = (error) => {
   if (error === "EMAIL_WRONG") {
-    return "Email hoặc số điện thoại không hợp lệ.";
+    return translate("Email hoặc số điện thoại không hợp lệ.");
   }
   if (error === "EMAIL_NOT_REG") {
-    return "Email hoặc số điện thoại chưa đăng ký.";
+    return translate("Email hoặc số điện thoại chưa đăng ký.");
   }
   if (error === "FORGET_METHOD_OVER_SECTION") {
-    return "Vượt quá số lượng đổi mật khẩu trong ngày.";
+    return translate("Vượt quá số lượng đổi mật khẩu trong ngày.");
   }
   if (error === "PHONE_NOT_REG") {
-    return "Số điện thoại chưa được đăng ký.";
+    return translate("Số điện thoại chưa được đăng ký.");
   }
   return error;
 };
@@ -74,7 +76,7 @@ function FormForgotSMS({ f7, f7router }) {
         },
       });
     } else {
-      f7.dialog.preloader("Đang gửi OTP ...");
+      f7.dialog.preloader(translate("Đang gửi OTP ..."));
       existPhoneMutation.mutate(
         { phone: values.phone },
         {
@@ -83,7 +85,7 @@ function FormForgotSMS({ f7, f7router }) {
               let CrMember = rs.find((item) => item.suffix === values.phone);
               if (!CrMember) {
                 f7.dialog.close();
-                setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+                setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
                 return;
               }
               const MemberID = CrMember?.id;
@@ -133,7 +135,7 @@ function FormForgotSMS({ f7, f7router }) {
               });
             } else {
               f7.dialog.close();
-              setFieldError("phone", "Số điện thoại chưa được đăng ký.");
+              setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
             }
           },
         },
@@ -179,7 +181,7 @@ function FormForgotSMS({ f7, f7router }) {
                           "is-invalid solid-invalid",
                       )}
                       value={values.phone}
-                      placeholder="Số điện thoại hoặc Email"
+                      placeholder={translate("Số điện thoại hoặc Email")}
                       onChange={handleChange}
                       onBlur={handleChange}
                     />
@@ -196,7 +198,7 @@ function FormForgotSMS({ f7, f7router }) {
                   </div>
                   {errors.phone && touched.phone && (
                     <div className="text-danger font-size-min mt-3px text-left">
-                      {errors.phone}
+                      {translateMessage(errors.phone)}
                     </div>
                   )}
                 </div>
@@ -208,7 +210,7 @@ function FormForgotSMS({ f7, f7router }) {
                       forgetMutation.isLoading && "loading",
                     )}
                   >
-                    <span>Nhận mã</span>
+                    <span>{translate("Nhận mã")}</span>
                   </button>
                 </div>
               </Form>
@@ -220,4 +222,4 @@ function FormForgotSMS({ f7, f7router }) {
   );
 }
 
-export default FormForgotSMS;
+export default withLanguage(FormForgotSMS);

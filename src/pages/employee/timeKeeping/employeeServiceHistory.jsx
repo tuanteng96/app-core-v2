@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Col,
@@ -17,7 +19,7 @@ import History from "../components/EmployeeHistory/Home";
 import Products from "../components/EmployeeHistory/Products/Products";
 import TheRest from "../components/EmployeeHistory/TheRest";
 
-export default class employeeServiceHistory extends React.Component {
+class employeeServiceHistory extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -64,7 +66,7 @@ export default class employeeServiceHistory extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Lịch sử khách hàng</span>
+              <span className="title">{translate("Lịch sử khách hàng")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -76,23 +78,17 @@ export default class employeeServiceHistory extends React.Component {
                 noLinkClass
                 tabLinkActive={tabActive === "DV"}
                 onClick={() => this.setState({ tabActive: "DV" })}
-              >
-                Lịch sử dịch vụ
-              </Link>
+              >{translate("Lịch sử dịch vụ")}</Link>
               <Link
                 noLinkClass
                 tabLinkActive={tabActive === "SPDM"}
                 onClick={() => this.setState({ tabActive: "SPDM" })}
-              >
-                SP / DV đã mua
-              </Link>
+              >{translate("SP / DV đã mua")}</Link>
               <Link
                 noLinkClass
                 tabLinkActive={tabActive === "BC"}
                 onClick={() => this.setState({ tabActive: "BC" })}
-              >
-                Buổi còn
-              </Link>
+              >{translate("Buổi còn")}</Link>
             </div>
           </Subnavbar>
         </Navbar>
@@ -136,3 +132,4 @@ export default class employeeServiceHistory extends React.Component {
     );
   }
 }
+export default withLanguage(employeeServiceHistory);

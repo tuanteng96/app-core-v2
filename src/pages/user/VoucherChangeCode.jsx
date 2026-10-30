@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Fragment } from "react";
 import {
   Page,
@@ -28,13 +30,11 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import { toast } from "react-toastify";
 
 import moment from "moment";
-import "moment/locale/vi";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import PickerAlertCode from "../../components/Picker/PickerAlertCode";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.pickerAlertCodeRef = React.createRef();
@@ -48,7 +48,7 @@ export default class extends React.Component {
   componentDidMount() {}
 
   onRecheck = () => {
-    f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.preloader(translate("Đang thực hiện ..."));
     UserService.recheckVoucher(this.state.code).then((rs) => {
       let isExpired = false;
 
@@ -66,7 +66,7 @@ export default class extends React.Component {
           Number(rs?.data?.voucher?.MemberID) === getUser()?.ID
         ) {
           f7.dialog.close();
-          toast.error("Mã quà tặng không hợp lệ.");
+          toast.error(translate("Mã quà tặng không hợp lệ."));
           return;
         }
         UserService.getVoucherReCheck({
@@ -85,7 +85,7 @@ export default class extends React.Component {
         });
       } else {
         f7.dialog.close();
-        toast.error("Mã không hợp lệ hoặc đã hết hạn.");
+        toast.error(translate("Mã không hợp lệ hoặc đã hết hạn."));
       }
     });
   };
@@ -103,7 +103,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Đổi mã quà tặng</span>
+              <span className="title">{translate("Đổi mã quà tặng")}</span>
             </div>
           </div>
         </Navbar>
@@ -189,9 +189,7 @@ export default class extends React.Component {
                   textTransform: "uppercase",
                   margin: "0 0 0.5rem 0",
                 }}
-              >
-                KÍCH HOẠT KHO BÁU QUÀ TẶNG
-              </h2>
+              >{translate("KÍCH HOẠT KHO BÁU QUÀ TẶNG")}</h2>
 
               <p
                 style={{
@@ -202,9 +200,7 @@ export default class extends React.Component {
                   fontWeight: 500,
                   margin: 0,
                 }}
-              >
-                Nhập mã giới thiệu của bạn ngay để rinh ngay quà khủng!
-              </p>
+              >{translate("Nhập mã giới thiệu của bạn ngay để rinh ngay quà khủng!")}</p>
             </div>
 
             {}
@@ -224,9 +220,7 @@ export default class extends React.Component {
                   letterSpacing: "0.05em",
                   textTransform: "uppercase",
                 }}
-              >
-                GIFTCODE
-              </div>
+              >{translate("Mã quà tặng")}</div>
 
               <div
                 style={{
@@ -263,7 +257,7 @@ export default class extends React.Component {
                   }}
                   type="text"
                   className="custom-input"
-                  placeholder="VUI LÒNG NHẬP MÃ VÀO ĐÂY..."
+                  placeholder={translate("VUI LÒNG NHẬP MÃ VÀO ĐÂY...")}
                   style={{
                     width: "100%",
                     backgroundColor: "transparent",
@@ -307,7 +301,7 @@ export default class extends React.Component {
               onClick={this.onRecheck}
             >
               <span style={{ fontSize: "11px" }}>✨</span>
-              <span>KHÁM PHÁ QUÀ TẶNG</span>
+              <span>{translate("KHÁM PHÁ QUÀ TẶNG")}</span>
               <span style={{ fontSize: "11px" }}>✨</span>
             </button>
           </div>
@@ -319,4 +313,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

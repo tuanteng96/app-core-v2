@@ -1,8 +1,10 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { createRef } from "react";
 import { Page, Link, Navbar } from "framework7-react";
 import IframeWheel from "./components/IframeWheel";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -31,7 +33,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Vòng quay may mắn</span>
+              <span className="title">{translate("Vòng quay may mắn")}</span>
             </div>
           </div>
         </Navbar>
@@ -46,4 +48,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

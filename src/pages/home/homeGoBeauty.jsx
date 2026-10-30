@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { Suspense } from "react";
 import bgHeaderTop from "../../assets/images/bg-header-home.png";
 import { Page, Link, Toolbar, f7, Sheet, Button } from "framework7-react";
@@ -40,7 +42,7 @@ import GoBannersTop from "./components/GoBeauty/GoBannersTop";
 import GoNews from "./components/GoBeauty/GoNews";
 import GoVoucher from "./components/GoBeauty/GoVoucher";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -179,7 +181,7 @@ export default class extends React.Component {
               autoClose: 2000,
             });
           } else {
-            toast.success("Cập nhật mật khẩu mới công !", {
+            toast.success(translate("Cập nhật mật khẩu mới công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1000,
             });
@@ -203,7 +205,7 @@ export default class extends React.Component {
     if (memberInfo.acc_type === "M") {
       return memberInfo.acc_group > 0
         ? memberInfo.MemberGroups[0].Title
-        : "Thành viên";
+        : translate("Thành viên");
     }
     if (memberInfo.ID === 1) {
       return "ADMIN";
@@ -274,7 +276,7 @@ export default class extends React.Component {
               >
                 <FaMapMarkerAlt />
                 <div className="location-name">
-                  {stockName && stockName ? stockName : "Bạn đang ở ?"}
+                  {stockName && stockName ? stockName : translate("Bạn đang ở ?")}
                 </div>
                 {!window?.GlobalConfig?.APP?.khong_thay_doi_cs && (
                   <div className="down">
@@ -307,7 +309,7 @@ export default class extends React.Component {
                 overflow: "hidden",
               }}
             >
-              <div className="fw-500 mb-2px">Chào mừng trở lại,</div>
+              <div className="fw-500 mb-2px">{translate("Chào mừng trở lại,")}</div>
               <div
                 className="fw-600"
                 style={{
@@ -349,7 +351,7 @@ export default class extends React.Component {
                   </svg>
                   {this.checkMember(User)}
                 </div>
-                <div>| {User?.Present?.points || 0} điểm tích lũy</div>
+                <div>| {User?.Present?.points || 0}{translate(" điểm tích lũy")}</div>
               </div>
 
               <div
@@ -446,9 +448,7 @@ export default class extends React.Component {
                     color: "#6b7280",
                   }}
                   href="/wallet/"
-                >
-                  Số dư ví
-                </div>
+                >{translate("Số dư ví")}</div>
                 <div
                   className="mt-2px fw-600"
                   style={{
@@ -502,9 +502,7 @@ export default class extends React.Component {
                     fontSize: "10px",
                     color: "#6b7280",
                   }}
-                >
-                  Thẻ tiền
-                </div>
+                >{translate("Thẻ tiền")}</div>
                 <div
                   className="mt-2px fw-600"
                   style={{
@@ -562,9 +560,7 @@ export default class extends React.Component {
                     fontSize: "10px",
                     color: "#6b7280",
                   }}
-                >
-                  Lịch hẹn
-                </div>
+                >{translate("Lịch hẹn")}</div>
                 <div
                   className="mt-2px fw-600"
                   style={{
@@ -609,4 +605,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

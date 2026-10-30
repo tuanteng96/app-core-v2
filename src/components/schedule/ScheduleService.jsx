@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, ListItem, Toolbar } from "framework7-react";
 import { getStockIDStorage, getUser } from "../../constants/user";
@@ -108,7 +110,7 @@ function ScheduleService({
           <form onSubmit={onSumit}>
             <input
               type="text"
-              placeholder="Nhập tên dịch vụ bạn cần ?"
+              placeholder={translate("Nhập tên dịch vụ bạn cần ?")}
               value={valueS}
               onChange={(e) => handleSearch(e.target.value)}
             />
@@ -153,7 +155,7 @@ function ScheduleService({
                         onClick={() => handleService(item)}
                       >
                         <div className="item-title">
-                          {item.Title} <label className="hot">HOT</label>
+                          {item.Title} <label className="hot">{translate("Nổi bật")}</label>
                         </div>
                         <div className="font-size-xs text-muted">
                           {item.ProdItems &&
@@ -163,8 +165,8 @@ function ScheduleService({
                           <div className="item-desc item-treat">
                             <i className="las la-tag"></i>{" "}
                             {item.OsBH > 0
-                              ? "Đang có thẻ bảo hành"
-                              : "Đang có thẻ liệu trình"}
+                              ? translate("Đang có thẻ bảo hành")
+                              : translate("Đang có thẻ liệu trình")}
                           </div>
                         )}
                         {item.SaleDecs && (
@@ -176,12 +178,12 @@ function ScheduleService({
                       </div>
                     ))
                   ) : (
-                    <PageNoData text="Không tìm thấy dịch vụ" />
+                    <PageNoData text={translate("Không tìm thấy dịch vụ")} />
                   )}
                 </div>
               </InfiniteScroll>
             ) : (
-              <PageNoData text="Không tìm thấy dịch vụ" />
+              <PageNoData text={translate("Không tìm thấy dịch vụ")} />
             )}
           </>
         )}
@@ -190,4 +192,4 @@ function ScheduleService({
   );
 }
 
-export default ScheduleService;
+export default withLanguage(ScheduleService);

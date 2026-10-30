@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { useQuery } from "react-query";
 import userService from "../../../../service/user.service";
@@ -19,7 +21,7 @@ function GoTreatmentCard(props) {
   return (
     <div className="px-15px">
       <div className="d--f jc--sb mb-12px">
-        <div className="text-uppercase fw-700">Liệu trình của bạn</div>
+        <div className="text-uppercase fw-700">{translate("Liệu trình của bạn")}</div>
         <Link
           href="/cardservice/"
           className="fw-500"
@@ -27,9 +29,7 @@ function GoTreatmentCard(props) {
             color: "var(--ezs-color)",
           }}
           noLinkClass
-        >
-          Xem tất cả
-        </Link>
+        >{translate("Xem tất cả")}</Link>
       </div>
       <div
         className="d--f fd--c"
@@ -58,9 +58,7 @@ function GoTreatmentCard(props) {
                       style={{
                         color: "#f97317",
                       }}
-                    >
-                      (Bảo hành)
-                    </div>
+                    >{translate("(Bảo hành)")}</div>
                   )}
                 </div>
                 <div
@@ -70,9 +68,9 @@ function GoTreatmentCard(props) {
                   }}
                 >
                   {item?.LastDone ? (
-                    <>Lần cuối: {moment(item?.LastDone).format("DD/MM/YYYY")}</>
+                    <>{translate("Lần cuối: ")}{moment(item?.LastDone).format("DD/MM/YYYY")}</>
                   ) : (
-                    <>Chưa sử dụng</>
+                    <>{translate("Chưa sử dụng")}</>
                   )}
                 </div>
               </div>
@@ -96,8 +94,7 @@ function GoTreatmentCard(props) {
                   >
                     {item.Done}
                   </b>
-                  /{item.Total} buổi
-                </div>
+                  /{item.Total}{translate(" buổi")}</div>
                 <div
                   className="w-100 position-relative overflow-hidden"
                   style={{
@@ -124,4 +121,4 @@ function GoTreatmentCard(props) {
   );
 }
 
-export default GoTreatmentCard;
+export default withLanguage(GoTreatmentCard);

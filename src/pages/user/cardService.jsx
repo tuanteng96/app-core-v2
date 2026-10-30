@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -18,7 +20,7 @@ import PageNoData from "../../components/PageNoData";
 import SkeletonCardService from "./CardService/SkeletonCardService";
 import { arrSortDateTime } from "../../constants/format";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -222,7 +224,7 @@ export default class extends React.Component {
               )}
             </div>
             <div className="page-navbar__title">
-              <span className="title">Thẻ dịch vụ ({countSv})</span>
+              <span className="title">{translate("Thẻ dịch vụ (")}{countSv})</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -230,15 +232,9 @@ export default class extends React.Component {
           </div>
           <Subnavbar className="cardservice-tab-head">
             <div className="cardservice-title">
-              <Link noLinkClass tabLink="#cardSv" tabLinkActive>
-                Thẻ dịch vụ
-              </Link>
-              <Link noLinkClass tabLink="#insuranceSV">
-                Thẻ bảo hành
-              </Link>
-              <Link noLinkClass tabLink="#excessiveSv">
-                Hết hạn/Đã SD
-              </Link>
+              <Link noLinkClass tabLink="#cardSv" tabLinkActive>{translate("Thẻ dịch vụ")}</Link>
+              <Link noLinkClass tabLink="#insuranceSV">{translate("Thẻ bảo hành")}</Link>
+              <Link noLinkClass tabLink="#excessiveSv">{translate("Hết hạn/Đã SD")}</Link>
             </div>
           </Subnavbar>
         </Navbar>
@@ -276,7 +272,7 @@ export default class extends React.Component {
                         <ItemCardService key={index} item={item} />
                       ))
                     ) : (
-                      <PageNoData data="Không có thẻ bảo hành" />
+                      <PageNoData data={translate("Không có thẻ bảo hành")} />
                     )}
                   </React.Fragment>
                 )}
@@ -295,7 +291,7 @@ export default class extends React.Component {
                         <ItemCardService key={index} item={item} />
                       ))
                     ) : (
-                      <PageNoData data="Không có thẻ hết hạn" />
+                      <PageNoData data={translate("Không có thẻ hết hạn")} />
                     )}
                   </React.Fragment>
                 )}
@@ -310,4 +306,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

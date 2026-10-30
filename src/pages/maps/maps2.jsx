@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar, LoginScreen, f7 } from "framework7-react";
 import ReactHtmlParser from "react-html-parser";
@@ -10,7 +12,7 @@ import { OPEN_LINK } from "../../constants/prom21";
 import SelectPicker from "../../components/Selects/SelectPicker";
 import clsx from "clsx";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -212,9 +214,7 @@ export default class extends React.Component {
                     }
                   )
                 }
-              >
-                Hệ thống cơ sở
-              </span>
+              >{translate("Hệ thống cơ sở")}</span>
             </div>
             <div className="page-navbar__noti">
               <NotificationIcon />
@@ -238,19 +238,19 @@ export default class extends React.Component {
             <div className="box-filter">
               <div>
                 <SelectPicker
-                  placeholder="Tỉnh / TP"
+                  placeholder={translate("Tỉnh / TP")}
                   value={ActiveProvinces}
                   options={Provinces || []}
-                  label="Chọn Tỉnh / Thành phố"
+                  label={translate("Chọn Tỉnh / Thành phố")}
                   onChange={(val) => this.setState({ ActiveProvinces: val })}
                 />
               </div>
               <div>
                 <SelectPicker
-                  placeholder="Quận / Huyện"
+                  placeholder={translate("Quận / Huyện")}
                   value={ActiveDistricts}
                   options={ActiveProvinces?.Districts || []}
-                  label="Chọn Tỉnh / Thành phố"
+                  label={translate("Chọn Tỉnh / Thành phố")}
                   onChange={(val) => this.setState({ ActiveDistricts: val })}
                   disabled={!ActiveProvinces}
                 />
@@ -277,20 +277,20 @@ export default class extends React.Component {
                   key={index}
                   onClick={() => {
                     this.setState({ isOpen: true, MapsOpen: item });
-                    f7.dialog.preloader("Đang tải...");
+                    f7.dialog.preloader(translate("Đang tải..."));
                   }}
                 >
                   <div className="_title">{item.Title}</div>
                   <div className="_address">
                     <i className="las la-map-marked-alt"></i>
                     <div className="_address-value">
-                      {ReactHtmlParser(item.Desc || "Đang cập nhập")}
+                      {ReactHtmlParser(item.Desc || translate("Đang cập nhập"))}
                     </div>
                   </div>
                   <div className="_work">
                     <div className="_phone">
                       <i className="las la-phone-volume"></i>
-                      {item.FileName || "Đang cập nhập"}
+                      {item.FileName || translate("Đang cập nhập")}
                     </div>
                     {!window.GlobalConfig?.APP?.an_chi_duong ? (
                       <>
@@ -303,9 +303,7 @@ export default class extends React.Component {
                             ).join("+")}`}
                             noLinkClass
                           >
-                            <i className="las la-blind"></i>
-                            Chỉ đường
-                          </Link>
+                            <i className="las la-blind"></i>{translate("Chỉ đường")}</Link>
                         ) : (
                           <div
                             className="_support"
@@ -314,9 +312,7 @@ export default class extends React.Component {
                               this.openMaps(item);
                             }}
                           >
-                            <i className="las la-blind"></i>
-                            Chỉ đường
-                          </div>
+                            <i className="las la-blind"></i>{translate("Chỉ đường")}</div>
                         )}
                       </>
                     ) : (
@@ -359,12 +355,12 @@ export default class extends React.Component {
               <div className="_address">
                 <i className="las la-map-marked-alt"></i>
                 <div className="_address-value">
-                  {ReactHtmlParser(MapsOpen?.Desc || "Đang cập nhập")}
+                  {ReactHtmlParser(MapsOpen?.Desc || translate("Đang cập nhập"))}
                 </div>
               </div>
               <div className="_phone">
                 <i className="las la-phone-volume"></i>
-                {MapsOpen?.FileName || "Đang cập nhập"}
+                {MapsOpen?.FileName || translate("Đang cập nhập")}
               </div>
 
               {!window.GlobalConfig?.APP?.an_chi_duong ? (
@@ -377,17 +373,13 @@ export default class extends React.Component {
                         " "
                       ).join("+")}`}
                       noLinkClass
-                    >
-                      Chỉ đường
-                    </Link>
+                    >{translate("Chỉ đường")}</Link>
                   ) : (
                     <button
                       onClick={() => this.openMaps(MapsOpen)}
                       type="button"
                       className="_btn-address"
-                    >
-                      Chỉ đường
-                    </button>
+                    >{translate("Chỉ đường")}</button>
                   )}
                 </>
               ) : (
@@ -395,9 +387,7 @@ export default class extends React.Component {
               )}
 
               {MapsOpen?.FileName && (
-                <button type="button" className="_btn-contact">
-                  Liên hệ
-                </button>
+                <button type="button" className="_btn-contact">{translate("Liên hệ")}</button>
               )}
             </div>
           </div>
@@ -408,4 +398,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   Page,
@@ -21,36 +23,34 @@ import { PopupConfirm } from "../../components/Popup/PopupConfirm";
 import BookDataService from "../../service/book.service";
 
 import moment from "moment";
-import "moment/locale/vi";
 import { SERVER_APP } from "../../constants/config";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { AiOutlineClose } from "react-icons/ai";
 
-moment.locale("vi");
 
 const dateConfig = {
   hour: {
     format: "hh",
-    caption: "Giờ",
+    get caption() { return translate("Giờ"); },
     step: 1,
   },
   minute: {
     format: "mm",
-    caption: "Phút",
+    get caption() { return translate("Phút"); },
     step: 1,
   },
   date: {
-    caption: "Ngày",
+    get caption() { return translate("Ngày"); },
     format: "D",
     step: 1,
   },
   month: {
-    caption: "Tháng",
+    get caption() { return translate("Tháng"); },
     format: "M",
     step: 1,
   },
   year: {
-    caption: "Năm",
+    get caption() { return translate("Năm"); },
     format: "YYYY",
     step: 1,
   },
@@ -60,7 +60,7 @@ const isExpected = (title) => {
   return title && title.includes("(dự kiến)");
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -182,10 +182,10 @@ export default class extends React.Component {
   };
 
   getTitleAction = (title) => {
-    if (title && title.includes("/pupup-contact/")) return "Đăng ký ngay";
+    if (title && title.includes("/pupup-contact/")) return translate("Đăng ký ngay");
     if (title && title.includes("/schedule/?SelectedId"))
-      return "Đặt lịch ngay";
-    return "Xem chi tiết";
+      return translate("Đặt lịch ngay");
+    return translate("Xem chi tiết");
   };
 
   onActionLink = (link) => {
@@ -213,7 +213,7 @@ export default class extends React.Component {
     };
     BookDataService.bookContact(p)
       .then(({ data }) => {
-        toast.success("Đăng ký chương trình ưu đãi thành công !", {
+        toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 1000,
         });
@@ -261,8 +261,8 @@ export default class extends React.Component {
 
   deleteNoti = () => {
     const Id = this.$f7route.params.id;
-    f7.dialog.confirm("Bạn có chắc chắn muốn xóa thông báo này?", () => {
-      f7.dialog.preloader("Đang xóa...");
+    f7.dialog.confirm(translate("Bạn có chắc chắn muốn xóa thông báo này?"), () => {
+      f7.dialog.preloader(translate("Đang xóa..."));
       const data = new FormData();
       data.append("ids", Id);
       userService
@@ -271,7 +271,7 @@ export default class extends React.Component {
           f7.dialog.close();
           window["getNotification"] && window["getNotification"]();
           if (response.data) {
-            toast.success(" Xóa thành công !", {
+            toast.success(translate(" Xóa thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 3000,
             });
@@ -303,9 +303,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Thông báo
-                {/* {isLoading ? "Đang tải ..." : data && data.Title} */}
+              <span className="title">{translate("Thông báo")}{/* {isLoading ? "Đang tải ..." : data && data.Title} */}
               </span>
             </div>
 
@@ -350,7 +348,7 @@ export default class extends React.Component {
               </div>
             </div>
             {isLoading ? (
-              <div className="p-15px">Đang tải ....</div>
+              <div className="p-15px">{translate("Đang tải ....")}</div>
             ) : (
               <div className="p-15px">
                 <div className="page-noti-title">{data && data.Title}</div>
@@ -393,9 +391,7 @@ export default class extends React.Component {
                             popupOpened: true,
                           })
                         }
-                      >
-                        Đặt lịch ngay
-                      </button>
+                      >{translate("Đặt lịch ngay")}</button>
                     </>
                   )}
                   <Sheet
@@ -423,12 +419,10 @@ export default class extends React.Component {
                             <div className="sheet-modal-swipe-step">
                               <div className="sheet-modal-swipe__close"></div>
                               <div className="sheet-swipe-product__content sheet-swipe-service__content">
-                                <div className="sheet-pay-head sheet-service-header">
-                                  Xác nhận đặt lịch
-                                </div>
+                                <div className="sheet-pay-head sheet-service-header">{translate("Xác nhận đặt lịch")}</div>
                                 <div className="sheet-pay-body sheet-service-body">
                                   <div className="pt-15px pl-15px pr-15px">
-                                    <div className="mb-5px">Thời gian</div>
+                                    <div className="mb-5px">{translate("Thời gian")}</div>
                                     <div
                                       style={{
                                         padding: "14px 15px",
@@ -451,8 +445,8 @@ export default class extends React.Component {
                                   </div>
                                   <DatePicker
                                     theme="ios"
-                                    cancelText="Đóng"
-                                    confirmText="Chọn"
+                                    cancelText={translate("Đóng")}
+                                    confirmText={translate("Chọn")}
                                     headerFormat="hh:mm DD/MM/YYYY"
                                     showCaption={true}
                                     dateConfig={dateConfig}
@@ -480,7 +474,7 @@ export default class extends React.Component {
                                       type="submit"
                                       // onClick={() => this.submitBooks()}
                                     >
-                                      <span>Xác nhận ngay</span>
+                                      <span>{translate("Xác nhận ngay")}</span>
                                       <div className="loading-icon">
                                         <div className="loading-icon__item item-1"></div>
                                         <div className="loading-icon__item item-2"></div>
@@ -544,4 +538,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

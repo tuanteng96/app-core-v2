@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import ShopDataService from "./../../service/shop.service";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
@@ -7,7 +9,7 @@ import NotificationIcon from "../../components/NotificationIcon";
 import { getStockIDStorage } from "../../constants/user";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -34,9 +36,9 @@ export default class extends React.Component {
   }
   getTitle = () => {
     if (this.$f7route.params.cateId === "795") {
-      return "Danh Mục Dịch Vụ";
+      return translate("Danh Mục Dịch Vụ");
     } else {
-      return "Danh Mục Sản Phẩm";
+      return translate("Danh Mục Sản Phẩm");
     }
   };
   render() {
@@ -92,4 +94,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

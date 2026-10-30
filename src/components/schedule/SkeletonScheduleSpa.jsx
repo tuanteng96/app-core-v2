@@ -1,7 +1,9 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import { Col } from "framework7-react";
 import React from "react";
 import Skeleton from "react-loading-skeleton";
-export default class SkeletonScheduleSpa extends React.Component {
+class SkeletonScheduleSpa extends React.Component {
   constructor() {
     super();
     this.state = {};
@@ -19,8 +21,7 @@ export default class SkeletonScheduleSpa extends React.Component {
                   <Skeleton count={1} />
                 </div>
                 <div className="item-desc">
-                  <Skeleton width={15} /> buổi liệu trình
-                </div>
+                  <Skeleton width={15} />{translate(" buổi liệu trình")}</div>
                 <i className="las la-check-circle"></i>
               </div>
             );
@@ -29,3 +30,4 @@ export default class SkeletonScheduleSpa extends React.Component {
     );
   }
 }
+export default withLanguage(SkeletonScheduleSpa);

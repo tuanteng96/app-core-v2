@@ -1,12 +1,12 @@
+import { withLanguage } from "../../../../../i18n/react";
+import { translate } from "../../../../../i18n";
 import React, { forwardRef, Fragment, useEffect, useImperativeHandle, useState } from "react";
 import UserService from "../../../../../service/user.service";
 
-import "moment/locale/vi";
 import moment from "moment";
 import { groupbyDDHHMM } from "../../../../../constants/format";
 import PageNoData from "../../../../../components/PageNoData";
 import LoadingChart from "../../../../../components/Loading/LoadingChart";
-moment.locale("vi");
 
 const History = forwardRef(({ MemberID }, ref) => {
   const [ListData, setListData] = useState([]);
@@ -51,8 +51,7 @@ const History = forwardRef(({ MemberID }, ref) => {
             <div className="list-em-history">
               {ListData.map((item, index) => (
                 <div className="item" key={index}>
-                  <div className="text-uppercase fw-600">
-                    Ngày {moment(item.dayFull).format("ll")}
+                  <div className="text-uppercase fw-600">{translate("Ngày ")}{moment(item.dayFull).format("ll")}
                   </div>
                   <div className="item-lst">
                     {item.items.map((sub, idx) => (
@@ -66,8 +65,7 @@ const History = forwardRef(({ MemberID }, ref) => {
                           {sub.ProdTitle} ({sub?.ProdService2 || sub.Title})
                         </div>
                         <div className="staff fw-500">
-                          <i className="las la-user-circle pr-5px"></i>
-                          Thực hiện :{" "}
+                          <i className="las la-user-circle pr-5px"></i>{translate("Thực hiện :")}{" "}
                           {sub.Staffs &&
                             sub.Staffs.map((staff) => staff.FullName).join(
                               ", "
@@ -89,4 +87,4 @@ const History = forwardRef(({ MemberID }, ref) => {
   );
 });
 
-export default History;
+export default withLanguage(History);

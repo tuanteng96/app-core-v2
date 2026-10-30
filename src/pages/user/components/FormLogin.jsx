@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translateMessage, translate } from "../../../i18n";
 import React, { useState } from "react";
 import { Form, Formik } from "formik";
 import * as Yup from "yup";
@@ -28,9 +30,9 @@ import { emitCartRefetch } from "../../../contexts/CartContext";
 
 const loginSchema = Yup.object().shape({
   username: Yup.string()
-    .min(4, "Tài khoản phải có ít nhất 4 kí tự.")
-    .required("Vui lòng nhập tài khoản hoặc số điện thoại."),
-  password: Yup.string().required("Vui lòng nhập mật khẩu."),
+    .min(4, () => translate("Tài khoản phải có ít nhất 4 kí tự."))
+    .required(() => translate("Vui lòng nhập tài khoản hoặc số điện thoại.")),
+  password: Yup.string().required(() => translate("Vui lòng nhập mật khẩu.")),
 });
 
 function FormLogin({ f7, f7router }) {
@@ -64,14 +66,14 @@ function FormLogin({ f7, f7router }) {
                 if (data.error === "Thiết bị chưa được cấp phép") {
                   f7.preloader.hide();
                   f7.dialog.alert(
-                    "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                    translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                   );
                 } else {
                   setErrors({
                     username:
                       data?.Status === -1
-                        ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                        : "Tài khoản & mật khẩu không chính xác.",
+                        ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                        : translate("Tài khoản & mật khẩu không chính xác."),
                   });
                   delete_cookie("PWD");
                   setFieldValue("password", "", false);
@@ -84,7 +86,7 @@ function FormLogin({ f7, f7router }) {
                   data?.acc_type === "U"
                 ) {
                   setErrors({
-                    username: "Đăng nhập lỗi.",
+                    username: translate("Đăng nhập lỗi."),
                   });
                   delete_cookie("PWD");
                   setFieldValue("password", "", false);
@@ -147,7 +149,7 @@ function FormLogin({ f7, f7router }) {
 
   const onLoginQR = () => {
     OPEN_QRCODE().then((value) => {
-      f7.dialog.preloader(`Đang xử lý ...`);
+      f7.dialog.preloader(translate("Đang xử lý ..."));
 
       let QRValue = value?.data || "";
       let QRSplit = QRValue.split('"');
@@ -169,13 +171,13 @@ function FormLogin({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.dialog.close();
                     f7.dialog.alert(
-                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                      translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
                     );
                   } else {
                     toast.error(
                       data?.Status === -1
-                        ? "Tài khoản của bạn đã bị vô hiệu hoá."
-                        : "Mã QR Code không hợp lệ hoặc đã hết hạn.",
+                        ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
+                        : translate("Mã QR Code không hợp lệ hoặc đã hết hạn."),
                       {
                         position: toast.POSITION.TOP_LEFT,
                         autoClose: 3000,
@@ -261,7 +263,7 @@ function FormLogin({ f7, f7router }) {
 
         return (
           <Form>
-            <div className="title">Đăng nhập tài khoản</div>
+            <div className="title">{translate("Đăng nhập tài khoản")}</div>
             <div className="page-login__form-item">
               <div className="position-relative">
                 <input
@@ -275,7 +277,7 @@ function FormLogin({ f7, f7router }) {
                   value={values.username}
                   name="username"
                   autoComplete="off"
-                  placeholder="Tên tài khoản hoặc Số điện thoại"
+                  placeholder={translate("Tên tài khoản hoặc Số điện thoại")}
                   onChange={handleChange}
                   onBlur={handleBlur}
                 />
@@ -294,7 +296,7 @@ function FormLogin({ f7, f7router }) {
               </div>
               {errors.username && touched.username && (
                 <div className="text-danger font-size-min mt-3px">
-                  {errors.username}
+                  {translateMessage(errors.username)}
                 </div>
               )}
             </div>
@@ -313,7 +315,7 @@ function FormLogin({ f7, f7router }) {
                   autoComplete="off"
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Mật khẩu"
+                  placeholder={translate("Mật khẩu")}
                 />
                 {values.password && (
                   <div
@@ -329,7 +331,7 @@ function FormLogin({ f7, f7router }) {
               </div>
               {errors.password && touched.password && (
                 <div className="text-danger font-size-min mt-3px">
-                  {errors.password}
+                  {translateMessage(errors.password)}
                 </div>
               )}
             </div>
@@ -341,7 +343,7 @@ function FormLogin({ f7, f7router }) {
                   loginMutation.isLoading && "loading",
                 )}
               >
-                <span>Đăng nhập</span>
+                <span>{translate("Đăng nhập")}</span>
               </button>
               {!window?.GlobalConfig?.APP?.OnlyStaff && (
                 <>
@@ -370,15 +372,15 @@ function FormLogin({ f7, f7router }) {
                   {!window?.GlobalConfig?.APP?.OnlyStaff && (
                     <div>
                       {window?.GlobalConfig?.APP?.ForgotSMS ? (
-                        <Link href="/forgot-sms/">Quên mật khẩu?</Link>
+                        <Link href="/forgot-sms/">{translate("Quên mật khẩu?")}</Link>
                       ) : (
-                        <Link href="/forgot/">Quên mật khẩu?</Link>
+                        <Link href="/forgot/">{translate("Quên mật khẩu?")}</Link>
                       )}
                     </div>
                   )}
                   {window?.GlobalConfig?.SMSOTP && (
                     <div>
-                      <Link href="/login-otp/">Đăng nhập bằng OTP</Link>
+                      <Link href="/login-otp/">{translate("Đăng nhập bằng OTP")}</Link>
                     </div>
                   )}
                 </div>
@@ -391,4 +393,4 @@ function FormLogin({ f7, f7router }) {
   );
 }
 
-export default FormLogin;
+export default withLanguage(FormLogin);

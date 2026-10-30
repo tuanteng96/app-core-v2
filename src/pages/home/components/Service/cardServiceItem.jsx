@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import { PopupConfirm } from "../PopupConfirm";
@@ -7,7 +9,7 @@ import { toast } from "react-toastify";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 import { Animated } from "react-animated-css";
 
-export default class CardServiceItem extends React.Component {
+class CardServiceItem extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -42,7 +44,7 @@ export default class CardServiceItem extends React.Component {
       };
       BookDataService.bookContact(p)
         .then(({ data }) => {
-          toast.success("Đăng ký chương trình ưu đãi thành công !", {
+          toast.success(translate("Đăng ký chương trình ưu đãi thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -99,3 +101,4 @@ export default class CardServiceItem extends React.Component {
     );
   }
 }
+export default withLanguage(CardServiceItem);

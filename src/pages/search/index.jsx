@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import { Link, Page, Preloader, Toolbar } from "framework7-react";
 import React from "react";
 import ToolBarBottom from "../../components/ToolBarBottom";
@@ -14,7 +16,7 @@ import { checkImageProduct } from "../../constants/format";
 import ShopDataService from "../../service/shop.service";
 import { debounce } from "lodash-es";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -171,7 +173,7 @@ export default class extends React.Component {
               <form onSubmit={this.handleSubmit}>
                 <input
                   type="search"
-                  placeholder="Bạn muốn tìm ?"
+                  placeholder={translate("Bạn muốn tìm ?")}
                   ref={(input) => {
                     this.nameInput = input;
                   }}
@@ -193,9 +195,9 @@ export default class extends React.Component {
           {!isSearch && (
             <div className="page-search__content">
               <div className="history">
-                <div className="history-title">Tìm kiếm gần đây</div>
+                <div className="history-title">{translate("Tìm kiếm gần đây")}</div>
                 {!getKeySearchs || getKeySearchs.length === 0 ? (
-                  <div className="no-history">Gần đây bạn chưa tìm gì.</div>
+                  <div className="no-history">{translate("Gần đây bạn chưa tìm gì.")}</div>
                 ) : (
                   ""
                 )}
@@ -255,7 +257,7 @@ export default class extends React.Component {
             <>
               <div className="page-search__content">
                 {arrSearch && arrSearch.length === 0 ? (
-                  <div className="s-empty">Không tìm thấy.</div>
+                  <div className="s-empty">{translate("Không tìm thấy.")}</div>
                 ) : (
                   <div className="search-list">
                     <ul>
@@ -289,4 +291,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

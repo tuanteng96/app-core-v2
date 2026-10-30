@@ -1,3 +1,5 @@
+import { withLanguage } from "../i18n/react";
+import { translate } from "../i18n";
 import { Sheet } from "framework7-react";
 import React, { useEffect, useState } from "react";
 import IconBlackClose from "../assets/images/close-black.png";
@@ -11,7 +13,7 @@ import { AnimatePresence, motion } from "framer-motion";
 let ItemsIpad = [
   {
     value: 1,
-    desc: "Rất không hài lòng",
+    get desc() { return translate("Rất không hài lòng"); },
     feedbacks: [
       "Thất vọng về thái độ phục vụ của nhân viên",
       "Chất lượng dịch vụ kém",
@@ -23,7 +25,7 @@ let ItemsIpad = [
   },
   {
     value: 2,
-    desc: "Chưa được tốt",
+    get desc() { return translate("Chưa được tốt"); },
     feedbacks: [
       "Thất vọng về thái độ phục vụ của nhân viên",
       "Chất lượng dịch vụ kém",
@@ -35,7 +37,7 @@ let ItemsIpad = [
   },
   {
     value: 3,
-    desc: "Bình thường",
+    get desc() { return translate("Bình thường"); },
     feedbacks: [
       "Thái độ phục vụ của nhân viên không thân thiện",
       "Chất lượng dịch vụ ở mức trung bình",
@@ -47,7 +49,7 @@ let ItemsIpad = [
   },
   {
     value: 4,
-    desc: "Gần như hoàn hảo",
+    get desc() { return translate("Gần như hoàn hảo"); },
     feedbacks: [
       "Nhân viên phục vụ thân thiện",
       "Trang thiết bị hiện đại",
@@ -59,7 +61,7 @@ let ItemsIpad = [
   },
   {
     value: 5,
-    desc: "Hoàn hảo",
+    get desc() { return translate("Hoàn hảo"); },
     feedbacks: [
       "Thái độ nhân viên rất tốt",
       "Rất hài lòng về chất lượng dịch vụ",
@@ -121,11 +123,11 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
   };
 
   const postReviews = () => {
-    f7.dialog.preloader("Đang thực hiện ...");
+    f7.dialog.preloader(translate("Đang thực hiện ..."));
     const member = getUser();
     const memberid = member.ID;
     let success = () =>
-      toast.success("Đánh giá dịch vụ thành công !", {
+      toast.success(translate("Đánh giá dịch vụ thành công !"), {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 1000,
       });
@@ -156,7 +158,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
             close();
           });
         } else {
-          toast.error("Xảy ra lỗi", {
+          toast.error(translate("Xảy ra lỗi"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -213,11 +215,9 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                   <div className="sheet-reviews-service__box">
                     <div className="top">
                       <div className="close" onClick={close}>
-                        <img src={IconBlackClose} alt="Đóng" />
+                        <img src={IconBlackClose} alt={translate("Đóng")} />
                       </div>
-                      <div className="title">
-                        Đánh giá dịch vụ (
-                        {item &&
+                      <div className="title">{translate("Đánh giá dịch vụ (")}{item &&
                           moment(item?.os?.BookDate).format("DD/MM/YYYY")}
                         )
                       </div>
@@ -231,8 +231,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                     >
                       {item && visible && (
                         <div className="content-box">
-                          <div className="content-box__user text-center px-15px">
-                            Dịch vụ {item?.prod?.Title}
+                          <div className="content-box__user text-center px-15px">{translate("Dịch vụ ")}{item?.prod?.Title}
                           </div>
                           <div className="feedback">
                             <div className="rating">
@@ -630,7 +629,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                                         onChange={handleCheck}
                                       />
                                       <label htmlFor={`fb-${index}`}>
-                                        <span>{item}</span>
+                                        <span>{translate(item)}</span>
                                       </label>
                                     </div>
                                   </div>
@@ -644,7 +643,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                                 value={RateNote}
                                 name="RateNote"
                                 onChange={(e) => setRateNote(e.target.value)}
-                                placeholder="Chia sẻ đánh giá của bạn. Đánh giá của bạn sẽ được giữ dưới chế độ ẩn danh."
+                                placeholder={translate("Chia sẻ đánh giá của bạn. Đánh giá của bạn sẽ được giữ dưới chế độ ẩn danh.")}
                                 rows="2"
                               ></textarea>
                             </div>
@@ -657,9 +656,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                         type="button"
                         className="btn-reviews"
                         onClick={postReviews}
-                      >
-                        Gửi đánh giá
-                      </button>
+                      >{translate("Gửi đánh giá")}</button>
                     </div>
                   </div>
                 </div>
@@ -1056,7 +1053,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                               onChange={handleCheck}
                             />
                             <label htmlFor={`fb-${index}`}>
-                              <span>{item}</span>
+                              <span>{translate(item)}</span>
                             </label>
                           </div>
                         </div>
@@ -1089,4 +1086,4 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
   );
 }
 
-export default PickerModalReviews;
+export default withLanguage(PickerModalReviews);

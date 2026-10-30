@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -144,7 +146,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                       "Khung " +
                         moment(Items[0].RoundCreateDate).format("HH") +
                         "h" +
-                        " ngày " +
+                        translate(" ngày ") +
                         moment(Items[0].RoundCreateDate).format("DD/MM/YYYY")}
                     <div
                       style={iconContainerRight}
@@ -182,7 +184,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                       }}
                     >
                       <div className="text-center">
-                        <div>Số lần</div>
+                        <div>{translate("Số lần")}</div>
                         <div
                           className="fw-600 pt-2px"
                           style={{
@@ -191,10 +193,10 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                         >
                           {sub.count}
                         </div>
-                        <div className="text-muted">lần</div>
+                        <div className="text-muted">{translate("lần")}</div>
                       </div>
                       <div className="text-center">
-                        <div>Tổng</div>
+                        <div>{translate("Tổng")}</div>
                         <div
                           className="fw-600 pt-2px"
                           style={{
@@ -206,7 +208,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                         <div className="text-muted">ml</div>
                       </div>
                       <div className="text-center">
-                        <div>Trung bình</div>
+                        <div>{translate("Trung bình")}</div>
                         <div
                           className="fw-600 pt-2px"
                           style={{
@@ -215,7 +217,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                         >
                           {sub.avg}
                         </div>
-                        <div className="text-muted">ml/lần</div>
+                        <div className="text-muted">{translate("ml/lần")}</div>
                       </div>
                     </div>
                     <div className="mt-15px position-relative">
@@ -227,7 +229,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                                 key={idx}
                                 item={time}
                                 onClose={async () => {
-                                  f7.dialog.preloader("Đang tải mới...");
+                                  f7.dialog.preloader(translate("Đang tải mới..."));
                                   await refetch();
                                   f7.dialog.close();
                                 }}
@@ -273,14 +275,12 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                                     <div style={chipGroup}>
                                       <span
                                         style={chip("rgb(173,216,230)", "#000")}
-                                      >
-                                        Bú bình{" "}
+                                      >{translate("Bú bình")}{" "}
                                         {time?.ParseData3?.LeftChest || 0} ml
                                       </span>
                                       <span
                                         style={chip("rgb(255,183,197)", "#000")}
-                                      >
-                                        Bú mẹ{" "}
+                                      >{translate("Bú mẹ")}{" "}
                                         {time?.ParseData3?.RightChest || 0} ml
                                       </span>
                                     </div>
@@ -303,7 +303,7 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                                 key={idx}
                                 item={time}
                                 onClose={async () => {
-                                  f7.dialog.preloader("Đang tải mới...");
+                                  f7.dialog.preloader(translate("Đang tải mới..."));
                                   await refetch();
                                   f7.dialog.close();
                                 }}
@@ -346,12 +346,10 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
                                       </span>
                                     </div>
                                     <div style={chipGroup}>
-                                      <span style={chip("#e8f5e9", "#388e3c")}>
-                                        Trái {time?.ParseData2?.RightChest || 0}{" "}
+                                      <span style={chip("#e8f5e9", "#388e3c")}>{translate("Trái ")}{time?.ParseData2?.RightChest || 0}{" "}
                                         ml
                                       </span>
-                                      <span style={chip("#ffebee", "#d32f2f")}>
-                                        Phải {time?.ParseData2?.LeftChest || 0}{" "}
+                                      <span style={chip("#ffebee", "#d32f2f")}>{translate("Phải ")}{time?.ParseData2?.LeftChest || 0}{" "}
                                         ml
                                       </span>
                                     </div>
@@ -388,4 +386,4 @@ function PickerViewList({ children, refetch, Items, sub, isSuckMilk = false }) {
   );
 }
 
-export default PickerViewList;
+export default withLanguage(PickerViewList);

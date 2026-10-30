@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useRef } from 'react'
 import AsyncSelect from 'react-select/async'
 import moreApi from "../../service/more.service";
@@ -29,14 +31,14 @@ function AsyncSelectSource({ value, onChange, ...props }) {
   }
 
   return (
-    <AsyncSelect
+    <AsyncSelect noOptionsMessage={() => translate("Không có dữ liệu")} loadingMessage={() => translate("Đang tải...")}
       {...props}
       className="select-control"
       classNamePrefix="select"
       cacheOptions
       loadOptions={(inputValue, callback) => getAllSource(inputValue, callback)}
       defaultOptions
-      placeholder="Chọn nguồn khách hàng"
+      placeholder={translate("Chọn nguồn khách hàng")}
       value={value}
       onChange={onChange}
       isClearable={true}
@@ -44,4 +46,4 @@ function AsyncSelectSource({ value, onChange, ...props }) {
   );
 }
 
-export default AsyncSelectSource
+export default withLanguage(AsyncSelectSource);

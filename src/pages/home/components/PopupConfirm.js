@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 
 import React, { useState, useEffect } from "react";
 import { Form, Formik } from "formik";
@@ -8,7 +10,7 @@ import { getUser } from "../../../constants/user";
 import { SERVER_APP } from "../../../constants/config";
 import { fixedContentDomain } from "../../../constants/helpers";
 
-const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
+const PopupConfirm = withLanguage(({ show, onSubmit, onHide, initialValue, btnLoading }) => {
   const [initialValues, setInitialValues] = useState({
     Fullname: "",
     Phone: "",
@@ -25,8 +27,8 @@ const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
   }, [initialValue]);
 
   const sendSchema = Yup.object().shape({
-    Fullname: Yup.string().required("Vui lòng nhập."),
-    Phone: Yup.string().required("Vui lòng nhập."),
+    Fullname: Yup.string().required(() => translate("Vui lòng nhập.")),
+    Phone: Yup.string().required(() => translate("Vui lòng nhập.")),
   });
 
   return (
@@ -65,7 +67,7 @@ const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
                           : ""
                       }`}
                       type="text"
-                      placeholder="Họ và tên"
+                      placeholder={translate("Họ và tên")}
                       name="Fullname"
                       value={values.Fullname}
                       onChange={handleChange}
@@ -79,7 +81,7 @@ const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
                       }`}
                       value={values.Phone}
                       thousandSeparator={false}
-                      placeholder="Số điện thoại"
+                      placeholder={translate("Số điện thoại")}
                       onValueChange={(val) => {
                         setFieldValue(
                           "Phone",
@@ -92,12 +94,10 @@ const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
                 )}
               </div>
               <div className="dialog-buttons">
-                <div className="dialog-button" onClick={onHide}>
-                  Đóng
-                </div>
+                <div className="dialog-button" onClick={onHide}>{translate("Đóng")}</div>
                 <div className="dialog-button dialog-button-bold">
                   <button type="submit" disabled={btnLoading}>
-                    {btnLoading ? "Đang gửi ..." : "Quan tâm"}
+                    {btnLoading ? translate("Đang gửi ...") : translate("Quan tâm")}
                   </button>
                 </div>
               </div>
@@ -107,6 +107,6 @@ const PopupConfirm = ({ show, onSubmit, onHide, initialValue, btnLoading }) => {
       }}
     </Formik>
   );
-};
+});
 
 export { PopupConfirm };

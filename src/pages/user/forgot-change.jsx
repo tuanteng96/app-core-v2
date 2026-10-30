@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Link, Page } from "framework7-react";
 import userService from "../../service/user.service";
@@ -5,7 +7,7 @@ import { toast } from "react-toastify";
 import { FormForgotChange } from "./components";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -33,7 +35,7 @@ export default class extends React.Component {
       this.state.new_password === "" ||
       this.state.re_newpassword === ""
     ) {
-      toast.error("Vui lòng nhập đầy đủ thông tin !", {
+      toast.error(translate("Vui lòng nhập đầy đủ thông tin !"), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 3000,
       });
@@ -51,7 +53,7 @@ export default class extends React.Component {
           this.submitDataReset(true);
         })
         .catch((error) => {
-          toast.error("Mã OTP không chính xác. Vui lòng kiểm tra lại.", {
+          toast.error(translate("Mã OTP không chính xác. Vui lòng kiểm tra lại."), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 3000,
           });
@@ -84,10 +86,10 @@ export default class extends React.Component {
         if (data.error) {
           let TextErr = data.error;
           if (data.error === "SECURE_WRONG") {
-            TextErr = "Mã xác thực đã hết hạn hoặc không hợp lệ.";
+            TextErr = translate("Mã xác thực đã hết hạn hoặc không hợp lệ.");
           }
           if (data.error === "RE_NEWPASSWORD_WRONG") {
-            TextErr = "Mật khẩu không trùng khớp.";
+            TextErr = translate("Mật khẩu không trùng khớp.");
           }
           toast.error(TextErr, {
             position: toast.POSITION.TOP_LEFT,
@@ -101,7 +103,7 @@ export default class extends React.Component {
         this.setState({
           loading: false,
         });
-        toast.success("Thay đổi mật khẩu thành công !", {
+        toast.success(translate("Thay đổi mật khẩu thành công !"), {
           position: toast.POSITION.TOP_LEFT,
           autoClose: 3000,
         });
@@ -121,11 +123,8 @@ export default class extends React.Component {
             </Link>
           </div>
           <div className="page-forgot__content text-center">
-            <h4>Thay đổi mật khẩu</h4>
-            <div className="desc">
-              Bạn vui lòng truy cập Email hoặc OTP qua số điện thoại để lấy mã
-              xác thực.
-            </div>
+            <h4>{translate("Thay đổi mật khẩu")}</h4>
+            <div className="desc">{translate("Bạn vui lòng truy cập Email hoặc OTP qua số điện thoại để lấy mã xác thực.")}</div>
             <img
               className="logo-reg"
               src={toAbsoluteUrl(`/app2021/images/forgot-password.png`)}
@@ -140,4 +139,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

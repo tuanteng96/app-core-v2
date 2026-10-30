@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate, clearSessionStorage } from "../../i18n";
 import React from "react";
 import { Page, Link, Navbar, f7 } from "framework7-react";
 import SelectStock from "../../components/SelectStock";
@@ -26,7 +28,7 @@ import {
 import { iOS } from "../../constants/helpers";
 import { emitCartRefetch, emitCartReset } from "../../contexts/CartContext";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -64,10 +66,10 @@ export default class extends React.Component {
   signOut = () => {
     const $$this = this;
     $$this.$f7.dialog.confirm(
-      "Bạn muốn đăng xuất khỏi tài khoản ?",
+      translate("Bạn muốn đăng xuất khỏi tài khoản ?"),
       async () => {
         try {
-          f7.dialog.preloader(`Đăng xuất ...`);
+          f7.dialog.preloader(translate("Đăng xuất ..."));
           SEND_TOKEN_FIREBASE().then(async (response) => {
             if (!response.error && response.Token) {
               const { ID, acc_type } = getUser();
@@ -86,7 +88,7 @@ export default class extends React.Component {
 
             let CrDomain = localStorage.getItem("DOMAIN");
 
-            await localStorage.clear();
+            await clearSessionStorage();
             emitCartReset();
 
             if (CrDomain) {
@@ -129,13 +131,13 @@ export default class extends React.Component {
     UserService.updateBirthday(date, username, password)
       .then((response) => {
         if (!response.error) {
-          toast.success("Cập nhật ngày sinh thành công !", {
+          toast.success(translate("Cập nhật ngày sinh thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
           this.getInfoMember();
         } else {
-          toast.error("Ngày sinh không hợp lệ !", {
+          toast.error(translate("Ngày sinh không hợp lệ !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
@@ -157,10 +159,10 @@ export default class extends React.Component {
   handleDeleteUser = () => {
     const $$this = this;
     this.$f7.dialog.confirm(
-      "Khi thực hiện xóa tài khoản bạn sẽ mất hết toàn bộ dữ liệu và không thể khôi phục lại.",
-      "Cảnh báo !",
+      translate("Khi thực hiện xóa tài khoản bạn sẽ mất hết toàn bộ dữ liệu và không thể khôi phục lại."),
+      translate("Cảnh báo !"),
       async () => {
-        f7.dialog.preloader(`Đang thực hiện ...`);
+        f7.dialog.preloader(translate("Đang thực hiện ..."));
         const { ID, acc_type } = getUser();
         UserService.deleteUserLogin()
           .then(() => {
@@ -180,7 +182,7 @@ export default class extends React.Component {
 
               let CrDomain = localStorage.getItem("DOMAIN");
 
-              await localStorage.clear();
+              await clearSessionStorage();
               emitCartReset();
 
               if (CrDomain) {
@@ -223,7 +225,7 @@ export default class extends React.Component {
     if (memberInfo.acc_type === "M") {
       return memberInfo.acc_group > 0
         ? memberInfo.MemberGroups[0].Title
-        : "Thành viên";
+        : translate("Thành viên");
     }
     if (memberInfo.ID === 1) {
       return "ADMIN";
@@ -246,8 +248,8 @@ export default class extends React.Component {
 
   onChangeAddress = (memberInfo) => {
     if (!memberInfo) return false;
-    this.$f7.dialog.prompt("Nhập địa chỉ mới của bạn ?", async (address) => {
-      this.$f7.dialog.preloader("Đang thực hiện ...");
+    this.$f7.dialog.prompt(translate("Nhập địa chỉ mới của bạn ?"), async (address) => {
+      this.$f7.dialog.preloader(translate("Đang thực hiện ..."));
       const obj = {};
       if (memberInfo.acc_type === "M") {
         obj.member = {
@@ -260,7 +262,7 @@ export default class extends React.Component {
       }
       UserService.updateInfo(obj)
         .then(() => {
-          toast.success("Cập nhật địa chỉ thành công !", {
+          toast.success(translate("Cập nhật địa chỉ thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1500,
           });
@@ -275,7 +277,7 @@ export default class extends React.Component {
     if (!memberInfo) return false;
     PHOTO_TO_SERVER()
       .then((rs) => {
-        this.$f7.dialog.preloader("Đang Upload...");
+        this.$f7.dialog.preloader(translate("Đang Upload..."));
         const obj = {};
         if (memberInfo.acc_type === "M") {
           obj.member = {
@@ -288,7 +290,7 @@ export default class extends React.Component {
         }
         UserService.updateInfo(obj)
           .then(() => {
-            toast.success("Cập nhật hình ảnh thành công !", {
+            toast.success(translate("Cập nhật hình ảnh thành công !"), {
               position: toast.POSITION.TOP_CENTER,
               autoClose: 1500,
             });
@@ -301,7 +303,7 @@ export default class extends React.Component {
   };
 
   onSumbitGender = (val, memberInfo) => {
-    this.$f7.dialog.preloader("Đang thực hiện ...");
+    this.$f7.dialog.preloader(translate("Đang thực hiện ..."));
     const obj = {};
     if (memberInfo.acc_type === "M") {
       obj.member = {
@@ -314,7 +316,7 @@ export default class extends React.Component {
     }
     UserService.updateInfo(obj)
       .then(() => {
-        toast.success("Cập nhật giới tính thành công !", {
+        toast.success(translate("Cập nhật giới tính thành công !"), {
           position: toast.POSITION.TOP_CENTER,
           autoClose: 1500,
         });
@@ -328,7 +330,7 @@ export default class extends React.Component {
     if (email && !email.includes("@nomail.com")) {
       return email;
     }
-    return "Chưa cập nhật";
+    return translate("Chưa cập nhật");
   };
 
   onLoadRefresh() {
@@ -341,17 +343,17 @@ export default class extends React.Component {
     const IDStockName = this.state.IDStockName;
     const dateConfig = {
       date: {
-        caption: "Ngày",
+        caption: translate("Ngày"),
         format: "D",
         step: 1,
       },
       month: {
-        caption: "Tháng",
+        caption: translate("Tháng"),
         format: "M",
         step: 1,
       },
       year: {
-        caption: "Năm",
+        caption: translate("Năm"),
         format: "YYYY",
         step: 1,
       },
@@ -375,9 +377,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span onClick={() => this.onLoadRefresh()} className="title">
-                Thông tin cá nhân
-              </span>
+              <span onClick={() => this.onLoadRefresh()} className="title">{translate("Thông tin cá nhân")}</span>
             </div>
             <div className="page-navbar__noti">
               <Link onClick={() => this.signOut()}>
@@ -399,7 +399,7 @@ export default class extends React.Component {
               </div>
             </div> */}
             <div className="page-detail-profile__item">
-              <div className="name">Họ và tên</div>
+              <div className="name">{translate("Họ và tên")}</div>
               <div className="content">
                 <div className="content-text">
                   {memberInfo && memberInfo.FullName}
@@ -415,16 +415,16 @@ export default class extends React.Component {
                     Number(memberInfo?.Gender) === -1 &&
                       f7.dialog
                         .create({
-                          title: "Chọn giới tính",
+                          title: translate("Chọn giới tính"),
                           buttons: [
                             {
-                              text: "Nam",
+                              text: translate("Nam"),
                               onClick: () => {
                                 this.onSumbitGender(1, memberInfo);
                               },
                             },
                             {
-                              text: "Nữ",
+                              text: translate("Nữ"),
                               onClick: () => {
                                 this.onSumbitGender(0, memberInfo);
                               },
@@ -435,14 +435,14 @@ export default class extends React.Component {
                         .open();
                   }}
                 >
-                  <div className="name">Giới tính</div>
+                  <div className="name">{translate("Giới tính")}</div>
                   <div className="content">
                     <div className="content-text">
                       {memberInfo && memberInfo.Gender === -1 ? (
-                        "Chọn giới tính"
+                        translate("Chọn giới tính")
                       ) : (
                         <>
-                          {memberInfo && memberInfo.Gender === 1 ? "Nam" : "Nữ"}
+                          {memberInfo && memberInfo.Gender === 1 ? translate("Nam") : translate("Nữ")}
                         </>
                       )}
                     </div>
@@ -457,16 +457,16 @@ export default class extends React.Component {
                     this.handleClickBirthday(memberInfo?.BirthDate)
                   }
                 >
-                  <div className="name">Ngày sinh</div>
+                  <div className="name">{translate("Ngày sinh")}</div>
                   <div className="content">
                     <div className="content-text">
                       {memberInfo && memberInfo.BirthDate
                         ? formatDateBirday(memberInfo.BirthDate)
-                        : "Chưa cập nhật"}
+                        : translate("Chưa cập nhật")}
                       <DatePicker
                         theme="ios"
-                        cancelText="Đóng"
-                        confirmText="Cập nhật"
+                        cancelText={translate("Đóng")}
+                        confirmText={translate("Cập nhật")}
                         headerFormat="DD/MM/YYYY"
                         showCaption={true}
                         dateConfig={dateConfig}
@@ -486,12 +486,12 @@ export default class extends React.Component {
                   </div>
                 </div>
                 <div className="page-detail-profile__item">
-                  <div className="name">Số điện thoại</div>
+                  <div className="name">{translate("Số điện thoại")}</div>
                   <div className="content">
                     <div className="content-text">
                       {memberInfo && memberInfo.MobilePhone
-                        ? memberInfo.MobilePhone || "Chưa cập nhật"
-                        : memberInfo.Phone || "Chưa cập nhật"}
+                        ? memberInfo.MobilePhone || translate("Chưa cập nhật")
+                        : memberInfo.Phone || translate("Chưa cập nhật")}
                     </div>
                   </div>
                 </div>
@@ -511,12 +511,12 @@ export default class extends React.Component {
                   className="page-detail-profile__item"
                   onClick={() => this.onChangeAddress(memberInfo)}
                 >
-                  <div className="name">Địa chỉ</div>
+                  <div className="name">{translate("Địa chỉ")}</div>
                   <div className="content">
                     <div className="content-text">
                       {memberInfo && memberInfo.HomeAddress
                         ? memberInfo.HomeAddress
-                        : "Chưa cập nhật"}
+                        : translate("Chưa cập nhật")}
                     </div>
                     <i className="las la-angle-right"></i>
                   </div>
@@ -525,10 +525,10 @@ export default class extends React.Component {
                   className="page-detail-profile__item"
                   onClick={() => this.changeStock()}
                 >
-                  <div className="name">Cơ sở</div>
+                  <div className="name">{translate("Cơ sở")}</div>
                   <div className="content">
                     <div className="content-text">
-                      {!IDStockName ? "Chưa chọn điểm" : IDStockName}
+                      {!IDStockName ? translate("Chưa chọn điểm") : IDStockName}
                     </div>
                     <i className="las la-angle-right"></i>
                   </div>
@@ -537,7 +537,7 @@ export default class extends React.Component {
             )}
 
             <div className="page-detail-profile__item">
-              <div className="name">Nhóm</div>
+              <div className="name">{translate("Nhóm")}</div>
               <div className="content">
                 <div className="content-text">
                   {this.checkMember(memberInfo && memberInfo)}
@@ -548,9 +548,9 @@ export default class extends React.Component {
               className="page-detail-profile__item"
               onClick={() => this.handleUpdatePassword()}
             >
-              <div className="name">Mật khẩu</div>
+              <div className="name">{translate("Mật khẩu")}</div>
               <div className="content">
-                <div className="content-text password-chw">Thay đổi</div>
+                <div className="content-text password-chw">{translate("Thay đổi")}</div>
                 <i className="las la-angle-right"></i>
               </div>
             </div>
@@ -559,11 +559,9 @@ export default class extends React.Component {
                 className="page-detail-profile__item"
                 onClick={() => this.handleDeleteUser()}
               >
-                <div className="name">Cảnh báo</div>
+                <div className="name">{translate("Cảnh báo")}</div>
                 <div className="content">
-                  <div className="content-text text-danger fw-500">
-                    Xóa tài khoản
-                  </div>
+                  <div className="content-text text-danger fw-500">{translate("Xóa tài khoản")}</div>
                   <i className="las la-angle-right text-danger"></i>
                 </div>
               </div>
@@ -576,9 +574,7 @@ export default class extends React.Component {
               type="button"
               className="btn-signout"
               onClick={() => this.signOut()}
-            >
-              Đăng xuất
-            </button>
+            >{translate("Đăng xuất")}</button>
           </div>
         </div>
         <SelectStock
@@ -591,4 +587,4 @@ export default class extends React.Component {
   onPageBeforeIn() {
     this.getInfoMember();
   }
-}
+});

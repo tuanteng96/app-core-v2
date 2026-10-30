@@ -1,4 +1,6 @@
+import { translate, clearSessionStorage, subscribeLanguage } from "../i18n";
 import React from "react";
+import moment from "moment";
 import { App, View, f7 } from "framework7-react";
 
 import {
@@ -36,6 +38,33 @@ const queryClient = new QueryClient({
   },
 });
 
+const calendarLabels = () => ({
+  monthNames: moment.months(),
+  monthNamesShort: moment.monthsShort(),
+  dayNames: moment.weekdays(),
+  dayNamesShort: moment.weekdaysShort(),
+  toolbarCloseText: translate("Đóng"),
+  headerPlaceholder: translate("Chọn ngày"),
+});
+
+const updateCalendarLanguage = (calendar) => {
+  const labels = calendarLabels();
+  Object.assign(calendar.params, labels);
+  ["monthNames", "monthNamesShort", "dayNames", "dayNamesShort"].forEach((key) => {
+    calendar[key] = labels[key];
+  });
+  calendar.update();
+  calendar.updateCurrentMonthYear();
+  const weekHeader = calendar.$el[0].querySelector(".calendar-week-header");
+  if (weekHeader) weekHeader.outerHTML = calendar.renderWeekHeader();
+};
+
+const languageParams = () => ({
+  dialog: { buttonCancel: translate("Đóng"), buttonOk: translate("Đồng ý") },
+  calendar: calendarLabels(),
+  picker: { toolbarCloseText: translate("Xác nhận") },
+});
+
 window.timeOutForce = null;
 
 const navigateMainAndWait = (url, callback, options = {}) => {
@@ -69,10 +98,13 @@ export default class extends React.Component {
         id: "vn.cser",
         // App routes
         routes: routes,
-        dialog: {
-          buttonCancel: "Đóng",
-        },
+        ...languageParams(),
         on: {
+          calendarOpen: updateCalendarLanguage,
+          pickerOpen(picker) {
+            picker.params.toolbarCloseText = translate("Xác nhận");
+            picker.$el.find(".toolbar .sheet-close, .toolbar .popover-close").text(translate("Xác nhận"));
+          },
           init: function () {
             window.hasPopup = false;
 
@@ -104,7 +136,7 @@ export default class extends React.Component {
 
                     let CrDomain = localStorage.getItem("DOMAIN");
 
-                    await localStorage.clear();
+                    await clearSessionStorage();
                     emitCartReset();
 
                     if (CrDomain) {
@@ -132,7 +164,7 @@ export default class extends React.Component {
 
                       window.hasReport = false;
 
-                      await localStorage.clear();
+                      await clearSessionStorage();
                       emitCartReset();
 
                       window.UnSubscribe && window.UnSubscribe();
@@ -164,7 +196,7 @@ export default class extends React.Component {
                       success: ({ deviceId }) => {
                         if (data?.DeviceIDs && data?.DeviceIDs !== deviceId) {
                           this.dialog.alert(
-                            "Phiên đăng nhập của bạn đã hết hạn.",
+                            translate("Phiên đăng nhập của bạn đã hết hạn."),
                             () => {
                               SEND_TOKEN_FIREBASE().then(async (response) => {
                                 if (!response.error && response.Token) {
@@ -184,7 +216,7 @@ export default class extends React.Component {
 
                                 let CrDomain = localStorage.getItem("DOMAIN");
 
-                                await localStorage.clear();
+                                await clearSessionStorage();
                                 emitCartReset();
 
                                 window.UnSubscribe && window.UnSubscribe();
@@ -297,6 +329,10 @@ export default class extends React.Component {
   };
 
   componentDidMount() {
+    this.unsubscribeLanguage = subscribeLanguage(() => {
+      const params = languageParams();
+      Object.keys(params).forEach((key) => Object.assign(f7.params[key], params[key]));
+    });
     window.Dialog = this.$f7.dialog;
     window.APP_READY = true;
     window.percent = 100;
@@ -344,7 +380,7 @@ export default class extends React.Component {
 
               let CrDomain = localStorage.getItem("DOMAIN");
 
-              await localStorage.clear();
+              await clearSessionStorage();
               emitCartReset();
 
               if (CrDomain) {
@@ -362,6 +398,7 @@ export default class extends React.Component {
   }
 
   componentWillUnmount() {
+    this.unsubscribeLanguage();
     document.body.removeEventListener("noti_click.go_noti", this.notiDefault);
     document.body.removeEventListener("noti_click.prod_id", this.notiProdID);
     document.body.removeEventListener("noti_click.art_id", this.notiArtID);

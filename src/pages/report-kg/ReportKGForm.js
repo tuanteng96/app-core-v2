@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translateMessage, translate } from "../../i18n";
 import { Form, Formik } from "formik";
 import moment from "moment";
 import React, { useState, useEffect } from "react";
@@ -10,7 +12,7 @@ import clsx from "clsx";
 import * as Yup from "yup";
 
 const AddSchema = Yup.object().shape({
-  Value: Yup.string().required("Vui lòng nhập số KG"),
+  Value: Yup.string().required(() => translate("Vui lòng nhập số KG")),
 });
 
 function ReportKGForm({ onClose, initial }) {
@@ -49,7 +51,7 @@ function ReportKGForm({ onClose, initial }) {
             queryClient
               .invalidateQueries({ queryKey: ["MembersNoteKG"] })
               .then(() => {
-                toast.success("Cập nhật thành công.");
+                toast.success(translate("Cập nhật thành công."));
                 resetForm();
                 onClose();
               });
@@ -75,14 +77,13 @@ function ReportKGForm({ onClose, initial }) {
         return (
           <Form>
             <div className="p-15px">
-              <div className="fw-700 text-center font-size-md mb-15px">
-                Số KG ngày{" "}
+              <div className="fw-700 text-center font-size-md mb-15px">{translate("Số KG ngày")}{" "}
                 {initial?.CreateDate
                   ? moment(initial?.CreateDate).format("DD/MM/YYYY")
                   : moment().format("DD/MM/YYYY")}
               </div>
               <div>
-                <div>Số KG</div>
+                <div>{translate("Số KG")}</div>
                 <div className="position-relative">
                   <NumberFormat
                     className={clsx(
@@ -93,7 +94,7 @@ function ReportKGForm({ onClose, initial }) {
                     )}
                     value={values.Value}
                     thousandSeparator={false}
-                    placeholder="Nhập số Kilogram"
+                    placeholder={translate("Nhập số Kilogram")}
                     onValueChange={(val) => {
                       setFieldValue(
                         "Value",
@@ -115,7 +116,7 @@ function ReportKGForm({ onClose, initial }) {
                 </div>
                 {errors.Value && touched.Value && (
                   <div className="text-danger font-size-min mt-3px">
-                    {errors.Value}
+                    {translateMessage(errors.Value)}
                   </div>
                 )}
               </div>
@@ -126,7 +127,7 @@ function ReportKGForm({ onClose, initial }) {
                   saveNoteMutation.isLoading && "loading"
                 )}
               >
-                <span>Cập nhật KG</span>
+                <span>{translate("Cập nhật KG")}</span>
                 <div className="loading-icon">
                   <div className="loading-icon__item item-1"></div>
                   <div className="loading-icon__item item-2"></div>
@@ -142,4 +143,4 @@ function ReportKGForm({ onClose, initial }) {
   );
 }
 
-export default ReportKGForm;
+export default withLanguage(ReportKGForm);

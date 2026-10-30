@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import {
   f7,
@@ -44,7 +46,7 @@ function getWeekDays(date) {
   return days;
 }
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -223,7 +225,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Thống kê hút sữa</span>
+              <span className="title">{translate("Thống kê hút sữa")}</span>
             </div>
             <div
               className="page-navbar__back"
@@ -244,9 +246,7 @@ export default class extends React.Component {
                         fontSize: "14px",
                         lineHeight: "16px",
                       }}
-                    >
-                      + Thêm
-                    </div>
+                    >{translate("+ Thêm")}</div>
                   </Link>
                 )}
               </PickerAdd>
@@ -269,17 +269,17 @@ export default class extends React.Component {
                 headerFormat="DD/MM/YYYY"
                 config={{
                   date: {
-                    caption: "Ngày",
+                    caption: translate("Ngày"),
                     format: "D",
                     step: 1,
                   },
                   month: {
-                    caption: "Tháng",
+                    caption: translate("Tháng"),
                     format: "M",
                     step: 1,
                   },
                   year: {
-                    caption: "Năm",
+                    caption: translate("Năm"),
                     format: "YYYY",
                     step: 1,
                   },
@@ -342,9 +342,7 @@ export default class extends React.Component {
                 fontSize: "12px",
                 textTransform: "uppercase",
               }}
-            >
-              Ngày
-            </div>
+            >{translate("Ngày")}</div>
             {getWeekDays(filters.CrDate).map((item, index) => (
               <div
                 className="h-45px d--f ai--c jc--c fw-500"
@@ -372,9 +370,7 @@ export default class extends React.Component {
                 fontSize: "12px",
                 textTransform: "uppercase",
               }}
-            >
-              Tổng
-            </div>
+            >{translate("Tổng")}</div>
             {data.TotalArray &&
               data.TotalArray.map((item, index) => (
                 <div
@@ -403,9 +399,7 @@ export default class extends React.Component {
                 fontSize: "12px",
                 textTransform: "uppercase",
               }}
-            >
-              TB
-            </div>
+            >{translate("TB")}</div>
             {data.TotalArray &&
               data.TotalArray.map((item, index) => (
                 <div
@@ -434,9 +428,7 @@ export default class extends React.Component {
                 fontSize: "12px",
                 textTransform: "uppercase",
               }}
-            >
-              SL
-            </div>
+            >{translate("SL")}</div>
             {data.TotalArray &&
               data.TotalArray.map((item, index) => (
                 <div
@@ -556,9 +548,7 @@ export default class extends React.Component {
                 fontSize: "13px",
                 fontWeight: "300",
               }}
-            >
-              Các giá trị trên mức trung bình
-            </div>
+            >{translate("Các giá trị trên mức trung bình")}</div>
           </div>
           <div className="d--f ai--c" style={{ gap: "8px" }}>
             <div
@@ -574,9 +564,7 @@ export default class extends React.Component {
                 fontSize: "13px",
                 fontWeight: "300",
               }}
-            >
-              Các giá trị dưới mức trung bình
-            </div>
+            >{translate("Các giá trị dưới mức trung bình")}</div>
           </div>
           <div
             className="p-15px mt-15px"
@@ -588,14 +576,8 @@ export default class extends React.Component {
             }}
           >
             <div>
-              <div className="mb-2px">
-                - "Giá trị trung bình" được tính bằng trung bình cộng của tất cả
-                các giá trị đang hiển thị trên màn hình.
-              </div>
-              <div>
-                - Bảng này có giá trị nhất khi các mom kích sữa / cho bé ăn đúng
-                giờ.
-              </div>
+              <div className="mb-2px">{translate("- \"Giá trị trung bình\" được tính bằng trung bình cộng của tất cả các giá trị đang hiển thị trên màn hình.")}</div>
+              <div>{translate("- Bảng này có giá trị nhất khi các mom kích sữa / cho bé ăn đúng giờ.")}</div>
             </div>
           </div>
           <div className="mt-15px">
@@ -606,12 +588,10 @@ export default class extends React.Component {
               style={{
                 display: "block",
               }}
-            >
-              Biểu đồ hút sữa
-            </Link>
+            >{translate("Biểu đồ hút sữa")}</Link>
           </div>
         </div>
       </Page>
     );
   }
-}
+});

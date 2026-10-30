@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, f7 } from "framework7-react";
 import UserService from "../../service/user.service";
@@ -17,7 +19,7 @@ import { FormRegistration } from "./components";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { emitCartRefetch } from "../../contexts/CartContext";
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -47,7 +49,7 @@ export default class extends React.Component {
 
     const phone_regex = /((09|03|07|08|05)+([0-9]{8})\b)/g;
     if (fullname === "" || password === "" || phone === "") {
-      toast.error("Vui lòng nhập đầy đủ thông tin!", {
+      toast.error(translate("Vui lòng nhập đầy đủ thông tin!"), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 3000,
       });
@@ -57,7 +59,7 @@ export default class extends React.Component {
       return;
     }
     if (phone_regex.test(phone) === false) {
-      toast.error("Số điện thoại không hợp lệ !", {
+      toast.error(translate("Số điện thoại không hợp lệ !"), {
         position: toast.POSITION.TOP_LEFT,
         autoClose: 3000,
       });
@@ -78,7 +80,7 @@ export default class extends React.Component {
           });
           self.$f7.preloader.hide();
         } else {
-          toast.success("Đăng ký thành công.", {
+          toast.success(translate("Đăng ký thành công."), {
             position: toast.POSITION.TOP_LEFT,
             autoClose: 500,
             onClose: () => {
@@ -98,7 +100,7 @@ export default class extends React.Component {
           .then(({ data }) => {
             if (data.error) {
               self.$f7.preloader.hide();
-              toast.error("Tài khoản & mật khẩu không chính xác !", {
+              toast.error(translate("Tài khoản & mật khẩu không chính xác !"), {
                 position: toast.POSITION.TOP_LEFT,
                 autoClose: 3000,
               });
@@ -215,7 +217,7 @@ export default class extends React.Component {
                   src={toAbsoluteUrl("/app/images/logo-app.png")}
                 />
               </div>
-              <div className="title">Xin chào, Bắt đầu tạo tài khoản nào</div>
+              <div className="title">{translate("Xin chào, Bắt đầu tạo tài khoản nào")}</div>
             </div>
             <div className="page-login__form">
               <FormRegistration
@@ -229,8 +231,7 @@ export default class extends React.Component {
               />
             </div>
           </div>
-          <div className="page-login__alert">
-            Bạn đã có tài khoản ? <Link href="/login/">Đăng nhập</Link>
+          <div className="page-login__alert">{translate("Bạn đã có tài khoản ? ")}<Link href="/login/">{translate("Đăng nhập")}</Link>
           </div>
         </div>
         <SelectStock
@@ -242,4 +243,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

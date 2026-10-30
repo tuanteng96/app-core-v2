@@ -1,8 +1,10 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import { Link } from "framework7-react";
 import React from "react";
 import userService from "../../service/user.service";
 
-export default class ScheduleSuccess extends React.Component {
+class ScheduleSuccess extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -51,10 +53,10 @@ export default class ScheduleSuccess extends React.Component {
           />
         </svg>
 
-        <h4>Lịch hẹn đang chờ xử lý</h4>
+        <h4>{translate("Lịch hẹn đang chờ xử lý")}</h4>
         <div className="desc">
           {window?.GlobalConfig?.Admin?.text_dat_lich ||
-            "Chúc mừng bạn đã đặt lịch thành công. Vui lòng chờ đợi. Chúng tôi sẽ phản hồi thông tin sớm nhất."}
+            translate("Chúc mừng bạn đã đặt lịch thành công. Vui lòng chờ đợi. Chúng tôi sẽ phản hồi thông tin sớm nhất.")}
         </div>
         <div
           className="mt-30px d--f fd--c jc--c"
@@ -66,9 +68,7 @@ export default class ScheduleSuccess extends React.Component {
             noLinkClass
             className="btn-submit-order w-200px"
             href="/manage-schedules/"
-          >
-            Quản lý đặt lịch
-          </Link>
+          >{translate("Quản lý đặt lịch")}</Link>
           <Link
             style={{
               padding: "0 15px",
@@ -95,9 +95,7 @@ export default class ScheduleSuccess extends React.Component {
                 strokeLinejoin="round"
                 d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
               />
-            </svg>
-            Liên hệ Hottline
-          </Link>
+            </svg>{translate("Liên hệ Hottline")}</Link>
           {/* <Link
             style={{
               padding: "0 15px",
@@ -115,3 +113,4 @@ export default class ScheduleSuccess extends React.Component {
     );
   }
 }
+export default withLanguage(ScheduleSuccess);

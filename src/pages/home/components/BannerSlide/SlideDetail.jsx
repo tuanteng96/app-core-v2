@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import { Link, Navbar, Page, Toolbar } from "framework7-react";
 import React from "react";
 import NotificationIcon from "../../../../components/NotificationIcon";
@@ -9,7 +11,7 @@ import ReactHtmlParser from "react-html-parser";
 import { OPEN_LINK } from "../../../../constants/prom21";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 import { fixedContentDomain } from "../../../../constants/helpers";
-export default class SlideList extends React.Component {
+class SlideList extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -43,7 +45,7 @@ export default class SlideList extends React.Component {
               {arrayItem ? (
                 <span className="title">{arrayItem.Title}</span>
               ) : (
-                <span className="title">Loadding ...</span>
+                <span className="title">{translate("Đang tải ...")}</span>
               )}
             </div>
             <div className="page-navbar__noti">
@@ -109,3 +111,4 @@ export default class SlideList extends React.Component {
     );
   }
 }
+export default withLanguage(SlideList);

@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -79,9 +81,7 @@ function PickerMenuBase({ children, Options, handleUrl }) {
                       style={{
                         fontSize: "18px",
                       }}
-                    >
-                      Tiện ích
-                    </div>
+                    >{translate("Tiện ích")}</div>
                     <div
                       onClick={close}
                       className="d--f ai--c jc--c"
@@ -208,4 +208,4 @@ function PickerMenuBase({ children, Options, handleUrl }) {
   );
 }
 
-export default PickerMenuBase;
+export default withLanguage(PickerMenuBase);

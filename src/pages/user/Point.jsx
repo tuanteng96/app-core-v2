@@ -1,14 +1,14 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
 import { getUser } from "../../constants/user";
 import moment from "moment";
-import "moment/locale/vi";
 import { checkAvt } from "../../constants/format";
-moment.locale("vi");
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -109,9 +109,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">
-                Tích điểm ({this.state.TotalPoint} điểm)
-              </span>
+              <span className="title">{translate("Tích điểm (")}{this.state.TotalPoint}{translate(" điểm)")}</span>
             </div>
           </div>
         </Navbar>
@@ -145,17 +143,16 @@ export default class extends React.Component {
                               fontSize: "15px",
                               fontWeight: "500",
                             }}
-                          >
-                            Điểm : {item.Point}
+                          >{translate("Điểm : ")}{item.Point}
                           </div>
                         </div>
                         <div style={{ color: "#636363", fontSize: "15px" }}>
                           {item.RefOrderID > 0 &&
                             item.Point > 0 &&
-                            `Tích điểm đơn hàng : #${item.RefOrderID} - ${item.Title}`}
+                            translate("Tích điểm đơn hàng : #{{value0}} - {{value1}}", { value0: item.RefOrderID, value1: item.Title })}
                           {item.RefOrderID > 0 &&
                             item.Point < 0 &&
-                            `Khấu trừ tích điểm đơn hàng : #${item.RefOrderID} - ${item.Title}`}
+                            translate("Khấu trừ tích điểm đơn hàng : #{{value0}} - {{value1}}", { value0: item.RefOrderID, value1: item.Title })}
                           {!item.RefOrderID && item.Desc}
                         </div>
                       </div>
@@ -164,7 +161,7 @@ export default class extends React.Component {
                 </>
               )}
               {(!items || items.length === 0) && (
-                <PageNoData text="Không có người giới thiệu !" />
+                <PageNoData text={translate("Không có người giới thiệu !")} />
               )}
             </>
           )}
@@ -184,4 +181,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

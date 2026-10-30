@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFormikContext } from "formik";
@@ -10,12 +12,12 @@ import ConfigServiceAPI from "../../../service/config.service";
 import { isTimeValid } from "../../../constants/format";
 
 const dateConfig = {
-  date: { caption: "Ngày", format: "D", step: 1 },
-  month: { caption: "Tháng", format: "M", step: 1 },
-  year: { caption: "Năm", format: "YYYY", step: 1 },
+  date: { get caption() { return translate("Ngày"); }, format: "D", step: 1 },
+  month: { get caption() { return translate("Tháng"); }, format: "M", step: 1 },
+  year: { get caption() { return translate("Năm"); }, format: "YYYY", step: 1 },
 };
 
-export default function BookingTime() {
+function BookingTime() {
   const { values, setValues } = useFormikContext();
   const [isOpen, setIsOpen] = useState(false);
   const [carouselPosition, setCarouselPosition] = useState(null);
@@ -32,7 +34,7 @@ export default function BookingTime() {
       const value = data?.data?.[0]?.Value;
       if (!value) return [];
       const config = JSON.parse(value);
-      if (!Array.isArray(config)) throw new Error("Cấu hình giờ cấm không hợp lệ");
+      if (!Array.isArray(config)) throw new Error(translate("Cấu hình giờ cấm không hợp lệ"));
       return config;
     },
   });
@@ -135,7 +137,7 @@ export default function BookingTime() {
 
   return (
     <div className="page-schedule__time">
-      <h5>Chọn thời gian</h5>
+      <h5>{translate("Chọn thời gian")}</h5>
       <div className="page-schedule__date mb-15px">
         <div
           style={{
@@ -161,7 +163,7 @@ export default function BookingTime() {
                   }}
                   className={clsx(selectedDate.isSame(day, "day") && "active")}
                 >
-                  {index === 0 ? "Hôm nay" : "Ngày mai"} {day.format("DD/MM")}
+                  {index === 0 ? translate("Hôm nay") : translate("Ngày mai")} {day.format("DD/MM")}
                 </span>
               </button>
             </div>
@@ -182,7 +184,7 @@ export default function BookingTime() {
                 }}
                 className={clsx(isOtherDate && "active")}
               >
-                {isOtherDate ? selectedDate.format("DD/MM/YYYY") : "Ngày khác"}
+                {isOtherDate ? selectedDate.format("DD/MM/YYYY") : translate("Ngày khác")}
               </span>
             </button>
           </div>
@@ -210,9 +212,9 @@ export default function BookingTime() {
               <DatePicker
                 isPopup={false}
                 theme="ios"
-                cancelText="Đóng"
-                confirmText="Chọn"
-                headerFormat="Ngày DD/MM/YYYY"
+                cancelText={translate("Đóng")}
+                confirmText={translate("Chọn")}
+                headerFormat={translate("Ngày DD/MM/YYYY")}
                 showCaption={true}
                 dateConfig={dateConfig}
                 value={moment.max(selectedDate, minOtherDate).toDate()}
@@ -226,14 +228,12 @@ export default function BookingTime() {
       </div>
       <div className="page-schedule__time-list mt-0">
         {isLoadingForbiddenTimes && (
-          <div className="text-muted font-size-xs mb-10px">Đang tải khung giờ...</div>
+          <div className="text-muted font-size-xs mb-10px">{translate("Đang tải khung giờ...")}</div>
         )}
         {isForbiddenTimesError && (
           <div className="mb-10px">
-            <div className="text-danger font-size-xs">Không thể tải cấu hình giờ đặt lịch.</div>
-            <button type="button" className="button" onClick={() => refetchForbiddenTimes()}>
-              Thử lại
-            </button>
+            <div className="text-danger font-size-xs">{translate("Không thể tải cấu hình giờ đặt lịch.")}</div>
+            <button type="button" className="button" onClick={() => refetchForbiddenTimes()}>{translate("Thử lại")}</button>
           </div>
         )}
         {groups.length > 0 && (
@@ -255,7 +255,7 @@ export default function BookingTime() {
                 className={clsx("support-scroll", nextDisabled && "d-none")}
                 onClick={nextSlide}
               >
-                <div className="support-scroll__text">Chọn khung giờ khác</div>
+                <div className="support-scroll__text">{translate("Chọn khung giờ khác")}</div>
                 <div className="support-scroll__icon">
                   <div className="arrow">
                     <i className="las la-arrow-right"></i>
@@ -301,3 +301,4 @@ export default function BookingTime() {
     </div>
   );
 }
+export default withLanguage(BookingTime);

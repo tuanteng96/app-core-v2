@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React from 'react'
 import { AsyncPaginate } from 'react-select-async-paginate'
 import moreApi from "../../service/more.service";
@@ -29,13 +31,13 @@ function AsyncSelectProvinces({ onChange, value, ...props }) {
   }
 
   return (
-    <AsyncPaginate
+    <AsyncPaginate noOptionsMessage={() => translate("Không có dữ liệu")} loadingMessage={() => translate("Đang tải...")}
       {...props}
       isClearable={true}
       className="select-control"
       classNamePrefix="select"
       loadOptions={getAllProvinces}
-      placeholder="Chọn tỉnh thành"
+      placeholder={translate("Chọn tỉnh thành")}
       value={value}
       onChange={onChange}
       additional={{
@@ -45,4 +47,4 @@ function AsyncSelectProvinces({ onChange, value, ...props }) {
   )
 }
 
-export default AsyncSelectProvinces
+export default withLanguage(AsyncSelectProvinces);

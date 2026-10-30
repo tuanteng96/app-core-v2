@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React from "react";
 import {
   Col,
@@ -29,13 +31,11 @@ import Resizer from "react-image-file-resizer";
 import ReactStars from "react-rating-stars-component";
 
 import moment from "moment";
-import "moment/locale/vi";
 import { toAbsoluteUrl } from "../../../constants/assetPath";
-moment.locale("vi");
 
 toast.configure();
 
-export default class employeeServiceDetail extends React.Component {
+class employeeServiceDetail extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -247,7 +247,7 @@ export default class employeeServiceDetail extends React.Component {
     const data = {
       cmd: "staff_done_service",
       ServiceID: ServiceID,
-      note: Note || "Không có ghi chú",
+      note: Note || translate("Không có ghi chú"),
     };
     this.setState({
       loadingSubmit: true,
@@ -258,7 +258,7 @@ export default class employeeServiceDetail extends React.Component {
       .then((response) => {
         if (!response.data.error) {
           setTimeout(() => {
-            toast.success("Báo có hoàn thành thành công !", {
+            toast.success(translate("Báo có hoàn thành thành công !"), {
               position: toast.POSITION.TOP_LEFT,
               autoClose: 2000,
             });
@@ -274,7 +274,7 @@ export default class employeeServiceDetail extends React.Component {
   };
 
   updateDesc = (ServiceID) => {
-    f7.dialog.preloader("Đang cập nhật...");
+    f7.dialog.preloader(translate("Đang cập nhật..."));
     const { Note } = this.state;
     if (!getUser()) return false;
     staffService
@@ -348,7 +348,7 @@ export default class employeeServiceDetail extends React.Component {
   };
 
   handleUploadFile = async (event) => {
-    f7.dialog.preloader("Đang Upload...");
+    f7.dialog.preloader(translate("Đang Upload..."));
     try {
       const image = await this.resizeFile(event.target.files[0]);
       const formData = new FormData();
@@ -368,8 +368,8 @@ export default class employeeServiceDetail extends React.Component {
       delete: item.id,
     };
 
-    f7.dialog.confirm("Bạn muốn xóa ảnh này ?", () => {
-      f7.dialog.preloader("Đang thực hiện xóa...");
+    f7.dialog.confirm(translate("Bạn muốn xóa ảnh này ?"), () => {
+      f7.dialog.preloader(translate("Đang thực hiện xóa..."));
       staffService
         .deleteImageStaff(item.OrderServiceID, iddelete)
         .then((response) => {
@@ -389,7 +389,7 @@ export default class employeeServiceDetail extends React.Component {
   handleCamera = () => {
     PHOTO_TO_SERVER()
       .then((rs) => {
-        f7.dialog.preloader("Đang Upload...");
+        f7.dialog.preloader(translate("Đang Upload..."));
         const upload = async () => {
           try {
             const updateImage = await this.updateImageServer(rs.data);
@@ -452,20 +452,20 @@ export default class employeeServiceDetail extends React.Component {
             {!isLoading && (
               <ul>
                 <li>
-                  <span className="w-100">Dịch vụ</span>
+                  <span className="w-100">{translate("Dịch vụ")}</span>
                   <span className="w-100">
                     {itemDetail?.Title || itemDetail?.RootTitles}
                   </span>
                 </li>
                 <li>
-                  <span>Khách hàng</span>
+                  <span>{translate("Khách hàng")}</span>
                   <span>
                     {itemDetail?.member?.FullName ||
                       itemDetail?.Member?.FullName}
                   </span>
                 </li>
                 <li>
-                  <span>Ngày sinh</span>
+                  <span>{translate("Ngày sinh")}</span>
                   <span>
                     {itemDetail?.member?.BirthDate ||
                     itemDetail?.Member?.BirthDate
@@ -473,23 +473,23 @@ export default class employeeServiceDetail extends React.Component {
                           itemDetail?.member?.BirthDate ||
                             itemDetail?.Member?.BirthDate
                         ).format("DD-MM-YYYY")
-                      : "Chưa có"}
+                      : translate("Chưa có")}
                   </span>
                 </li>
                 {!window?.GlobalConfig?.APP?.Staff?.hideAddressMember && (
                   <li>
-                    <span>Địa chỉ</span>
+                    <span>{translate("Địa chỉ")}</span>
                     <span>
                       {itemDetail?.member?.HomeAddress ||
                         itemDetail?.Member?.HomeAddress ||
-                        "Chưa có"}
+                        translate("Chưa có")}
                     </span>
                   </li>
                 )}
                 {!window?.GlobalConfig?.APP?.Staff?.hideWalletCard && (
                   <>
                     <li>
-                      <span>Công nợ</span>
+                      <span>{translate("Công nợ")}</span>
                       <span>
                         {formatPriceVietnamese(
                           (itemDetail && itemDetail?.member?.Present?.no) ||
@@ -498,7 +498,7 @@ export default class employeeServiceDetail extends React.Component {
                       </span>
                     </li>
                     <li>
-                      <span>Ví</span>
+                      <span>{translate("Ví")}</span>
                       <span>
                         {formatPriceVietnamese(
                           (itemDetail && itemDetail?.member?.Present?.nap_vi) ||
@@ -507,7 +507,7 @@ export default class employeeServiceDetail extends React.Component {
                       </span>
                     </li>
                     <li>
-                      <span>Thẻ tiền</span>
+                      <span>{translate("Thẻ tiền")}</span>
                       <span>
                         {formatPriceVietnamese(
                           itemDetail?.member?.Present?.the_tien_kha_dung ||
@@ -520,9 +520,9 @@ export default class employeeServiceDetail extends React.Component {
 
                 {itemDetail && itemDetail.Status === "done" ? (
                   <li>
-                    <span className="w-100">Ghi chú</span>
+                    <span className="w-100">{translate("Ghi chú")}</span>
                     <span className="w-100">
-                      {(itemDetail && itemDetail.Desc) || "Không có ghi chú"}
+                      {(itemDetail && itemDetail.Desc) || translate("Không có ghi chú")}
                     </span>
                   </li>
                 ) : (
@@ -530,7 +530,7 @@ export default class employeeServiceDetail extends React.Component {
                 )}
                 {!window?.GlobalConfig?.APP?.Staff?.hidePhoneMember && (
                   <li>
-                    <span>Số điện thoại</span>
+                    <span>{translate("Số điện thoại")}</span>
                     <span
                       onClick={() =>
                         this.onCallPhone(
@@ -542,12 +542,12 @@ export default class employeeServiceDetail extends React.Component {
                     >
                       {itemDetail?.member?.MobilePhone ||
                         itemDetail?.Member?.MobilePhone ||
-                        "Không có"}
+                        translate("Không có")}
                     </span>
                   </li>
                 )}
                 <li>
-                  <span>Thời gian</span>
+                  <span>{translate("Thời gian")}</span>
                   <span>
                     {(itemDetail && itemDetail.BookStr) ||
                       moment(itemDetail?.BookDate).format("HH:mm DD/MM/YYYY")}
@@ -555,12 +555,12 @@ export default class employeeServiceDetail extends React.Component {
                 </li>
                 {"Minutes" in itemDetail && (
                   <li>
-                    <span>Số phút</span>
-                    <span>{itemDetail && (itemDetail.Minutes || 0)}p /Ca</span>
+                    <span>{translate("Số phút")}</span>
+                    <span>{itemDetail && (itemDetail.Minutes || 0)}{translate("p /Ca")}</span>
                   </li>
                 )}
                 <li>
-                  <span>Điểm</span>
+                  <span>{translate("Điểm")}</span>
                   <span>
                     {itemDetail?.StockID
                       ? this.checkStock(itemDetail.StockID)
@@ -568,7 +568,7 @@ export default class employeeServiceDetail extends React.Component {
                   </span>
                 </li>
                 <li>
-                  <span className="w-100">Nhân viên thực hiện</span>
+                  <span className="w-100">{translate("Nhân viên thực hiện")}</span>
                   <span className="w-100">
                     {performStaff ||
                       (itemDetail &&
@@ -580,14 +580,14 @@ export default class employeeServiceDetail extends React.Component {
                 </li>
                 {surcharget && (
                   <li>
-                    <span className="w-100">Phụ phí</span>
+                    <span className="w-100">{translate("Phụ phí")}</span>
                     <span className="w-100">
-                      {(surcharget && surcharget) || "Chưa có phụ phí"}
+                      {(surcharget && surcharget) || translate("Chưa có phụ phí")}
                     </span>
                   </li>
                 )}
                 <li>
-                  <span>Hình ảnh</span>
+                  <span>{translate("Hình ảnh")}</span>
                   <span
                     onClick={() => {
                       this.$f7router.navigate(
@@ -595,14 +595,12 @@ export default class employeeServiceDetail extends React.Component {
                       );
                     }}
                     className="text-link"
-                  >
-                    Xem hình ảnh
-                  </span>
+                  >{translate("Xem hình ảnh")}</span>
                 </li>
                 {itemDetail?.Status === "done" ? (
                   <>
                     <li>
-                      <span>Đánh giá</span>
+                      <span>{translate("Đánh giá")}</span>
                       <span className="d--f jc--e">
                         {itemDetail?.Rate ? (
                           <ReactStars
@@ -618,14 +616,14 @@ export default class employeeServiceDetail extends React.Component {
                             isHalf={true}
                           />
                         ) : (
-                          "Chưa đánh giá"
+                          translate("Chưa đánh giá")
                         )}
                       </span>
                     </li>
                     <li>
-                      <span className="w-100">Ghi chú đánh giá</span>
+                      <span className="w-100">{translate("Ghi chú đánh giá")}</span>
                       <span className="w-100">
-                        {itemDetail?.RateNote || "Chưa cos"}
+                        {itemDetail?.RateNote || translate("Chưa cos")}
                       </span>
                     </li>
                   </>
@@ -634,9 +632,9 @@ export default class employeeServiceDetail extends React.Component {
                 )}
                 {"Desc" in itemDetail && (
                   <li>
-                    <span className="w-100">Ghi chú</span>
+                    <span className="w-100">{translate("Ghi chú")}</span>
                     <span className="w-100">
-                      {itemDetail?.Desc || "Không có"}
+                      {itemDetail?.Desc || translate("Không có")}
                     </span>
                   </li>
                 )}
@@ -662,15 +660,15 @@ export default class employeeServiceDetail extends React.Component {
                   style={{ maxHeight: "65vh" }}
                 >
                   <div className="item">
-                    <label>Ghi chú</label>
+                    <label>{translate("Ghi chú")}</label>
                     <textarea
-                      placeholder="Nhập ghi chú"
+                      placeholder={translate("Nhập ghi chú")}
                       onChange={this.handleNote}
                       value={Note}
                     ></textarea>
                   </div>
                   <div className="item">
-                    <label>Hình ảnh dịch vụ</label>
+                    <label>{translate("Hình ảnh dịch vụ")}</label>
                     <div className="list-images">
                       <Row>
                         {photos.map((item, index) => (
@@ -695,13 +693,13 @@ export default class employeeServiceDetail extends React.Component {
                             onClick={() => this.handleCamera()}
                           >
                             <TiCameraOutline />
-                            <span>Chụp ảnh</span>
+                            <span>{translate("Chụp ảnh")}</span>
                           </div>
                         </Col>
                         <Col width="33">
                           <div className="list-images__item add-item">
                             <VscCloudUpload />
-                            <span>Upload ảnh</span>
+                            <span>{translate("Upload ảnh")}</span>
                             <input
                               type="file"
                               name="uploadfile"
@@ -719,7 +717,7 @@ export default class employeeServiceDetail extends React.Component {
                     className={`page-btn-order btn-submit-order bg-primary mr-10px`}
                     onClick={() => this.updateDesc(itemDetail.ID)}
                   >
-                    <span>Cập nhật</span>
+                    <span>{translate("Cập nhật")}</span>
                     <div className="loading-icon">
                       <div className="loading-icon__item item-1"></div>
                       <div className="loading-icon__item item-2"></div>
@@ -732,7 +730,7 @@ export default class employeeServiceDetail extends React.Component {
                       className={`page-btn-order btn-submit-order`}
                       onClick={() => this.closeSheet()}
                     >
-                      <span>Đóng</span>
+                      <span>{translate("Đóng")}</span>
                       <div className="loading-icon">
                         <div className="loading-icon__item item-1"></div>
                         <div className="loading-icon__item item-2"></div>
@@ -747,7 +745,7 @@ export default class employeeServiceDetail extends React.Component {
                       }`}
                       onClick={() => this.orderSubmit(itemDetail.ID)}
                     >
-                      <span>Hoàn thành</span>
+                      <span>{translate("Hoàn thành")}</span>
                       <div className="loading-icon">
                         <div className="loading-icon__item item-1"></div>
                         <div className="loading-icon__item item-2"></div>
@@ -766,7 +764,7 @@ export default class employeeServiceDetail extends React.Component {
           photos={photos}
           theme="dark"
           type="popup"
-          popupCloseLinkText="Đóng"
+          popupCloseLinkText={translate("Đóng")}
           navbarOfText="/"
           ref={(el) => {
             this.standaloneDark = el;
@@ -789,8 +787,8 @@ export default class employeeServiceDetail extends React.Component {
                     >
                       <span>
                         {itemDetail && itemDetail.Status === "done"
-                          ? "Xem hình ảnh"
-                          : "Báo cáo xong"}
+                          ? translate("Xem hình ảnh")
+                          : translate("Báo cáo xong")}
                       </span>
                     </button>
                   </div>
@@ -800,14 +798,14 @@ export default class employeeServiceDetail extends React.Component {
                   className={`page-btn-order btn-submit-order`}
                   onClick={() => this.$f7router.back()}
                 >
-                  <span>Đóng</span>
+                  <span>{translate("Đóng")}</span>
                 </button>
               )}
             </>
           )}
           {isLoading && (
             <button className={`page-btn-order btn-submit-order`} disabled>
-              <span>Đang tải ...</span>
+              <span>{translate("Đang tải ...")}</span>
             </button>
           )}
         </Toolbar>
@@ -816,3 +814,4 @@ export default class employeeServiceDetail extends React.Component {
     );
   }
 }
+export default withLanguage(employeeServiceDetail);

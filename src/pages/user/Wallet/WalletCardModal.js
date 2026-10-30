@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import { Button, PageContent, Sheet } from "framework7-react";
 import React, { useEffect, useState } from "react";
 import LoadingDot from "../../../components/Loading/LoadingDot";
@@ -5,8 +7,6 @@ import { formatPriceVietnamese } from "../../../constants/format";
 import userService from "../../../service/user.service";
 import Skeleton from "react-loading-skeleton";
 import moment from "moment";
-import "moment/locale/vi";
-moment.locale("vi");
 
 function WalletCardModal({ sheetOpened, hideOpenSheet }) {
   const [content, setContent] = useState([]);
@@ -52,24 +52,18 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
             <div className="content-list">
               {
                 sheetOpened.item.gia_tri_the !== sheetOpened.item.gia_tri_chi_tieu && <div className="item">
-                  <div className="title">
-                    Giá trị thẻ tiền
-                    <span className="price">
+                  <div className="title">{translate("Giá trị thẻ tiền")}<span className="price">
                       ( {formatPriceVietnamese(sheetOpened.item.gia_tri_the)} )
                     </span>
                   </div>
                   {(sheetOpened.item.gioi_han_sp > 0 ||
                     sheetOpened.item.gioi_han_dv > 0) && (
                       <div className="value">
-                        <span>
-                          Sản phẩm :
-                          <span className="price">
+                        <span>{translate("Sản phẩm :")}<span className="price">
                             {formatPriceVietnamese(sheetOpened.item.gioi_han_sp)}
                           </span>
                         </span>
-                        <span>
-                          Dịch vụ :
-                          <span className="price">
+                        <span>{translate("Dịch vụ :")}<span className="price">
                             {formatPriceVietnamese(sheetOpened.item.gioi_han_dv)}
                           </span>
                         </span>
@@ -79,9 +73,7 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
               }
 
               <div className="item">
-                <div className="title">
-                  Giá trị chi tiêu
-                  <span className="price">
+                <div className="title">{translate("Giá trị chi tiêu")}<span className="price">
                     ( {formatPriceVietnamese(sheetOpened.item.gia_tri_chi_tieu)}
                     )
                   </span>
@@ -89,17 +81,13 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
                 {(sheetOpened.item.gia_tri_chi_tieu_dv > 0 ||
                   sheetOpened.item.gia_tri_chi_tieu_sp > 0) && (
                     <div className="value">
-                      <span>
-                        Sản phẩm :
-                        <span className="price">
+                      <span>{translate("Sản phẩm :")}<span className="price">
                           {formatPriceVietnamese(
                             sheetOpened.item.gia_tri_chi_tieu_sp
                           )}
                         </span>
                       </span>
-                      <span>
-                        Dịch vụ :
-                        <span className="price">
+                      <span>{translate("Dịch vụ :")}<span className="price">
                           {formatPriceVietnamese(
                             sheetOpened.item.gia_tri_chi_tieu_dv
                           )}
@@ -109,24 +97,18 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
                   )}
               </div>
               <div className="item">
-                <div className="title">
-                  Đã chi tiêu
-                  <span className="price">
+                <div className="title">{translate("Đã chi tiêu")}<span className="price">
                     ({formatPriceVietnamese(sheetOpened.item.su_dung)})
                   </span>
                 </div>
                 {(sheetOpened.item.su_dung_sp > 0 ||
                   sheetOpened.item.su_dung_dv > 0) && (sheetOpened.item.gioi_han_dv !== 0 || sheetOpened.item.gioi_han_sp !== 0 || sheetOpened.item.gia_tri_chi_tieu_dv !== 0 || sheetOpened.item.gia_tri_chi_tieu_sp !== 0) && (
                     <div className="value">
-                      <span>
-                        Sản phẩm :
-                        <span className="price">
+                      <span>{translate("Sản phẩm :")}<span className="price">
                           {formatPriceVietnamese(sheetOpened.item.su_dung_sp)}
                         </span>
                       </span>
-                      <span>
-                        Dịch vụ :
-                        <span className="price">
+                      <span>{translate("Dịch vụ :")}<span className="price">
                           {formatPriceVietnamese(sheetOpened.item.su_dung_dv)}
                         </span>
                       </span>
@@ -134,9 +116,7 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
                   )}
               </div>
               <div className="item">
-                <div className="title">
-                  Còn lại
-                  <span className="price">
+                <div className="title">{translate("Còn lại")}<span className="price">
                     (
                     {formatPriceVietnamese(
                       sheetOpened.item.gia_tri_chi_tieu -
@@ -148,18 +128,14 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
                 {sheetOpened.item.gia_tri_chi_tieu_sp -
                   sheetOpened.item.su_dung_sp > 0 || sheetOpened.item.gia_tri_chi_tieu_dv - sheetOpened.item
                     .su_dung_dv ? <div className="value">
-                  <span>
-                    Sản phẩm :
-                    <span className="price">
+                  <span>{translate("Sản phẩm :")}<span className="price">
                       {formatPriceVietnamese(
                         sheetOpened.item.gia_tri_chi_tieu_sp -
                         sheetOpened.item.su_dung_sp
                       )}
                     </span>
                   </span>
-                  <span>
-                    Dịch vụ :
-                    <span className="price">
+                  <span>{translate("Dịch vụ :")}<span className="price">
                       {formatPriceVietnamese(
                         sheetOpened.item.gia_tri_chi_tieu_dv - sheetOpened.item
                           .su_dung_dv
@@ -170,7 +146,7 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
               </div>
             </div>
             <div className="history-list">
-              <div className="history-list-title">Lịch sử sử dụng</div>
+              <div className="history-list-title">{translate("Lịch sử sử dụng")}</div>
               <div className="wallet-history__list">
                 <ul>
                   {loading &&
@@ -210,7 +186,7 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
                         </div>
                         <div className="note">{item.san_pham}</div>
                       </li>
-                    ))}</ul>) : "Chưa có lịch sử"}
+                    ))}</ul>) : translate("Chưa có lịch sử")}
                 </React.Fragment>}
 
               </div>
@@ -222,4 +198,4 @@ function WalletCardModal({ sheetOpened, hideOpenSheet }) {
   );
 }
 
-export default WalletCardModal;
+export default withLanguage(WalletCardModal);

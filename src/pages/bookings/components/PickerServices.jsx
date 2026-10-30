@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../i18n/react";
+import { translate } from "../../../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -124,16 +126,14 @@ function PickerServices({ children, onChange, value, values }) {
                     style={{
                       borderBottom: "3px solid #F3F6F9",
                     }}
-                  >
-                    Dịch vụ thực hiện
-                  </div>
+                  >{translate("Dịch vụ thực hiện")}</div>
                   <div
                     style={{
                       flexGrow: "1",
                       overflow: "auto",
                     }}
                   >
-                    {isLoading && <div className="p-15px">Đang tải ...</div>}
+                    {isLoading && <div className="p-15px">{translate("Đang tải ...")}</div>}
                     {!isLoading && (
                       <>
                         {data &&
@@ -158,7 +158,7 @@ function PickerServices({ children, onChange, value, values }) {
                                   <div className="fw-300 text-muted mt-2px">
                                     {item.Beds.map(
                                       (bed) =>
-                                        `${bed.Title} (Còn ${bed.Available})`,
+                                        translate("{{value0}} (Còn {{value1}})", { value0: bed.Title, value1: bed.Available }),
                                     ).join(", ")}
                                   </div>
                                 )}
@@ -188,9 +188,7 @@ function PickerServices({ children, onChange, value, values }) {
                             </div>
                           ))}
                         {(!data || data.length === 0) && (
-                          <div className="p-15px">
-                            Không có dịch vụ đặt lịch ?
-                          </div>
+                          <div className="p-15px">{translate("Không có dịch vụ đặt lịch ?")}</div>
                         )}
                       </>
                     )}
@@ -206,4 +204,4 @@ function PickerServices({ children, onChange, value, values }) {
   );
 }
 
-export default PickerServices;
+export default withLanguage(PickerServices);

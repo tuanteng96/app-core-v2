@@ -1,3 +1,5 @@
+import { withLanguage } from "../../i18n/react";
+import { translate } from "../../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { f7, Link, Navbar, Page, Subnavbar } from "framework7-react";
 import PickerAdd from "./components/PickerAdd";
@@ -182,12 +184,11 @@ const ChartWithScroll = ({
               borderBottom: "1px solid #d9d9d9",
             }}
           >
-            <div>
-              Ngày {CrDate}/{moment(filters.CrDate).format("YYYY")}
+            <div>{translate("Ngày ")}{CrDate}/{moment(filters.CrDate).format("YYYY")}
             </div>
           </div>
           <div className="text-center">
-            <div>Số lần</div>
+            <div>{translate("Số lần")}</div>
             <div
               className="fw-600 pt-2px"
               style={{
@@ -196,10 +197,10 @@ const ChartWithScroll = ({
             >
               {sub.count}
             </div>
-            <div className="text-muted">lần</div>
+            <div className="text-muted">{translate("lần")}</div>
           </div>
           <div className="text-center">
-            <div>Tổng</div>
+            <div>{translate("Tổng")}</div>
             <div
               className="fw-600 pt-2px"
               style={{
@@ -211,7 +212,7 @@ const ChartWithScroll = ({
             <div className="text-muted">ml</div>
           </div>
           <div className="text-center">
-            <div>Trung bình</div>
+            <div>{translate("Trung bình")}</div>
             <div
               className="fw-600 pt-2px"
               style={{
@@ -220,7 +221,7 @@ const ChartWithScroll = ({
             >
               {sub.avg}
             </div>
-            <div className="text-muted">ml/lần</div>
+            <div className="text-muted">{translate("ml/lần")}</div>
           </div>
         </div>
         <div className="mt-15px position-relative">
@@ -261,11 +262,9 @@ const ChartWithScroll = ({
                         </span>
                       </div>
                       <div style={chipGroup}>
-                        <span style={chip("rgb(255,183,197)", "#000")}>
-                          Phải {time?.ParseData2?.LeftChest || 0} ml
+                        <span style={chip("rgb(255,183,197)", "#000")}>{translate("Phải ")}{time?.ParseData2?.LeftChest || 0} ml
                         </span>
-                        <span style={chip("rgb(173,216,230)", "#000")}>
-                          Trái {time?.ParseData2?.RightChest || 0} ml
+                        <span style={chip("rgb(173,216,230)", "#000")}>{translate("Trái ")}{time?.ParseData2?.RightChest || 0} ml
                         </span>
                       </div>
                       {time?.ParseData2?.Desc && (
@@ -311,7 +310,7 @@ const ChartWithScrollTotal = ({ options, onChangeDetail }) => {
   );
 };
 
-export default class extends React.Component {
+export default withLanguage(class extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -319,7 +318,7 @@ export default class extends React.Component {
         options: {
           title: { show: false },
           tooltip: { show: false, axisPointer: { type: "none" } },
-          legend: { data: ["Ngực phải", "Ngực trái"] },
+          legend: { data: [translate("Ngực phải"), translate("Ngực trái")] },
           grid: {
             left: 60, // giữ khoảng trống cho trục Y
             right: 15,
@@ -356,7 +355,7 @@ export default class extends React.Component {
           ],
           series: [
             {
-              name: "Ngực phải",
+              name: translate("Ngực phải"),
               type: "bar",
               stack: "total",
               data: getMonthDays(new Date()).map(() => 0),
@@ -379,7 +378,7 @@ export default class extends React.Component {
               formatter: (params) => (params.value > 0 ? params.value : ""),
             },
             {
-              name: "Ngực trái",
+              name: translate("Ngực trái"),
               type: "bar",
               stack: "total",
               data: getMonthDays(new Date()).map(() => 0),
@@ -441,7 +440,7 @@ export default class extends React.Component {
           ],
           series: [
             {
-              name: "Tổng",
+              name: translate("Tổng"),
               type: "bar",
               stack: "total",
               data: getMonthDays(new Date()).map(() => 0),
@@ -629,7 +628,7 @@ export default class extends React.Component {
               </Link>
             </div>
             <div className="page-navbar__title">
-              <span className="title">Biểu đồ hút sữa</span>
+              <span className="title">{translate("Biểu đồ hút sữa")}</span>
             </div>
             <div
               className="page-navbar__back"
@@ -650,9 +649,7 @@ export default class extends React.Component {
                         fontSize: "14px",
                         lineHeight: "16px",
                       }}
-                    >
-                      + Thêm
-                    </div>
+                    >{translate("+ Thêm")}</div>
                   </Link>
                 )}
               </PickerAdd>
@@ -675,12 +672,12 @@ export default class extends React.Component {
                 headerFormat="DD/MM/YYYY"
                 config={{
                   month: {
-                    caption: "Tháng",
+                    caption: translate("Tháng"),
                     format: "M",
                     step: 1,
                   },
                   year: {
-                    caption: "Năm",
+                    caption: translate("Năm"),
                     format: "YYYY",
                     step: 1,
                   },
@@ -738,9 +735,7 @@ export default class extends React.Component {
               style={{
                 color: "var(--ezs-color)",
               }}
-            >
-              Hiển thị biểu đồ chi tiết
-            </div>
+            >{translate("Hiển thị biểu đồ chi tiết")}</div>
             <div
               className="position-absolute right-15px"
               onClick={() => {
@@ -754,7 +749,7 @@ export default class extends React.Component {
                     this.onChangeDetail(null, !isDetail);
                   } else {
                     toast.warning(
-                      "Mom nhấn vào cột ở đồ thị bên trên để xem chi tiết từng ngày nhé !",
+                      translate("Mom nhấn vào cột ở đồ thị bên trên để xem chi tiết từng ngày nhé !"),
                       {
                         position: toast.POSITION.TOP_CENTER,
                         autoClose: 1000,
@@ -807,10 +802,7 @@ export default class extends React.Component {
                 <div
                   className="text-center mt-20px px-30px"
                   style={{ fontSize: 14, fontStyle: "italic" }}
-                >
-                  Mom nhấn vào cột ở đồ thị bên trên để xem chi tiết từng ngày
-                  nhé !
-                </div>
+                >{translate("Mom nhấn vào cột ở đồ thị bên trên để xem chi tiết từng ngày nhé !")}</div>
               </div>
             )}
 
@@ -835,4 +827,4 @@ export default class extends React.Component {
       </Page>
     );
   }
-}
+});

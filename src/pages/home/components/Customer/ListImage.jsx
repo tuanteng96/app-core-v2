@@ -1,3 +1,5 @@
+import { withLanguage } from "../../../../i18n/react";
+import { translate } from "../../../../i18n";
 import React from "react";
 import NewsDataService from "../../../../service/news.service";
 import Slider from "react-slick";
@@ -6,7 +8,7 @@ import SkeletonCustomer from "../Customer/SkeletonCustomer";
 import { FaCheck } from "react-icons/fa";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 
-export default class ListImage extends React.Component {
+class ListImage extends React.Component {
   constructor() {
     super();
     this.state = {
@@ -87,7 +89,7 @@ export default class ListImage extends React.Component {
     if (arrPhotoCustomer && arrPhotoCustomer.length > 0) {
       return (
         <div className="home-page__client">
-          <div className="title">Ảnh khách hàng</div>
+          <div className="title">{translate("Ảnh khách hàng")}</div>
           {!isLoading && (
             <React.Fragment>
               <div className="box">
@@ -108,8 +110,8 @@ export default class ListImage extends React.Component {
                 />
               </div>
               <div className="note">
-                <span>After</span>
-                <span>Before</span>
+                <span>{translate("Sau")}</span>
+                <span>{translate("Trước")}</span>
               </div>
               <div className="list-client">
                 <Slider {...settingsPhoto}>
@@ -149,3 +151,4 @@ export default class ListImage extends React.Component {
     return "";
   }
 }
+export default withLanguage(ListImage);
