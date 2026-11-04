@@ -14,6 +14,7 @@ import SelectStock from "../../components/SelectStock";
 import CartToolBar from "../../components/CartToolBar";
 import ToolBarBottom from "../../components/ToolBarBottom";
 import NotificationIcon from "../../components/NotificationIcon";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 import {
   getUser,
   setStockIDStorage,
@@ -287,6 +288,7 @@ export default withLanguage(class extends React.Component {
               <div className="menu">
                 <CartToolBar />
                 <NotificationIcon />
+                <LanguageSwitcher />
               </div>
             </div>
           </div>

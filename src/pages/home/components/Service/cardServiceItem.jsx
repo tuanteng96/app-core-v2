@@ -1,5 +1,5 @@
 import { withLanguage } from "../../../../i18n/react";
-import { translate } from "../../../../i18n";
+import { getLanguage, translate } from "../../../../i18n";
 import React from "react";
 import { Link } from "framework7-react";
 import { PopupConfirm } from "../PopupConfirm";
@@ -8,6 +8,7 @@ import { getStockIDStorage, getUser } from "../../../../constants/user";
 import { toast } from "react-toastify";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 import { Animated } from "react-animated-css";
+import { translateHelpers } from "../../../../constants/translateHelpers";
 
 class CardServiceItem extends React.Component {
   constructor() {
@@ -74,6 +75,8 @@ class CardServiceItem extends React.Component {
   };
 
   render() {
+    const language = getLanguage();
+
     const item = this.props.item;
     const { initialValues, show, btnLoading } = this.state;
 
@@ -84,11 +87,16 @@ class CardServiceItem extends React.Component {
             src={toAbsoluteUrl(`/Upload/image/${item.FileName}`)}
             alt={item.Title}
             style={{
-              animation: item.Title.toUpperCase().indexOf("ĐÁNH GIÁ") > -1 ? "tada 2s linear infinite" : "none"
+              animation:
+                item.Title.toUpperCase().indexOf("ĐÁNH GIÁ") > -1
+                  ? "tada 2s linear infinite"
+                  : "none",
             }}
           />
 
-          <div className="text">{item.Title}</div>
+          <div className="text">
+            {translateHelpers.translateApiText({ key: item.Title })}
+          </div>
         </Link>
         <PopupConfirm
           initialValue={initialValues}

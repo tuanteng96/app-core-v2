@@ -74,6 +74,18 @@ function load(language, activeLanguage) {
 
 (async () => {
   const app = load();
+  const helperContext = {
+    exports: {},
+    require: name => name === '../i18n' ? app : require(name),
+  };
+  vm.runInNewContext(babel.transformFileSync(path.join(root, 'src/constants/translateHelpers.js'), {
+    plugins: ['@babel/plugin-transform-modules-commonjs'],
+  }).code, helperContext);
+  const { translateApiText } = helperContext.exports.translateHelpers;
+  assert.equal(translateApiText({ key: ' Đặt lịch ; Booking ', type: 0 }), 'Đặt lịch');
+  assert.equal(translateApiText({}), '');
+  assert.equal(translateApiText({ key: null }), null);
+  assert.equal(translateApiText({ key: 'Đặt lịch;Booking', type: 1 }), 'Đặt lịch;Booking');
   const schemaContext = {
     exports: {},
     require: name => name.endsWith('/i18n/react') ? { withLanguage: Component => Component }
@@ -91,6 +103,9 @@ function load(language, activeLanguage) {
   assert.equal(app.translate('Tài khoản'), 'Tài khoản');
   assert.equal(app.document.documentElement.lang, 'vi');
   await app.changeLanguage('en');
+  assert.equal(translateApiText({ key: ' Đặt lịch ; Booking ' }), 'Booking');
+  assert.equal(translateApiText({ key: 'Đặt lịch' }), 'Đặt lịch');
+  assert.equal(translateApiText({ key: 'Đặt lịch;' }), 'Đặt lịch');
   await assert.rejects(schema.validateAt('password', { password: 'a' }), error => error.message === 'Password must contain at least 4 characters.');
   assert.equal(app.translateMessage('Vui lòng nhập mật khẩu.'), 'Please enter your password.');
   assert.equal(app.translate('Tài khoản'), 'Account');
@@ -114,6 +129,7 @@ function load(language, activeLanguage) {
   await app.changeLanguage('fr');
   assert.equal(app.getLanguage(), 'en');
   await app.changeLanguage('vi');
+  assert.equal(translateApiText({ key: 'Đặt lịch;Booking' }), 'Đặt lịch');
   assert.equal(app.translateMessage('Please enter your password.'), 'Vui lòng nhập mật khẩu.');
   assert.equal(app.translateMessage('A custom server error'), 'A custom server error');
   assert.deepEqual(events, [['en', 'en'], ['vi', 'vi']]);

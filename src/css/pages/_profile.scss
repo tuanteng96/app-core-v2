@@ -15,18 +15,30 @@
 .profile-language-sheet {
     font-size: var(--f7-font-size);
     background: #fff;
-    border-radius: 16px 16px 0 0;
-    padding: 16px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+    border-radius: 24px 24px 0 0;
+    padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
     max-height: 90vh;
     overflow-y: auto;
+
+    &::before {
+        content: "";
+        display: block;
+        width: 36px;
+        height: 4px;
+        margin: 0 auto 12px;
+        border-radius: 4px;
+        background: #e5e7eb;
+    }
 
     &__header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 20px;
-        color: #333;
+        margin-bottom: 16px;
+        color: #222;
+        font-size: calc(var(--f7-font-size) + 2px);
+        font-weight: 600;
     }
 
     button {
@@ -41,59 +53,107 @@
         justify-content: center;
         width: 44px;
         height: 44px;
-        margin-right: -12px;
+        margin-right: -8px;
         background: transparent;
-        color: #222;
-        font-size: 24px !important;
+        color: #6b7280;
+        border-radius: 50%;
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+        &:active {
+            background: #f3f4f6;
+        }
     }
 
     &__option {
         display: block;
         position: relative;
         cursor: pointer;
-        text-align: center;
-
         & + & {
-            border-top: 1px solid #f0f0f0;
+            margin-top: 10px;
         }
-
         input {
             position: absolute;
             width: 1px;
             height: 1px;
             opacity: 0;
         }
-
-        span {
-            display: block;
-            padding: 20px 0;
-            font-size: inherit;
-            line-height: 1.5;
-            color: #222;
+        input:checked + .profile-language-sheet__row {
+            border-color: $color-app;
+            background: #fafafa;
+            .profile-language-sheet__check {
+                background: $color-app;
+                border-color: $color-app;
+                svg {
+                    opacity: 1;
+                }
+            }
         }
-
-        input:checked + span {
-            color: $color-app;
-            font-weight: 600;
-        }
-
-        input:focus-visible + span {
+        input:focus-visible + .profile-language-sheet__row {
             outline: 2px solid $color-app;
-            outline-offset: -2px;
-            border-radius: 8px;
+            outline-offset: 3px;
+        }
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 68px;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        color: #222;
+        transition: border-color .15s ease, background-color .15s ease;
+    }
+
+    &__flag {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+    }
+
+    &__name {
+        flex: 1;
+        text-align: left;
+        line-height: 1.5;
+    }
+
+    &__check {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        border: 1.5px solid #d1d5db;
+        border-radius: 50%;
+        color: #fff;
+        svg {
+            width: 11px;
+            height: 11px;
+            opacity: 0;
         }
     }
 
     &__save {
         display: block;
         width: 100%;
-        min-height: 52px;
-        margin-top: 32px;
-        border-radius: 28px;
+        min-height: 50px;
+        margin-top: 24px;
+        border-radius: 14px;
         background: $color-app;
         color: #fff;
         font-weight: 600 !important;
-        text-transform: uppercase;
+        &:active {
+            opacity: .85;
+        }
     }
 }
 

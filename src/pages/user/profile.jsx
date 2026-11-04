@@ -1,10 +1,11 @@
 import { withLanguage } from "../../i18n/react";
-import { translate, clearSessionStorage, getLanguage, changeLanguage } from "../../i18n";
+import { translate, clearSessionStorage, getLanguage } from "../../i18n";
 import React from "react";
 import { checkAvt, formatPriceVietnamese } from "../../constants/format";
 import { getUser, app_request, setUserStorage } from "../../constants/user";
-import { Page, Link, Toolbar, f7, Navbar, Sheet } from "framework7-react";
+import { Page, Link, Toolbar, f7, Navbar } from "framework7-react";
 import ToolBarBottom from "../../components/ToolBarBottom";
+import LanguageSheet from "../../components/LanguageSheet";
 import UserService from "../../service/user.service";
 import { REMOVE_BADGE, SEND_TOKEN_FIREBASE } from "../../constants/prom21";
 import { iOS } from "../../constants/helpers";
@@ -19,7 +20,6 @@ export default withLanguage(class extends React.Component {
       memberInfo: getUser() || {},
       isLoading: true,
       showPreloader: false,
-      draftLanguage: "vi",
       languageSheetOpened: false,
     };
   }
@@ -237,7 +237,7 @@ export default withLanguage(class extends React.Component {
   }
 
   render() {
-    const { memberInfo, isLoading, draftLanguage, languageSheetOpened } = this.state;
+    const { memberInfo, isLoading, languageSheetOpened } = this.state;
     const language = getLanguage();
 
     const showOTP = !!window?.GlobalConfig?.Admin?.TransactionOTP;
@@ -729,7 +729,6 @@ export default withLanguage(class extends React.Component {
                   href="#"
                   noLinkClass
                   onClick={() => this.setState({
-                    draftLanguage: language,
                     languageSheetOpened: true,
                   })}
                   className="d--f jc--sb ai--c position-relative text-black"
@@ -754,55 +753,10 @@ export default withLanguage(class extends React.Component {
             </div>
           )}
         </div>
-        <Sheet
-          className="profile-language-sheet"
-          style={{ height: "auto" }}
+        <LanguageSheet
           opened={languageSheetOpened}
-          onSheetClosed={() => this.setState({ languageSheetOpened: false })}
-          backdrop
-          closeOnEscape
-        >
-          <div className="profile-language-sheet__header">
-            <div id="profile-language-title">{translate("Ngôn ngữ")}</div>
-            <button
-              type="button"
-              className="profile-language-sheet__close"
-              aria-label={translate("Đóng")}
-              onClick={() => this.setState({ languageSheetOpened: false })}
-            >
-              <i className="las la-times" aria-hidden="true"></i>
-            </button>
-          </div>
-          <div role="radiogroup" aria-labelledby="profile-language-title">
-            {[
-              { value: "vi", label: "Tiếng Việt" },
-              { value: "en", label: "English" },
-            ].map((option) => (
-              <label className="profile-language-sheet__option" key={option.value}>
-                <input
-                  type="radio"
-                  name="profile-language"
-                  value={option.value}
-                  checked={draftLanguage === option.value}
-                  onChange={() => this.setState({ draftLanguage: option.value })}
-                />
-                <span>{option.label}</span>
-              </label>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="profile-language-sheet__save"
-            onClick={async () => {
-              if (draftLanguage === language) {
-                this.setState({ languageSheetOpened: false });
-                return;
-              }
-              await changeLanguage(draftLanguage);
-              this.setState({ languageSheetOpened: false });
-            }}
-          >{translate("Lưu")}</button>
-        </Sheet>
+          onClose={() => this.setState({ languageSheetOpened: false })}
+        />
         <Toolbar tabbar position="bottom">
           <ToolBarBottom />
         </Toolbar>

@@ -5,10 +5,12 @@ import ReactHtmlParser from "react-html-parser";
 import SkeletonNews from "../news/SkeletonNews";
 import NewsDataService from "../../../../service/news.service";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
+import { getLanguage, subscribeLanguage } from "../../../../i18n";
 
 export default class NewsList extends React.Component {
   constructor() {
     super();
+    this.requestId = 0;
     this.state = {
       width: window.innerWidth,
       isLoading: true,
@@ -16,8 +18,13 @@ export default class NewsList extends React.Component {
     };
   }
   componentDidMount() {
-    this.getNewsAll();
-    this.getInfoCate();
+    this.unsubscribeLanguage = subscribeLanguage(this.loadNews);
+    this.loadNews();
+  }
+
+  componentWillUnmount() {
+    this.unsubscribeLanguage();
+    this.requestId++;
   }
   handStyle = () => {
     const _width = this.state.width - 120;
@@ -26,26 +33,25 @@ export default class NewsList extends React.Component {
     });
   };
 
-  getNewsAll = () => {
-    NewsDataService.getNewsIdCate("835")
-      .then((response) => {
-        const arrNews = response.data.data;
+  loadNews = () => {
+    const categoryId = window.GlobalConfig?.APP?.language?.[getLanguage()]?.tintuc_cateid || "835";
+    const requestId = ++this.requestId;
+    this.setState({ isLoading: true, arrNews: null, NewTitle: null });
+    Promise.all([
+      NewsDataService.getNewsIdCate(categoryId),
+      NewsDataService.getInfoCate(categoryId),
+    ])
+      .then(([news, category]) => {
+        if (requestId !== this.requestId) return;
         this.setState({
-          arrNews: arrNews,
+          arrNews: news.data.data,
+          NewTitle: category.data.data,
           isLoading: false,
         });
       })
       .catch((e) => {
-        console.log(e);
-      });
-  };
-
-  getInfoCate = () => {
-    NewsDataService.getInfoCate("835")
-      .then(({ data }) => {
-        this.setState({ NewTitle: data.data });
-      })
-      .catch((e) => {
+        if (requestId !== this.requestId) return;
+        this.setState({ isLoading: false });
         console.log(e);
       });
   };

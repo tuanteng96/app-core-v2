@@ -1,5 +1,5 @@
 import { withLanguage } from "../../../../../i18n/react";
-import { translate } from "../../../../../i18n";
+import { getLanguage, translate } from "../../../../../i18n";
 import React from "react";
 import { getStockIDStorage } from "../../../../../constants/user";
 import ShopDataService from "../../../../../service/shop.service";
@@ -44,7 +44,8 @@ class CategoriesList extends React.Component {
         const arrCate = response.data;
         const arrCateNew = arrCate.filter((item) => item.IsPublic !== 0);
         arrCateNew.unshift({
-          Title: translate("Tất cả"),
+          Title: translate("Tất cả", { lng: "vi" }),
+          TitleSEO: translate("Tất cả", { lng: "en" }),
           ID: cateID,
         });
 
@@ -59,6 +60,7 @@ class CategoriesList extends React.Component {
   };
 
   render() {
+    const language = getLanguage();
     const { arrCate, activeId, loading } = this.state;
 
     if (this.props.id === "hot") return "";
@@ -93,7 +95,7 @@ class CategoriesList extends React.Component {
                 onClick={() => this.props.changeCate(item)}
                 key={index}
               >
-                {item.Title}
+                {language === "en" ? (item.TitleSEO || item.Title) : item.Title}
               </Link>
             );
           })}
