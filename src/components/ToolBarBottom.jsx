@@ -1,5 +1,5 @@
 import { withLanguage } from "../i18n/react";
-import { translate } from "../i18n";
+import { getLanguage, subscribeLanguage, translate } from "../i18n";
 import React from "react";
 import { f7, f7ready, Link, List, ListItem, Popover } from "framework7-react";
 import { getRightTree, getStockIDStorage, getUser } from "../constants/user";
@@ -18,6 +18,7 @@ import { PickerMenuBase } from "./Picker";
 class ToolBarCustom extends React.Component {
   constructor() {
     super();
+    this.menuRequestId = 0;
     this.isUnmounted = false;
     this.mainView = null;
     this.handleRouteChange = null;
@@ -36,6 +37,7 @@ class ToolBarCustom extends React.Component {
       $$(".js-toolbar-bottom").find("a").eq(1).addClass("js-active");
     }
     if (window?.GlobalConfig?.APP?.UIBase) {
+      this.unsubscribeLanguage = subscribeLanguage(this.getMenuShop);
       this.getMenuShop();
     }
 
@@ -55,6 +57,8 @@ class ToolBarCustom extends React.Component {
   }
 
   componentWillUnmount() {
+    this.unsubscribeLanguage?.();
+    this.menuRequestId++;
     this.isUnmounted = true;
     if (this.mainView && this.handleRouteChange) {
       this.mainView.off("routeChange", this.handleRouteChange);
@@ -105,8 +109,11 @@ class ToolBarCustom extends React.Component {
   }
 
   getMenuShop = () => {
-    AdvDataService.getMenuShop()
+    const requestId = ++this.menuRequestId;
+    this.safeSetState({ isLoading: true, arrCateAdv: [] });
+    AdvDataService.getMenuShop(getLanguage() === "en" ? "APP.MUAHANG_EN" : "APP.MUAHANG")
       .then((response) => {
+        if (requestId !== this.menuRequestId) return;
         const arrCateAdv = response.data.data;
         this.safeSetState({
           arrCateAdv: arrCateAdv,

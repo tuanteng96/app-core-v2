@@ -198,48 +198,6 @@ class SelectStock extends React.Component {
               ))}
           </div>
         </ActionsGroup>
-        {/* {window?.GlobalConfig?.APP?.isMulti && (
-          <ActionsGroup>
-            <ActionsButton
-              className="fw-400"
-              color="red"
-              onClick={() => {
-                f7.dialog.confirm("Bạn muốn thay đổi chi nhánh ?", async () => {
-                  if (getUser()) {
-                    SEND_TOKEN_FIREBASE().then(async (response) => {
-                      if (!response.error && response.Token) {
-                        const { ID, acc_type } = getUser();
-                        await userService.authRemoveFirebase({
-                          Token: response.Token,
-                          ID: ID,
-                          Type: acc_type,
-                        });
-                      } else {
-                        app_request("unsubscribe", "");
-                      }
-
-                      iOS() && REMOVE_BADGE();
-
-                      window.hasReport = false;
-                      
-                      await clearSessionStorage();
-
-                      f7.dialog.close();
-                      f7.views.main.router.navigate("/");
-                    });
-                    window.UnSubscribe && window.UnSubscribe()
-                  } else {
-                    f7.dialog.close();
-                    await clearSessionStorage();
-                    f7.views.main.router.navigate("/");
-                  }
-                });
-              }}
-            >
-              Đổi chi nhánh
-            </ActionsButton>
-          </ActionsGroup>
-        )} */}
 
         <ActionsGroup>
           <ActionsButton color="red">{translate("Đóng")}</ActionsButton>

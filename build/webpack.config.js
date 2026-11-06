@@ -125,7 +125,16 @@ module.exports = {
                     }),
                     'css-loader',
                     'postcss-loader',
-                    'sass-loader',
+                    {
+                        loader: 'sass-loader',
+                        options: {
+                            sassOptions: {
+                                // Webpack 4 / sass-loader 10 still require the legacy API.
+                                // Keep @import warnings quiet until the SCSS module migration.
+                                silenceDeprecations: ['legacy-js-api', 'import'],
+                            },
+                        },
+                    },
                 ],
             },
             {

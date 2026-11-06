@@ -1,9 +1,11 @@
+@use 'sass:map';
+
 @mixin createClasses($maps...) {
     @each $map in $maps {
-        $propertyName: map-get($map, "name");
-        $propertyPrefix: map-get($map, "prefix");
+        $propertyName: map.get($map, "name");
+        $propertyPrefix: map.get($map, "prefix");
         @each $value,
-        $key in map-get($map, "values") {
+        $key in map.get($map, "values") {
             .#{$propertyPrefix}#{$value} {
                 #{$propertyName}: #{$key} !important;
             }

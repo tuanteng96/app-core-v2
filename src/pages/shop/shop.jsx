@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { getLanguage, subscribeLanguage, translate } from "../../i18n";
 import React from "react";
 import { Page, Link, Toolbar, Navbar } from "framework7-react";
 import AdvDataService from "../../service/adv.service";
@@ -13,6 +13,7 @@ import CartToolBar from "../../components/CartToolBar";
 export default withLanguage(class extends React.Component {
   constructor() {
     super();
+    this.menuRequestId = 0;
     this.state = {
       arrCateAdv: [],
       isLoading: true,
@@ -23,12 +24,21 @@ export default withLanguage(class extends React.Component {
   }
 
   componentDidMount() {
+    this.unsubscribeLanguage = subscribeLanguage(this.getMenuShop);
     this.getMenuShop();
   }
 
+  componentWillUnmount() {
+    this.unsubscribeLanguage();
+    this.menuRequestId++;
+  }
+
   getMenuShop = () => {
-    AdvDataService.getMenuShop()
+    const requestId = ++this.menuRequestId;
+    this.setState({ isLoading: true, arrCateAdv: [] });
+    AdvDataService.getMenuShop(getLanguage() === "en" ? "APP.MUAHANG_EN" : "APP.MUAHANG")
       .then((response) => {
+        if (requestId !== this.menuRequestId) return;
         const arrCateAdv = response.data.data;
         this.setState({
           arrCateAdv: arrCateAdv,

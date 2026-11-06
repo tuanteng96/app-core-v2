@@ -1,16 +1,17 @@
 import { withLanguage } from "../../../i18n/react";
-import { translate } from "../../../i18n";
+import { getLanguage, translate } from "../../../i18n";
 import React from "react";
 import { useQuery } from "react-query";
 import NewsDataService from "../../../service/news.service";
 import { fixedContentDomain } from "../../../constants/helpers";
 
 function PolicyContent() {
+  const categoryName = window.GlobalConfig?.APP?.language?.[getLanguage()]?.dieu_khoan_su_dung_catename || "Điều khoản sử dụng";
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["Policy"],
+    queryKey: ["Policy", getLanguage(), categoryName],
     queryFn: async () => {
       const { data } =
-        await NewsDataService.getNewsNameCate("Điều khoản sử dụng");
+        await NewsDataService.getNewsNameCate(categoryName);
       let rs = [];
 
       if (data?.data && data?.data.length > 0) {

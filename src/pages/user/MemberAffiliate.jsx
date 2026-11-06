@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { getLanguage, translate } from "../../i18n";
 import React, { Fragment, useState } from "react";
 import {
   Page,
@@ -100,7 +100,7 @@ const svgStyle = {
   height: "1.5rem",
 };
 
-function PickerView({ children }) {
+function PickerView({ children, data }) {
   let [visible, setVisible] = useState(false);
 
   return (
@@ -156,7 +156,7 @@ function PickerView({ children }) {
                       overflow: "auto",
                     }}
                   >
-                    {window?.GlobalConfig?.APP?.quy_dinh_aff}
+                    {data}
                   </div>
                   <div className="p-15px" style={{ gap: "12px" }}>
                     <div
@@ -323,8 +323,8 @@ export default withLanguage(class extends React.Component {
           className="page-render page-voucher"
           style={{ background: "#f8fafc" }}
         >
-          {window?.GlobalConfig?.APP?.quy_dinh_aff && (
-            <PickerView data={window?.GlobalConfig?.APP?.quy_dinh_aff}>
+          {window?.GlobalConfig?.APP?.[getLanguage() === "en" ? "quy_dinh_aff_en" : "quy_dinh_aff"] && (
+            <PickerView data={window?.GlobalConfig?.APP?.[getLanguage() === "en" ? "quy_dinh_aff_en" : "quy_dinh_aff"]}>
               {({ open }) => (
                 <div className="text-center text-primary fw-600 mb-20px mt-8px text-underline" onClick={open}>{translate("Chính sách & Điều khoản chương trình")}</div>
               )}

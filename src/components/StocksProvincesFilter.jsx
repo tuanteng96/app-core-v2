@@ -168,7 +168,7 @@ function StocksProvincesFilter({
               className="las la-times position-absolute text-white"
               style={{
                 fontSize: "35px",
-                bottom: "52%",
+                bottom: "72%",
                 right: "15px",
                 opacity: ".8",
               }}
@@ -182,7 +182,7 @@ function StocksProvincesFilter({
             transition={{ type: "spring", bounce: 0, duration: 0.4 }}
             style={{
               zIndex: 10001,
-              height: "50%",
+              height: "70%",
               borderRadius: "5px 5px 0 0",
               overflow: "hidden",
             }}
@@ -201,7 +201,10 @@ function StocksProvincesFilter({
                       value={ActiveProvinces}
                       options={ProvincesList || []}
                       label={translate("Chọn Tỉnh / Thành phố")}
-                      onChange={(val) => setActiveProvinces(val)}
+                      onChange={(val) => {
+                        setActiveProvinces(val);
+                        setActiveDistricts(null);
+                      }}
                     />
                   </div>
                   <div>
@@ -215,9 +218,6 @@ function StocksProvincesFilter({
                     />
                   </div>
                 </div>
-                {/* <div className="map-total">
-                  <i className="las la-store"></i> Có {StocksList?.length} cơ sở
-                </div> */}
               </div>
               <div className="list list-stocks">
                 {StocksList &&
@@ -237,72 +237,10 @@ function StocksProvincesFilter({
                           {ReactHtmlParser(item.Desc)}
                         </div>
                       </div>
-                      {/* <div className="_work">
-                        <div className="_phone">
-                          <i className="las la-phone-volume"></i>
-                          {item.LinkSEO || "Đang cập nhập"}
-                        </div>
-
-                        <div
-                          className="_support"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            this.openMaps(item);
-                          }}
-                        >
-                          <i className="las la-blind"></i>
-                          Chỉ đường
-                        </div>
-                      </div> */}
                     </div>
                   ))}
               </div>
-              {/* {window?.GlobalConfig?.APP?.isMulti && isChangeBrands && (
-                <div
-                  className="border-top bg-white text-center text-danger py-15px"
-                  style={{
-                    fontSize: "15px",
-                  }}
-                  onClick={() => {
-                    f7.dialog.confirm(
-                      "Bạn muốn thay đổi chi nhánh ?",
-                      async () => {
-                        if (getUser()) {
-                          SEND_TOKEN_FIREBASE().then(async (response) => {
-                            if (!response.error && response.Token) {
-                              const { ID, acc_type } = getUser();
-                              await userService.authRemoveFirebase({
-                                Token: response.Token,
-                                ID: ID,
-                                Type: acc_type,
-                              });
-                            } else {
-                              app_request("unsubscribe", "");
-                            }
-                            iOS() && REMOVE_BADGE();
-                            
-                            window.hasReport = false;
-                            
-                            await clearSessionStorage();
 
-                            f7.dialog.close();
-                            f7.views.main.router.navigate("/");
-                            onClose();
-                          });
-                          window.UnSubscribe && window.UnSubscribe()
-                        } else {
-                          f7.dialog.close();
-                          await clearSessionStorage();
-                          f7.views.main.router.navigate("/");
-                          onClose();
-                        }
-                      }
-                    );
-                  }}
-                >
-                  Đổi chi nhánh
-                </div>
-              )} */}
             </div>
           </motion.div>
         </>
