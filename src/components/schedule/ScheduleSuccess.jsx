@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { getLanguage, translate } from "../../i18n";
 import { Link } from "framework7-react";
 import React from "react";
 import userService from "../../service/user.service";
@@ -55,7 +55,7 @@ class ScheduleSuccess extends React.Component {
 
         <h4>{translate("Lịch hẹn đang chờ xử lý")}</h4>
         <div className="desc">
-          {window?.GlobalConfig?.Admin?.text_dat_lich ||
+          {window?.GlobalConfig?.Admin?.[getLanguage() === "en" ? "text_dat_lich_en" : "text_dat_lich"] ||
             translate("Chúc mừng bạn đã đặt lịch thành công. Vui lòng chờ đợi. Chúng tôi sẽ phản hồi thông tin sớm nhất.")}
         </div>
         <div
