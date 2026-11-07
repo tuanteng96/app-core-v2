@@ -1,4 +1,5 @@
 import { withLanguage } from "../i18n/react";
+import { getMapDescription, getMapTitle } from "../pages/maps/localizedMap";
 import { translate, clearSessionStorage } from "../i18n";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -230,11 +231,11 @@ function StocksProvincesFilter({
                       key={index}
                       onClick={() => onChange(item)}
                     >
-                      <div className="_title">{item.Title}</div>
+                      <div className="_title">{getMapTitle(item)}</div>
                       <div className="_address">
                         <i className="las la-map-marked-alt"></i>
                         <div className="_address-value">
-                          {ReactHtmlParser(item.Desc)}
+                          {ReactHtmlParser(getMapDescription(item))}
                         </div>
                       </div>
                     </div>

@@ -8,6 +8,9 @@ const TerserPlugin = require('terser-webpack-plugin');
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
 const path = require('path');
+const fs = require('fs');
+const localConfigPath = path.join(__dirname, 'dev-server.local.json');
+const localConfig = fs.existsSync(localConfigPath) ? require(localConfigPath) : {};
 
 function resolvePath(dir) {
     return path.join(__dirname, '..', dir);
@@ -44,7 +47,7 @@ module.exports = {
         hot: true,
         // Avoid SockJS registering an unload handler blocked by Permissions Policy.
         transportMode: 'ws',
-        open: true,
+        open: localConfig.browser || true,
         compress: true,
         contentBase: '/www/',
         disableHostCheck: true,

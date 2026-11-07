@@ -1,7 +1,7 @@
 allowBuilds:
-  '@parcel/watcher': set this to true or false
-  core-js: set this to true or false
-  framework7: set this to true or false
-  fsevents: set this to true or false
-  protobufjs: set this to true or false
-  swiper: set this to true or false
+  '@parcel/watcher': true
+  core-js: true
+  framework7: true
+  fsevents: true
+  protobufjs: true
+  swiper: true

@@ -1,3 +1,4 @@
+import { getMapDescription, getMapTitle } from "./localizedMap";
 import { withLanguage } from "../../i18n/react";
 import { translate } from "../../i18n";
 import React from "react";
@@ -60,8 +61,13 @@ export default withLanguage(class extends React.Component {
   getMapsList = async () => {
     let { data: arr1 } = await UserService.getStock();
     let { data: arr2 } = await NewsDataService.getBannerName("APP.COSO");
+
+    const StocksNotBook = window?.GlobalConfig?.StocksNotBook || "";
+    
     let newArr1 = arr1?.data?.all
-      ? arr1?.data?.all.filter((item) => item.ID !== 778)
+      ? arr1?.data?.all.filter(
+          (item) => item.ID !== 778 && !StocksNotBook.includes(item.ID),
+        )
       : [];
     let newArr2 = arr2?.data
       ? arr2?.data.map((x) => ({
@@ -280,11 +286,11 @@ export default withLanguage(class extends React.Component {
                     f7.dialog.preloader(translate("Đang tải..."));
                   }}
                 >
-                  <div className="_title">{item.Title}</div>
+                  <div className="_title">{getMapTitle(item)}</div>
                   <div className="_address">
                     <i className="las la-map-marked-alt"></i>
                     <div className="_address-value">
-                      {ReactHtmlParser(item.Desc || translate("Đang cập nhập"))}
+                      {ReactHtmlParser(getMapDescription(item) || translate("Đang cập nhập"))}
                     </div>
                   </div>
                   <div className="_work">
@@ -351,11 +357,11 @@ export default withLanguage(class extends React.Component {
               </div>
             </div>
             <div className="pop-maps-info">
-              <div className="_title">{MapsOpen?.Title}</div>
+              <div className="_title">{getMapTitle(MapsOpen)}</div>
               <div className="_address">
                 <i className="las la-map-marked-alt"></i>
                 <div className="_address-value">
-                  {ReactHtmlParser(MapsOpen?.Desc || translate("Đang cập nhập"))}
+                  {ReactHtmlParser(getMapDescription(MapsOpen) || translate("Đang cập nhập"))}
                 </div>
               </div>
               <div className="_phone">

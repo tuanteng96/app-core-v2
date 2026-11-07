@@ -36,6 +36,7 @@ export default withLanguage(class extends React.Component {
 
   componentDidMount() {
     const infoUser = getUser();
+    if (!infoUser?.ID) return;
     const infoUsername = infoUser.MobilePhone;
     const infoMemberID = infoUser.ID;
     const infoPassword = getPassword();
@@ -171,6 +172,18 @@ export default withLanguage(class extends React.Component {
 
   loadRefresh(done) {
     const infoUser = getUser();
+    if (!infoUser?.ID) {
+      this.setState({
+        countSv: 0,
+        cardSv: [],
+        insuranceSV: [],
+        excessiveSv: [],
+        loading: false,
+        showPreloader: false,
+      });
+      done();
+      return;
+    }
     const infoUsername = infoUser.MobilePhone;
     const infoMemberID = infoUser.ID;
     const infoPassword = getPassword();
