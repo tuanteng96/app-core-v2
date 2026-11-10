@@ -82,7 +82,10 @@ const formatTimeOpenClose = ({ Text, InitialTime, Date }) => {
   }));
   if (Date) {
     let index = PrivateTime.findIndex(
-      (x) => x.DayName === moment(Date, "DD/MM/YYYY").format("ddd"),
+      (x) =>
+        x.DayName === ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][
+          moment(Date, "DD/MM/YYYY").day()
+        ] || x.DayName === moment(Date, "DD/MM/YYYY").format("ddd"),
     );
 
     if (index > -1) {
@@ -91,6 +94,34 @@ const formatTimeOpenClose = ({ Text, InitialTime, Date }) => {
     }
   }
   return Times;
+};
+
+const getScheduleTimes = ({ Text = "", InitialTime, day, TimeNext, ScheduledMinutes = 0 }) => {
+  const times = new Map();
+  const step = Number(TimeNext);
+  if (!Number.isFinite(step) || step <= 0) return [];
+
+  // Each calendar day includes the previous day's overnight hours.
+  for (const offset of [-1, 0]) {
+    const date = moment(day).startOf("day").add(offset, "days");
+    const { TimeOpen, TimeClose } = formatTimeOpenClose({
+      Text,
+      InitialTime,
+      Date: date.format("DD/MM/YYYY"),
+    });
+    const [openHour, openMinute] = TimeOpen.split(":").map(Number);
+    const [closeHour, closeMinute] = TimeClose.split(":").map(Number);
+    const start = date.clone().set({ hour: openHour, minute: openMinute });
+    const close = date.clone().set({ hour: closeHour, minute: closeMinute });
+    if (close.isBefore(start)) close.add(1, "day");
+    close.subtract(ScheduledMinutes, "minutes");
+
+    for (const time = start.clone(); time.isSameOrBefore(close); time.add(step, "minutes")) {
+      if (time.isSame(day, "day")) times.set(time.valueOf(), time.toDate());
+    }
+  }
+
+  return Array.from(times.values()).sort((a, b) => a - b);
 };
 
 function missingItems(arr, n) {
@@ -305,11 +336,8 @@ class ScheduleSpa extends React.Component {
 
   getListChoose = async (DateChoose, ListLock) => {
     const { TimeNext } = window?.GlobalConfig?.APP?.Booking;
-    let TimeOpenG = window?.GlobalConfig?.APP?.Booking?.TimeOpen;
-    let TimeCloseG = window?.GlobalConfig?.APP?.Booking?.TimeClose;
-
-    let TimeOpen = TimeOpenG;
-    let TimeClose = TimeCloseG;
+    const TimeOpen = window?.GlobalConfig?.APP?.Booking?.TimeOpen;
+    const TimeClose = window?.GlobalConfig?.APP?.Booking?.TimeClose;
     //
 
     let dataCheck = null;
@@ -385,31 +413,11 @@ class ScheduleSpa extends React.Component {
       ? arrStock.findIndex((x) => x.ID === Number(DateTimeBook.stock))
       : -1;
 
-    if (indexCr > -1) {
-      let StockI = arrStock[indexCr].KeySEO;
-
-      if (StockI) {
-        let TimesObj = formatTimeOpenClose({
-          Text: StockI,
-          InitialTime: {
-            TimeOpen: TimeOpen
-              ? moment().set(TimeOpen).format("HH:mm:ss")
-              : "06:00:00",
-            TimeClose: TimeClose
-              ? moment().set(TimeClose).format("HH:mm:ss")
-              : "18:00:00",
-          },
-          Date: DateTimeBook.date,
-        });
-        TimeOpen.hour = TimesObj.TimeOpen.split(":")[0];
-        TimeOpen.minute = TimesObj.TimeOpen.split(":")[1];
-        TimeClose.hour = TimesObj.TimeClose.split(":")[0];
-        TimeClose.minute = TimesObj.TimeClose.split(":")[1];
-      } else {
-        TimeOpen = window?.GlobalConfig?.APP?.Booking?.TimeOpen;
-        TimeClose = window?.GlobalConfig?.APP?.Booking?.TimeClose;
-      }
-    }
+    const StockI = indexCr > -1 ? arrStock[indexCr].KeySEO || "" : "";
+    const InitialTime = {
+      TimeOpen: TimeOpen ? moment().set(TimeOpen).format("HH:mm") : "06:00",
+      TimeClose: TimeClose ? moment().set(TimeClose).format("HH:mm") : "18:00",
+    };
     //
     const indexLock =
       ListLock &&
@@ -428,18 +436,15 @@ class ScheduleSpa extends React.Component {
         day = moment(DateChoose, "DD/MM/YYYY").toDate();
       }
 
-      let startDate = moment(day).set(TimeOpen);
-      let closeDate = moment(day)
-        .set(TimeClose)
-        .subtract(
-          window?.top?.GlobalConfig?.APP?.ScheduledMinutes || 0,
-          "minutes",
-        );
-      var duration = moment.duration(closeDate.diff(startDate));
-      var MinutesTotal = duration.asMinutes();
+      const times = getScheduleTimes({
+        Text: StockI,
+        InitialTime,
+        day,
+        TimeNext,
+        ScheduledMinutes: window?.top?.GlobalConfig?.APP?.ScheduledMinutes || 0,
+      });
       let newListTime = [];
-      for (let minute = 0; minute <= MinutesTotal; minute += TimeNext) {
-        const datetime = moment(startDate).add(minute, "minute").toDate();
+      for (const datetime of times) {
         let isDayOff = false;
         if (DisableTime && DisableTime.length > 0) {
           isDayOff = !isTimeValid(
