@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { translate, getLanguage } from "../../i18n";
 import React, { Fragment } from "react";
 import { SERVER_APP } from "./../../constants/config";
 import { formatPriceVietnamese, checkSale } from "../../constants/format";
@@ -95,7 +95,9 @@ class ShopListServicePage extends React.Component {
     const CateID = id || this.$f7route.params.cateId;
     ShopDataService.getTitleCate(CateID)
       .then((response) => {
-        const titlePage = response.data.data[0].Title;
+        const category = response.data.data[0];
+        const titlePage =
+          getLanguage() === "en" ? category.TitleSEO : category.Title;
         this.setState({
           titlePage: titlePage,
         });
@@ -446,7 +448,9 @@ class ShopListServicePage extends React.Component {
                                               : "/login/",
                                           );
                                         }}
-                                      >{translate("Đặt lịch")}</div>
+                                      >
+                                        {translate("Đặt lịch")}
+                                      </div>
                                     </div>
                                   </div>
                                   {window.GlobalConfig.APP.Prod
@@ -526,7 +530,9 @@ class ShopListServicePage extends React.Component {
                                         : "/login/"
                                     }
                                     className="_btn"
-                                  >{translate("Đặt lịch ngay")}</Link>
+                                  >
+                                    {translate("Đặt lịch ngay")}
+                                  </Link>
                                 </div>
                                 <div
                                   className={clsx(
@@ -547,7 +553,9 @@ class ShopListServicePage extends React.Component {
                                           : "/login/"
                                       }
                                       className="_btn"
-                                    >{translate("Đặt lịch")}</Link>
+                                    >
+                                      {translate("Đặt lịch")}
+                                    </Link>
                                   ) : (
                                     ""
                                   )}
@@ -567,7 +575,8 @@ class ShopListServicePage extends React.Component {
                                           fill
                                           className="show-more"
                                           onClick={open}
-                                        >{translate("Chi tiết")}{" "}
+                                        >
+                                          {translate("Chi tiết")}{" "}
                                           <i className="las la-angle-right"></i>
                                         </Button>
                                       )}
@@ -659,7 +668,9 @@ class ShopListServicePage extends React.Component {
                                       <>
                                         {window?.GlobalConfig?.APP
                                           ?.ContactPrice ? (
-                                          <span className="price-to">{translate("Liên hệ")}</span>
+                                          <span className="price-to">
+                                            {translate("Liên hệ")}
+                                          </span>
                                         ) : (
                                           <></>
                                         )}

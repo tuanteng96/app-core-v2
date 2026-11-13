@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { getLanguage, translate } from "../../i18n";
 import React, { Fragment, useState } from "react";
 import { formatPriceVietnamese, checkSale } from "../../constants/format";
 import {
@@ -66,10 +66,13 @@ const ButtonCart = ({ item, f7, f7router }) => {
                 autoClose: 1500,
               });
             } else {
-              toast.success(translate("Thêm mặt hàng vào giỏ hàng thành công !"), {
-                position: toast.POSITION.TOP_LEFT,
-                autoClose: 3000,
-              });
+              toast.success(
+                translate("Thêm mặt hàng vào giỏ hàng thành công !"),
+                {
+                  position: toast.POSITION.TOP_LEFT,
+                  autoClose: 3000,
+                },
+              );
               refetchCountOrder();
               // f7router.navigate("/pay/");
             }
@@ -182,7 +185,8 @@ class ShopListProductPage extends React.Component {
     const CateID = id || this.$f7route.params.cateId;
     ShopDataService.getTitleCate(CateID)
       .then((response) => {
-        const titlePage = response.data.data[0].Title;
+        const category = response.data.data[0];
+        const titlePage = getLanguage() === "en" ? category.TitleSEO : category.Title;
         this.setState({
           titlePage: titlePage,
         });
@@ -546,7 +550,9 @@ class ShopListProductPage extends React.Component {
                                     }
                                   >
                                     {item.source.IsDisplayPrice === 0 ? (
-                                      <span className="price">{translate("Liên hệ")}</span>
+                                      <span className="price">
+                                        {translate("Liên hệ")}
+                                      </span>
                                     ) : (
                                       <React.Fragment>
                                         <span className="price">
@@ -610,7 +616,9 @@ class ShopListProductPage extends React.Component {
                                     }
                                   >
                                     {item.source.IsDisplayPrice === 0 ? (
-                                      <span className="price">{translate("Liên hệ")}</span>
+                                      <span className="price">
+                                        {translate("Liên hệ")}
+                                      </span>
                                     ) : (
                                       <React.Fragment>
                                         <span className="price">
