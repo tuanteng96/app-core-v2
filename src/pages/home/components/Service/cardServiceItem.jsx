@@ -8,7 +8,6 @@ import { getStockIDStorage, getUser } from "../../../../constants/user";
 import { toast } from "react-toastify";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
 import { Animated } from "react-animated-css";
-import { translateHelpers } from "../../../../constants/translateHelpers";
 
 class CardServiceItem extends React.Component {
   constructor() {
@@ -94,9 +93,7 @@ class CardServiceItem extends React.Component {
             }}
           />
 
-          <div className="text">
-            {translateHelpers.translateApiText({ key: item.Title })}
-          </div>
+          <div className="text">{item.Title}</div>
         </Link>
         <PopupConfirm
           initialValue={initialValues}

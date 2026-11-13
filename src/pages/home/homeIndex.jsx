@@ -258,13 +258,16 @@ export default withLanguage(
                       OpenStock={this.handleStock}
                       f7router={this.$f7router}
                       f7={this.$f7}
-                      BannerName={getLanguage() === "en" ? "APP.BANNER_EN" : "APP.BANNER"}
+                      BannerName={
+                        getLanguage() === "en" ? "APP.BANNER_EN" : "APP.BANNER"
+                      }
                       key={`APP.BANNER.${getLanguage()}`}
                       autoplaySpeed={3000}
                     />
                     <ListService
                       className={`mt-15px ${getUser() ? "" : "mb-10px"}`}
-                      id="42"
+                      id={getLanguage() === "en" ? "APP.MENU_EN" : "APP.MENU"}
+                      key={`APP.MENU.${getLanguage()}`}
                       OpenStock={this.handleStock}
                     />
                     {getUser() && (
@@ -273,7 +276,8 @@ export default withLanguage(
                         f7router={this.$f7router}
                         f7={this.$f7}
                         className="my-10px"
-                        id="45"
+                        id={getLanguage() === "en" ? "APP.MENU.LOGIN_EN" : "APP.MENU.LOGIN"}
+                        key={`APP.MENU.${getLanguage()}`}
                       />
                     )}
                   </div>
