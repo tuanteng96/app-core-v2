@@ -66,7 +66,9 @@ function FormLogin({ f7, f7router }) {
                 if (data.error === "Thiết bị chưa được cấp phép") {
                   f7.preloader.hide();
                   f7.dialog.alert(
-                    translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
+                    translate(
+                      "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                    ),
                   );
                 } else {
                   setErrors({
@@ -171,7 +173,9 @@ function FormLogin({ f7, f7router }) {
                   if (data.error === "Thiết bị chưa được cấp phép") {
                     f7.dialog.close();
                     f7.dialog.alert(
-                      translate("Tài khoản của bạn đang đăng nhập tại thiết bị khác."),
+                      translate(
+                        "Tài khoản của bạn đang đăng nhập tại thiết bị khác.",
+                      ),
                     );
                   } else {
                     toast.error(
@@ -372,17 +376,24 @@ function FormLogin({ f7, f7router }) {
                   {!window?.GlobalConfig?.APP?.OnlyStaff && (
                     <div>
                       {window?.GlobalConfig?.APP?.ForgotSMS ? (
-                        <Link href="/forgot-sms/">{translate("Quên mật khẩu?")}</Link>
+                        <Link href="/forgot-sms/">
+                          {translate("Quên mật khẩu?")}
+                        </Link>
                       ) : (
-                        <Link href="/forgot/">{translate("Quên mật khẩu?")}</Link>
+                        <Link href="/forgot/">
+                          {translate("Quên mật khẩu?")}
+                        </Link>
                       )}
                     </div>
                   )}
-                  {window?.GlobalConfig?.SMSOTP && (
-                    <div>
-                      <Link href="/login-otp/">{translate("Đăng nhập bằng OTP")}</Link>
-                    </div>
-                  )}
+                  {window?.GlobalConfig?.SMSOTP &&
+                    !window?.GlobalConfig?.SMSOTP_HIDE_LOGIN && (
+                      <div>
+                        <Link href="/login-otp/">
+                          {translate("Đăng nhập bằng OTP")}
+                        </Link>
+                      </div>
+                    )}
                 </div>
               )}
             </div>

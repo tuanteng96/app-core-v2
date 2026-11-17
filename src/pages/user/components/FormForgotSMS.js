@@ -10,7 +10,9 @@ import { useMutation } from "react-query";
 import { toast } from "react-toastify";
 
 const forgotSchema = Yup.object().shape({
-  phone: Yup.string().required(() => translate("Vui lòng nhập Số điện thoại hoặc Email.")),
+  phone: Yup.string().required(() =>
+    translate("Vui lòng nhập Số điện thoại hoặc Email."),
+  ),
 });
 
 const convertError = (error) => {
@@ -85,7 +87,10 @@ function FormForgotSMS({ f7, f7router }) {
               let CrMember = rs.find((item) => item.suffix === values.phone);
               if (!CrMember) {
                 f7.dialog.close();
-                setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
+                setFieldError(
+                  "phone",
+                  translate("Số điện thoại chưa được đăng ký."),
+                );
                 return;
               }
               const MemberID = CrMember?.id;
@@ -112,8 +117,26 @@ function FormForgotSMS({ f7, f7router }) {
               sendOTPMutation.mutate(TranOTP, {
                 onSuccess: ({ data }) => {
                   if (data?.error) {
-                    toast.error(data.error);
+                    toast.error(
+                      "Chưa thể gửi mã OTP. Vui lòng thử lại sau ít phút." ||
+                        data.error,
+                    );
                     f7.dialog.close();
+                    if (window?.GlobalConfig?.SMSOTP_HIDE_LOGIN) {
+                      new Promise((resolve, reject) => {
+                        open({
+                          Phone: values.phone,
+                          MemberID: MemberID,
+                          resolve,
+                        });
+                      }).then(({ login, code }) => {
+                        if (login && code) {
+                          f7router.navigate(
+                            `/forgot-change/?phone=${values.phone}&code=${code}`,
+                          );
+                        }
+                      });
+                    }
                   } else {
                     new Promise((resolve, reject) => {
                       f7.dialog.close();
@@ -135,7 +158,10 @@ function FormForgotSMS({ f7, f7router }) {
               });
             } else {
               f7.dialog.close();
-              setFieldError("phone", translate("Số điện thoại chưa được đăng ký."));
+              setFieldError(
+                "phone",
+                translate("Số điện thoại chưa được đăng ký."),
+              );
             }
           },
         },
