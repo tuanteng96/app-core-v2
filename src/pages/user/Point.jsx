@@ -1,12 +1,13 @@
 import { withLanguage } from "../../i18n/react";
 import { translate } from "../../i18n";
 import React from "react";
-import { Page, Link, Toolbar, Navbar } from "framework7-react";
+import { Page, Navbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
 import { getUser } from "../../constants/user";
 import moment from "moment";
-import { checkAvt } from "../../constants/format";
+import RewardStar from "./components/RewardStar";
+import { getRedeemedStars, getStarExchangeConfig } from "./starExchange";
 
 export default withLanguage(
   class extends React.Component {
@@ -29,6 +30,10 @@ export default withLanguage(
       };
     }
     componentDidMount() {
+      if (this.isStarHistory) {
+        this.getStarHistory();
+        return;
+      }
       const member = getUser();
       if (!member) return false;
       const memberid = member.ID;
@@ -48,10 +53,27 @@ export default withLanguage(
       return this.$f7route?.query?.Sao === "1";
     }
 
+    getStarHistory = async () => {
+      this.setState({ isLoading: true, starHistoryError: false });
+      try {
+        const member = getUser();
+        if (!member) return;
+        const filters =
+          this.props.starExchangeFilters ||
+          (await getStarExchangeConfig(member.ID)).filters;
+        const { data: StarVoucher } =
+          await UserService.getListVoucherExchange(filters);
+        this.setState({ items: StarVoucher?.data ?? [] });
+      } catch (error) {
+        console.log(error);
+        this.setState({ starHistoryError: true });
+      } finally {
+        this.setState({ isLoading: false });
+      }
+    };
+
     getPoints = (filters) => {
-      UserService.getPoints(
-        { ...filters, Sao: this.isStarHistory ? "1" : "0" },
-      )
+      UserService.getPoints({ ...filters, Sao: "0" })
         .then(({ data }) => {
           let newItems = [...this.state.items, ...(data?.lst || [])];
           this.setState({
@@ -69,6 +91,10 @@ export default withLanguage(
     };
 
     loadRefresh(done) {
+      if (this.isStarHistory) {
+        this.getStarHistory().finally(done);
+        return;
+      }
       setTimeout(() => {
         this.$f7.views.main.router.navigate(this.$f7.views.main.router.url, {
           reloadCurrent: true,
@@ -95,14 +121,14 @@ export default withLanguage(
     };
 
     render() {
-      const { items, isLoading, showPreloader } = this.state;
+      const { items, isLoading, showPreloader, starHistoryError } = this.state;
       const isStarHistory = this.isStarHistory;
       return (
         <Page
           bgColor="white"
           name="point"
           ptr
-          infinite
+          infinite={!isStarHistory}
           infiniteDistance={50}
           infinitePreloader={showPreloader}
           onInfinite={() => this.loadMore()}
@@ -112,9 +138,13 @@ export default withLanguage(
           <Navbar>
             <div className="page-navbar">
               <div className="page-navbar__back">
-                <Link onClick={() => this.$f7router.back()}>
-                  <i className="las la-angle-left"></i>
-                </Link>
+                <a
+                  href="#"
+                  className="link back"
+                  aria-label={translate("Quay lại")}
+                >
+                  <i className="las la-angle-left" aria-hidden="true"></i>
+                </a>
               </div>
               <div className="page-navbar__title">
                 <span className="title">
@@ -125,19 +155,37 @@ export default withLanguage(
               </div>
             </div>
           </Navbar>
-          <div>
-            {!isLoading && (
+          {isStarHistory && isLoading && (
+            <div className="p-15px text-center" role="status">
+              {translate("Đang tải")}…
+            </div>
+          )}
+          <div aria-busy={isLoading}>
+            {starHistoryError && (
+              <div className="p-15px text-center">
+                <div role="alert">{translate("Xảy ra lỗi. Vui lòng thử lại")}</div>
+                <button
+                  type="button"
+                  className="button mt-10px"
+                  onClick={this.getStarHistory}
+                >
+                  {translate("Thử lại")}
+                </button>
+              </div>
+            )}
+            {!isLoading && !starHistoryError && (
               <>
                 {items && items.length > 0 && (
                   <>
-                    {items.map((item, index) => (
+                    {items.map((item) => (
                       <div
                         className="d--f ai--c p-15px border-bottom"
-                        key={index}
+                        key={item.ID}
                       >
                         <div
                           style={{
                             flex: 1,
+                            minWidth: 0,
                           }}
                         >
                           <div className="d--f jc--sb mb-5px">
@@ -154,11 +202,13 @@ export default withLanguage(
                               style={{
                                 fontSize: "15px",
                                 fontWeight: "500",
+                                whiteSpace: "nowrap",
                               }}
                             >
                               {isStarHistory ? (
                                 <>
-                                  {item.Point} {translate("sao")}
+                                  {getRedeemedStars(item.Desc) ?? "—"}{" "}
+                                  <RewardStar />
                                 </>
                               ) : (
                                 <>
@@ -168,28 +218,47 @@ export default withLanguage(
                               )}
                             </div>
                           </div>
-                          <div style={{ color: "#636363", fontSize: "15px" }}>
-                            {item.RefOrderID > 0 &&
-                              item.Point > 0 &&
-                              translate(
-                                "Tích điểm đơn hàng : #{{value0}} - {{value1}}",
-                                { value0: item.RefOrderID, value1: item.Title },
-                              )}
-                            {item.RefOrderID > 0 &&
-                              item.Point < 0 &&
-                              translate(
-                                "Khấu trừ tích điểm đơn hàng : #{{value0}} - {{value1}}",
-                                { value0: item.RefOrderID, value1: item.Title },
-                              )}
-                            {!item.RefOrderID && item.Desc}
-                          </div>
+                          {isStarHistory ? (
+                            <div
+                              style={{
+                                color: "#636363",
+                                fontSize: "15px",
+                                overflowWrap: "break-word",
+                              }}
+                              translate="no"
+                            >
+                              {item.Code}
+                            </div>
+                          ) : (
+                            <div style={{ color: "#636363", fontSize: "15px" }}>
+                              {item.RefOrderID > 0 &&
+                                item.Point > 0 &&
+                                translate(
+                                  "Tích điểm đơn hàng : #{{value0}} - {{value1}}",
+                                  { value0: item.RefOrderID, value1: item.Title },
+                                )}
+                              {item.RefOrderID > 0 &&
+                                item.Point < 0 &&
+                                translate(
+                                  "Khấu trừ tích điểm đơn hàng : #{{value0}} - {{value1}}",
+                                  { value0: item.RefOrderID, value1: item.Title },
+                                )}
+                              {!item.RefOrderID && item.Desc}
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}
                   </>
                 )}
                 {(!items || items.length === 0) && (
-                  <PageNoData text={translate("Không có người giới thiệu !")} />
+                  <PageNoData
+                    text={translate(
+                      isStarHistory
+                        ? "Không có dữ liệu"
+                        : "Không có người giới thiệu !",
+                    )}
+                  />
                 )}
               </>
             )}

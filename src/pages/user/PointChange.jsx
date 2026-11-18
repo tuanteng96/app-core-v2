@@ -1,17 +1,16 @@
 import { withLanguage } from "../../i18n/react";
 import { translate } from "../../i18n";
 import React from "react";
-import moment from "moment";
 import { Page, Link, Navbar, Subnavbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
-import ConfigServiceAPI from "../../service/config.service";
 import BookDataService from "../../service/book.service";
 import { getStockIDStorage, getUser } from "../../constants/user";
 import { PickerViewPoint } from "./components";
 import { checkImageProduct } from "../../constants/format";
 import Skeleton from "react-loading-skeleton";
 import RewardStar from "./components/RewardStar";
+import { getRedeemedStars, getStarExchangeConfig } from "./starExchange";
 
 function SkeletonPointChange() {
   return (
@@ -89,23 +88,8 @@ export default withLanguage(
     }
 
     getTotalStars = async (memberID) => {
-      let { data: configs } = await ConfigServiceAPI.getConfigName("doisao");
-      let configsStar = configs?.data?.[0]?.Value
-        ? JSON.parse(configs?.data?.[0]?.Value)
-        : null;
-      const period =
-        configsStar?.Type === "QUARTER"
-          ? "quarter"
-          : configsStar?.Type === "YEAR"
-            ? "year"
-            : "month";
-      const now = moment();
-      const filters = {
-        MemberID: memberID,
-        from: now.clone().startOf(period).format("YYYY-MM-DD"),
-        to: now.clone().endOf(period).format("YYYY-MM-DD"),
-        key: "Đổi sao",
-      };
+      const { config: configsStar, filters } =
+        await getStarExchangeConfig(memberID);
 
       if (configsStar?.Items?.length > 0) {
         let { data } = await BookDataService.getBooking({
@@ -123,12 +107,8 @@ export default withLanguage(
         const { data: StarVoucher } =
           await UserService.getListVoucherExchange(filters);
         const redeemedStars = (StarVoucher?.data ?? []).reduce(
-          (total, voucher) => {
-            const match = /^Đổi sao\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*$/.exec(
-              voucher?.Desc,
-            );
-            return total + (match ? Number(match[1]) : 0);
-          },
+          (total, voucher) =>
+            total + (Number(getRedeemedStars(voucher?.Desc)) || 0),
           0,
         );
         const OsList = (data?.osList || []).map(
@@ -278,7 +258,13 @@ export default withLanguage(
     };
 
     render() {
-      const { TotalPoint, TotalStars, starsLoading, activeTab } = this.state;
+      const {
+        TotalPoint,
+        TotalStars,
+        starsLoading,
+        activeTab,
+        starExchangeFilters,
+      } = this.state;
       const { items, isLoading, showPreloader } = this.state.lists[activeTab];
       const total = activeTab === "stars" ? TotalStars : TotalPoint;
       const totalLoading = isLoading || (activeTab === "stars" && starsLoading);
@@ -397,13 +383,19 @@ export default withLanguage(
                 </span>{" "}
                 {unit}
               </div>
-              {activeTab === "points" && (
-                <div>
-                  <Link href="/points/" className="text-primary" noLinkClass>
-                    {translate("Xem lịch sử")}
-                  </Link>
-                </div>
-              )}
+              <div>
+                <Link
+                  key={activeTab}
+                  href={activeTab === "stars" ? "/points/?Sao=1" : "/points/"}
+                  routeProps={
+                    activeTab === "stars" ? { starExchangeFilters } : undefined
+                  }
+                  className="text-primary"
+                  noLinkClass
+                >
+                  {translate("Xem lịch sử")}
+                </Link>
+              </div>
             </div>
             {isLoading && <SkeletonPointChange />}
             {!isLoading && (
@@ -425,7 +417,7 @@ export default withLanguage(
                           totalLoading || total == null || item.Point > total
                         }
                         rewardType={activeTab}
-                        starExchangeFilters={this.state.starExchangeFilters}
+                        starExchangeFilters={starExchangeFilters}
                         refetch={(filters, callback) =>
                           this.getPointsVoucher(filters, callback, activeTab)
                         }
