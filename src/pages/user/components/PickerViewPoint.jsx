@@ -12,6 +12,11 @@ import { toast } from "react-toastify";
 import { fixedContentDomain } from "../../../constants/helpers";
 import RewardStar from "./RewardStar";
 
+function serializeVoucherIds(value) {
+  if (Array.isArray(value)) return value.map((item) => item.ID).join(",");
+  return typeof value === "string" ? value : "";
+}
+
 function PickerViewPoint({
   children,
   data,
@@ -81,12 +86,8 @@ function PickerViewPoint({
           dataPost.Voucher = {
             ...data.Data,
             Desc: `${rewardType === "stars" ? "Đổi sao" : "Đổi điểm"} (${data?.Point || 0})`,
-            ForCates: data.Data?.ForCates
-              ? data.Data?.ForCates.map((x) => x.ID).toString()
-              : "",
-            ForProds: data.Data?.ForProds
-              ? data.Data?.ForProds.map((x) => x.ID).toString()
-              : "",
+            ForCates: serializeVoucherIds(data.Data.ForCates),
+            ForProds: serializeVoucherIds(data.Data.ForProds),
           };
         }
         UserService.changePointVoucher(dataPost)
