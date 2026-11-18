@@ -1,3 +1,9 @@
+@media (prefers-reduced-motion: reduce) {
+    .point-change-page .react-loading-skeleton {
+        animation: none;
+    }
+}
+
 .loading-dot {
     position: relative;
     height: 30px;

@@ -277,7 +277,7 @@ export default withLanguage(
                         f7={this.$f7}
                         className="my-10px"
                         id={getLanguage() === "en" ? "APP.MENU.LOGIN_EN" : "APP.MENU.LOGIN"}
-                        key={`APP.MENU.${getLanguage()}`}
+                        key={`APP.MENU.LOGIN.${getLanguage()}`}
                       />
                     )}
                   </div>

@@ -24,10 +24,6 @@ export default withLanguage(class extends React.Component {
     };
   }
   componentDidMount() {
-    // const username = infoUser.MobilePhone
-    //   ? infoUser.MobilePhone
-    //   : infoUser.UserName;
-    // const password = getPassword();
     UserService.getInfo("", "", false)
       .then(async (res) => {
         let data = res.data;

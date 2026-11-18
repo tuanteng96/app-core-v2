@@ -307,6 +307,7 @@ class UserService {
       `api/v3/membergroup?${new URLSearchParams(body).toString()}`,
     );
   }
+  
   getTopMemberBook(data) {
     return http.post(`/api/v5/Auth@TopMemberBook`, data, {
       headers: {
@@ -316,6 +317,13 @@ class UserService {
   }
   getTopOrderService(data) {
     return http.post(`/api/v5/Auth@TopOrderService`, data, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+  }
+  getListVoucherExchange(data) {
+    return http.post(`/apia/khach-hang/ma-giam-gia`, data, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },

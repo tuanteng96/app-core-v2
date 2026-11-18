@@ -10,8 +10,16 @@ import UserService from "../../../service/user.service";
 import { getUser } from "../../../constants/user";
 import { toast } from "react-toastify";
 import { fixedContentDomain } from "../../../constants/helpers";
+import RewardStar from "./RewardStar";
 
-function PickerViewPoint({ children, data, disabled, refetch }) {
+function PickerViewPoint({
+  children,
+  data,
+  disabled,
+  refetch,
+  rewardType = "points",
+  starExchangeFilters,
+}) {
   const [visible, setVisible] = useState(false);
 
   const close = () => {
@@ -48,20 +56,31 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
 
   const onChange = () => {
     f7.dialog.confirm(
-      translate("Bạn có chắc chắn muốn đổi voucher <strong>{{value0}}</strong> với <strong>{{value1}} điểm</strong>?", { value0: data?.Title, value1: data?.Point, interpolation: { escapeValue: true } }),
+      translate(rewardType === "stars"
+        ? "Bạn có chắc chắn muốn đổi voucher <strong>{{value0}}</strong> với <strong>{{value1}} sao</strong>?"
+        : "Bạn có chắc chắn muốn đổi voucher <strong>{{value0}}</strong> với <strong>{{value1}} điểm</strong>?", { value0: data?.Title, value1: data?.Point, interpolation: { escapeValue: true } }),
       () => {
         f7.dialog.preloader(translate("Đang xử lý..."));
         const member = getUser();
         if (!member) return false;
         const memberid = member.ID;
-        let dataPost = {
+        const dataPost = {
           MemberID: memberid,
           GiftID: data?.ID,
           Voucher: null,
         };
+        // if (rewardType === "stars") {
+        //   const { MemberID, from, to, key } = starExchangeFilters;
+        //   dataPost.filters = {
+        //     MemberID,
+        //     CreateDate: `(${from},${to} 23:59:59)`,
+        //     Desc: `^${key}`,
+        //   };
+        // }
         if (data?.Data) {
           dataPost.Voucher = {
             ...data.Data,
+            Desc: `${rewardType === "stars" ? "Đổi sao" : "Đổi điểm"} (${data?.Point || 0})`,
             ForCates: data.Data?.ForCates
               ? data.Data?.ForCates.map((x) => x.ID).toString()
               : "",
@@ -91,7 +110,10 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                 alertPoint();
               }
             } else {
-              toast.error(rs?.data?.error || translate("Đổi voucher không thành công"));
+              toast.error(translate(rewardType === "stars"
+                ? "Không đủ sao để đổi quà"
+                : "Không đủ điểm để đổi quà"));
+              f7.dialog.close();
             }
           })
           .catch((er) => {
@@ -205,7 +227,9 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                         {data?.Title}
                       </div>
                       <div className="text-danger fw-500">
-                        {data?.Point}{translate(" điểm")}</div>
+                        {data?.Point}{" "}{rewardType === "stars"
+                          ? <RewardStar />
+                          : translate("điểm")}</div>
                     </div>
                     <div
                       className="content_"
@@ -287,7 +311,7 @@ function PickerViewPoint({ children, data, disabled, refetch }) {
                       }}
                       disabled={disabled}
                     >
-                      <span>{disabled ? translate("Không đủ điểm") : translate("Đổi Quà")}</span>
+                      <span>{disabled ? translate(rewardType === "stars" ? "Không đủ sao" : "Không đủ điểm") : translate("Đổi Quà")}</span>
                     </button>
                   </div>
                 </div>
