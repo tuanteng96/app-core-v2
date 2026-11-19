@@ -96,7 +96,7 @@ export default withLanguage(
           From: filters.from,
           To: filters.to,
           MemberID: memberID,
-          StockID: getStockIDStorage() || 0,
+          StockID: "",
           Status: "THUC_HIEN_XONG",
           UserServiceIDs: "",
           StatusMember: "",
