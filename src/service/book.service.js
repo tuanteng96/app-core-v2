@@ -38,6 +38,11 @@ class BookDataService {
   }) {
     return http.get(
       `/api/v3/MBookApp?cmd=getbooks&memberid=${MemberID}&from=${From}&to=${To}&stockid=${StockID}&status=${Status}&UserServiceIDs=${UserServiceIDs}&StatusMember=${StatusMember}&StatusBook=${StatusBook}&StatusAtHome=${StatusAtHome}&Tags=${Tags}`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      },
     );
   }
   getListStaff(stockid) {
@@ -49,7 +54,7 @@ class BookDataService {
     return http.post(`/api/v5/Auth@Roots`);
   }
   getRoster(body) {
-    return http.post(`/api/v4/roster@get`, JSON.stringify(body))
+    return http.post(`/api/v4/roster@get`, JSON.stringify(body));
   }
 }
 

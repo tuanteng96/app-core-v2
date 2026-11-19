@@ -304,7 +304,7 @@ class UserService {
   }
   getMemberGroups(body) {
     return http.get(
-      `api/v3/membergroup?${new URLSearchParams(body).toString()}`,
+      `/api/v3/membergroup?${new URLSearchParams(body).toString()}`,
     );
   }
   

@@ -4,13 +4,12 @@ import React from "react";
 import { Page, Link, Navbar, Subnavbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
 import UserService from "../../service/user.service";
-import BookDataService from "../../service/book.service";
 import { getStockIDStorage, getUser } from "../../constants/user";
 import { PickerViewPoint } from "./components";
 import { checkImageProduct } from "../../constants/format";
 import Skeleton from "react-loading-skeleton";
 import RewardStar from "./components/RewardStar";
-import { getRedeemedStars, getStarExchangeConfig } from "./starExchange";
+import { getStarExchangeConfig, getStarExchangeHistory } from "./starExchange";
 
 function SkeletonPointChange() {
   return (
@@ -72,7 +71,7 @@ export default withLanguage(
         activeTab: "points",
         TotalPoint: 0,
         TotalStars: null,
-        starExchangeFilters: null,
+        starExchange: null,
         starsLoading: false,
         lists: {
           points: createRewardListState(),
@@ -87,57 +86,16 @@ export default withLanguage(
       });
     }
 
-    getTotalStars = async (memberID) => {
-      const { config: configsStar, filters } =
-        await getStarExchangeConfig(memberID);
-
-      if (configsStar?.Items?.length > 0) {
-        let { data } = await BookDataService.getBooking({
-          From: filters.from,
-          To: filters.to,
-          MemberID: memberID,
-          StockID: "",
-          Status: "THUC_HIEN_XONG",
-          UserServiceIDs: "",
-          StatusMember: "",
-          StatusBook: "",
-          StatusAtHome: "",
-          Tags: "",
-        });
-        const { data: StarVoucher } =
-          await UserService.getListVoucherExchange(filters);
-        const redeemedStars = (StarVoucher?.data ?? []).reduce(
-          (total, voucher) =>
-            total + (Number(getRedeemedStars(voucher?.Desc)) || 0),
-          0,
-        );
-        const OsList = (data?.osList || []).map(
-          (x) => x?.os?.ProdServiceID2 || x?.os?.ProdServiceID,
-        );
-        const starsByServiceID = new Map(
-          configsStar.Items.map((item) => [
-            String(item.ServiceID),
-            Number(item.Stars) || 0,
-          ]),
-        );
-        const earnedStars = OsList.reduce(
-          (total, serviceID) =>
-            total + (starsByServiceID.get(String(serviceID)) || 0),
-          0,
-        );
-        return { total: Math.max(0, earnedStars - redeemedStars), filters };
-      }
-
-      return { total: 0, filters };
-    };
-
     loadTotalStars = async () => {
       const member = getUser();
       if (!member || this.state.starsLoading) return;
       this.setState({ starsLoading: true });
       try {
-        const { total, filters } = await this.getTotalStars(member.ID);
-        this.setState({ TotalStars: total, starExchangeFilters: filters });
+        const starExchange = await getStarExchangeConfig(member.ID);
+        const { total } = starExchange.config?.Items?.length
+          ? await getStarExchangeHistory(starExchange)
+          : { total: 0 };
+        this.setState({ TotalStars: total, starExchange });
       } catch (error) {
         console.log(error);
       } finally {
@@ -263,7 +221,7 @@ export default withLanguage(
         TotalStars,
         starsLoading,
         activeTab,
-        starExchangeFilters,
+        starExchange,
       } = this.state;
       const { items, isLoading, showPreloader } = this.state.lists[activeTab];
       const total = activeTab === "stars" ? TotalStars : TotalPoint;
@@ -388,7 +346,7 @@ export default withLanguage(
                   key={activeTab}
                   href={activeTab === "stars" ? "/points/?Sao=1" : "/points/"}
                   routeProps={
-                    activeTab === "stars" ? { starExchangeFilters } : undefined
+                    activeTab === "stars" ? { starExchange } : undefined
                   }
                   className="text-primary"
                   noLinkClass
@@ -417,7 +375,7 @@ export default withLanguage(
                           totalLoading || total == null || item.Point > total
                         }
                         rewardType={activeTab}
-                        starExchangeFilters={starExchangeFilters}
+                        starExchangeFilters={starExchange?.filters}
                         refetch={(filters, callback) =>
                           this.getPointsVoucher(filters, callback, activeTab)
                         }

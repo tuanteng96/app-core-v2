@@ -1,5 +1,5 @@
 import { withLanguage } from "../../i18n/react";
-import { translate } from "../../i18n";
+import { getLanguage, translate } from "../../i18n";
 import React from "react";
 import { Page, Navbar } from "framework7-react";
 import PageNoData from "../../components/PageNoData";
@@ -7,7 +7,7 @@ import UserService from "../../service/user.service";
 import { getUser } from "../../constants/user";
 import moment from "moment";
 import RewardStar from "./components/RewardStar";
-import { getRedeemedStars, getStarExchangeConfig } from "./starExchange";
+import { getStarExchangeConfig, getStarExchangeHistory } from "./starExchange";
 
 export default withLanguage(
   class extends React.Component {
@@ -58,12 +58,10 @@ export default withLanguage(
       try {
         const member = getUser();
         if (!member) return;
-        const filters =
-          this.props.starExchangeFilters ||
-          (await getStarExchangeConfig(member.ID)).filters;
-        const { data: StarVoucher } =
-          await UserService.getListVoucherExchange(filters);
-        this.setState({ items: StarVoucher?.data ?? [] });
+        const starExchange =
+          this.props.starExchange || (await getStarExchangeConfig(member.ID));
+        const { history } = await getStarExchangeHistory(starExchange);
+        this.setState({ items: history });
       } catch (error) {
         console.log(error);
         this.setState({ starHistoryError: true });
@@ -123,6 +121,9 @@ export default withLanguage(
     render() {
       const { items, isLoading, showPreloader, starHistoryError } = this.state;
       const isStarHistory = this.isStarHistory;
+      const starFormat = isStarHistory
+        ? new Intl.NumberFormat(getLanguage(), { maximumFractionDigits: 8 })
+        : null;
       return (
         <Page
           bgColor="white"
@@ -180,7 +181,9 @@ export default withLanguage(
                     {items.map((item) => (
                       <div
                         className="d--f ai--c p-15px border-bottom"
-                        key={item.ID}
+                        key={
+                          isStarHistory ? `${item.type}-${item.id}` : item.ID
+                        }
                       >
                         <div
                           style={{
@@ -195,8 +198,13 @@ export default withLanguage(
                                 fontWeight: "500",
                               }}
                             >
-                              {moment(item.CreateDate).format("DD/MM/YYYY")}
-                              <span className="px-5px">-</span>#{item.ID}
+                              {isStarHistory
+                                ? item.date
+                                  ? moment(item.date).format("DD/MM/YYYY")
+                                  : "—"
+                                : moment(item.CreateDate).format("DD/MM/YYYY")}
+                              <span className="px-5px">-</span>#
+                              {isStarHistory ? (item.id ?? "—") : item.ID}
                             </div>
                             <div
                               style={{
@@ -207,7 +215,20 @@ export default withLanguage(
                             >
                               {isStarHistory ? (
                                 <>
-                                  {getRedeemedStars(item.Desc) ?? "—"}{" "}
+                                  <span
+                                    className={
+                                      item.stars == null
+                                        ? undefined
+                                        : item.stars < 0 ||
+                                            Object.is(item.stars, -0)
+                                          ? "text-color-red"
+                                          : "text-color-green"
+                                    }
+                                  >
+                                    {item.stars == null
+                                      ? "—"
+                                      : starFormat.format(item.stars)}
+                                  </span>{" "}
                                   <RewardStar />
                                 </>
                               ) : (
@@ -227,7 +248,7 @@ export default withLanguage(
                               }}
                               translate="no"
                             >
-                              {item.Code}
+                              {item.detail || "—"}
                             </div>
                           ) : (
                             <div style={{ color: "#636363", fontSize: "15px" }}>
