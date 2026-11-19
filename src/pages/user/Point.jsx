@@ -222,7 +222,7 @@ export default withLanguage(
                                         : item.stars < 0 ||
                                             Object.is(item.stars, -0)
                                           ? "text-color-red"
-                                          : "text-color-green"
+                                          : "text-success"
                                     }
                                   >
                                     {item.stars == null
@@ -234,7 +234,17 @@ export default withLanguage(
                               ) : (
                                 <>
                                   {translate("Điểm : ")}
-                                  {item.Point}
+                                  <span
+                                    className={
+                                      item.Point == null
+                                        ? undefined
+                                        : item.Point < 0
+                                          ? "text-color-red"
+                                          : "text-success"
+                                    }
+                                  >
+                                    {item.Point}
+                                  </span>
                                 </>
                               )}
                             </div>
