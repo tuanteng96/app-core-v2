@@ -12,18 +12,18 @@ import {
   Button,
   Searchbar,
   Subnavbar,
-  f7,
 } from "framework7-react";
 import ShopDataService from "./../../service/shop.service";
 import ReactHtmlParser from "react-html-parser";
 import ToolBarBottom from "../../components/ToolBarBottom";
 import SkeletonListService from "./components/Skeleton/SkeletonListService";
 import CategoriesList from "./components/CategoriesList/CategoriesList/CategoriesList";
-import ShopListServiceItem from "./shopListServiceItem";
+import ShopListServiceItem from "./ShopListServiceItem";
 import NoProduct from "../../assets/images/no-product.png";
 import clsx from "clsx";
 import axios from "axios";
 import PickerDetail from "./components/PickerDetail";
+import ServiceBookingButton from "./components/ServiceBookingButton";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { debounce } from "lodash-es";
 import { getCssVar, hexToLightColor } from "../../constants/helpers";
@@ -384,7 +384,15 @@ class ShopListServicePage extends React.Component {
                                     style={{
                                       gap: "15px",
                                     }}
-                                    onClick={() => open()}
+                                    onClick={(event) => {
+                                      if (
+                                        !event.target.closest(
+                                          ".service-booking-trigger, .service-booking-popover",
+                                        )
+                                      ) {
+                                        open();
+                                      }
+                                    }}
                                   >
                                     <div
                                       className="d--f jc--c ai--c"
@@ -430,27 +438,14 @@ class ShopListServicePage extends React.Component {
                                       {item.root.Title}
                                     </div>
                                     <div>
-                                      <div
-                                        className="text-white d--f ai--c px-12px fw-600"
-                                        style={{
-                                          background: "var(--ezs-color)",
-                                          height: "30px",
-                                          whiteSpace: "nowrap",
-                                          borderRadius: "4px",
-                                          textTransform: "uppercase",
-                                          fontSize: "12px",
-                                        }}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          f7.views.main.router.navigate(
-                                            userInfo
-                                              ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                              : "/login/",
-                                          );
-                                        }}
+                                      <ServiceBookingButton
+                                        service={item.root}
+                                        user={userInfo}
+                                        router={this.$f7router}
+                                        className="service-booking-trigger"
                                       >
                                         {translate("Đặt lịch")}
-                                      </div>
+                                      </ServiceBookingButton>
                                     </div>
                                   </div>
                                   {window.GlobalConfig.APP.Prod
@@ -523,42 +518,22 @@ class ShopListServicePage extends React.Component {
                                       e.target.src = NoProduct;
                                     }}
                                   />
-                                  <Link
-                                    href={
-                                      userInfo
-                                        ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                        : "/login/"
-                                    }
+                                  <ServiceBookingButton
+                                    service={item.root}
+                                    user={userInfo}
+                                    router={this.$f7router}
                                     className="_btn"
                                   >
                                     {translate("Đặt lịch ngay")}
-                                  </Link>
+                                  </ServiceBookingButton>
                                 </div>
                                 <div
-                                  className={clsx(
-                                    "service-about__title",
-                                    window?.GlobalConfig?.APP?.UIBase &&
-                                      "pb-20px pr-80px",
-                                  )}
+                                  className="service-about__title"
                                   onClick={() =>
                                     this.setState({ idOpen: item.root.ID })
                                   }
                                 >
                                   {item.root.Title}
-                                  {window?.GlobalConfig?.APP?.UIBase ? (
-                                    <Link
-                                      href={
-                                        userInfo
-                                          ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                          : "/login/"
-                                      }
-                                      className="_btn"
-                                    >
-                                      {translate("Đặt lịch")}
-                                    </Link>
-                                  ) : (
-                                    ""
-                                  )}
                                 </div>
                                 {window.GlobalConfig.APP.Prod
                                   .IsDetailOriginal &&

@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import PrivateNavReport from "../auth/PrivateNavReport";
 import userService from "../service/user.service";
 import { PickerMenuBase } from "./Picker";
+import { bookClass } from "../pages/ScheduleClass/bookClass";
 
 class ToolBarCustom extends React.Component {
   constructor() {
@@ -319,29 +320,7 @@ class ToolBarCustom extends React.Component {
     }
   };
 
-  onBookClass = () => {
-    f7.dialog.preloader(translate("Vui lòng đợi ..."));
-    const infoUser = getUser();
-    let memberid = infoUser?.ID || 0;
-    userService
-      .getSheduleOsMin({
-        MemberIDs: [memberid],
-        ProdIDs: [],
-        Date: null,
-        SkipStatus: 1,
-      })
-      .then(({ data }) => {
-        f7.dialog.close();
-        let Os = data?.lst
-          ? data.lst.filter((x) => x.ClassList && x.ClassList.length > 0)
-          : [];
-        if (Os && Os.length > 0) {
-          f7.views.main.router.navigate("/schedule-os/");
-        } else {
-          f7.dialog.alert(translate("Bạn chưa có thẻ liệu trình để tham gia lớp."));
-        }
-      });
-  };
+  onBookClass = () => bookClass();
 
   onCheckInClass = () => {
     f7.dialog.preloader(translate("Vui lòng đợi ..."));

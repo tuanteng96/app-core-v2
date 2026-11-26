@@ -1,15 +1,16 @@
 import { withLanguage } from "../../../../i18n/react";
 import { translate } from "../../../../i18n";
 import React from "react";
-import { f7, Link } from "framework7-react";
+import { Link } from "framework7-react";
 import Slider from "react-slick";
 import ShopDataService from "../../../../service/shop.service";
 import SkeletonServiceHot from "./SkeletonServiceHot";
 import { getStockIDStorage, getUser } from "../../../../constants/user";
 import { Fragment } from "react";
-import ShopListServiceItem from "../../../shop/shopListServiceItem";
+import ShopListServiceItem from "../../../shop/ShopListServiceItem";
 import clsx from "clsx";
 import { toAbsoluteUrl } from "../../../../constants/assetPath";
+import ServiceBookingButton from "../../../shop/components/ServiceBookingButton";
 
 class ServiceHot extends React.Component {
   constructor() {
@@ -165,14 +166,14 @@ class ServiceHot extends React.Component {
                                     <span onClick={() => this.handleUrl(item)}>
                                       {item.root.Title}
                                     </span>
-                                    <Link
-                                      href={
-                                        userInfo
-                                          ? `/schedule/?SelectedTitle=${item.root.Title}&SelectedId=${item.root.ID}`
-                                          : "/login/"
-                                      }
+                                    <ServiceBookingButton
+                                      service={item.root}
+                                      user={userInfo}
+                                      router={this.props.f7router}
                                       className="_btn"
-                                    >{translate("Đặt lịch")}</Link>
+                                    >
+                                      {translate("Đặt lịch")}
+                                    </ServiceBookingButton>
                                   </div>
                                   <div className="service-about__content children-p-0 px-15px">
                                     {item.root?.Desc ? (

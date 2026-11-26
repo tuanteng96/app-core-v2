@@ -28,6 +28,7 @@ import { toAbsoluteUrl } from "../../constants/assetPath";
 import Slider from "react-slick";
 import moment from "moment";
 import { CartContext } from "../../contexts/CartContext";
+import ServiceBookingButton from "./components/ServiceBookingButton";
 
 class ShopDetailPage extends React.Component {
   constructor() {
@@ -1181,20 +1182,16 @@ class ShopDetailPage extends React.Component {
             arrCombos &&
             arrCombos.length === 1 ? (
               <div className="page-toolbar__order d-flex">
-                <button
+                <ServiceBookingButton
+                  service={arrCombos[0].Product}
+                  user={getUser()}
+                  router={this.$f7router}
                   className={`page-btn-order btn-submit-order bg-success ${
                     statusLoading ? "loading" : ""
                   }`}
-                  onClick={() =>
-                    this.$f7.views.main.router.navigate(
-                      getUser()
-                        ? `/schedule/?SelectedTitle=${arrCombos[0].Product.Title}&SelectedId=${arrCombos[0].Product.ID}`
-                        : `/login/`,
-                    )
-                  }
                 >
                   <span>{translate("Đặt lịch ngay")}</span>
-                </button>
+                </ServiceBookingButton>
                 {!window?.GlobalConfig?.APP?.Services?.HideButtonOrder &&
                   arrProductCurrent.IsDisplayPrice !== 0 && (
                     <button

@@ -1,3 +1,77 @@
+.service-booking-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.btn-submit-order.service-booking-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .service-booking-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+.service-booking-trigger {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: $color-app;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.service-booking-popover {
+    width: 200px;
+    max-width: calc(100% - 20px);
+
+    a,
+    button {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 0;
+        background: transparent;
+        color: var(--f7-text-color);
+        font: inherit;
+        font-size: 15px;
+        text-align: center;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -3px;
+        }
+
+        &:hover,
+        &:active {
+            background: var(--f7-list-link-pressed-bg-color);
+        }
+
+        + * {
+            border-top: 1px solid var(--f7-list-item-border-color);
+        }
+    }
+}
+
 .subnavbar-prod {
     .list-cate {
         width: 100%;
@@ -532,22 +606,11 @@
                     img {
                         width: 100%;
                     }
-                    button {
-                        position: absolute;
-                        right: 15px;
-                        bottom: 15px;
-                        display: inline-block;
-                        width: auto;
-                        z-index: 2;
-                        border: 1px solid $color-app;
-                        background: $color-app;
-                        color: $white;
-                        border-radius: 4px;
-                        padding: 8px 12px;
-                        font-weight: 500;
-                    }
                     ._btn {
                         background: $color-app;
+                        border: 0;
+                        font-family: inherit;
+                        width: auto;
                         position: absolute;
                         top: 15px;
                         left: 0;
@@ -591,6 +654,9 @@
                     position: relative;
                     ._btn {
                         background: $color-app;
+                        width: auto;
+                        border: 0;
+                        font-family: inherit;
                         position: absolute;
                         top: 8px;
                         right: 0;

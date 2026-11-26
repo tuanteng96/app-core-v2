@@ -8,9 +8,10 @@ import { getStockIDStorage, getUser } from "../../constants/user";
 import { SERVER_APP } from "../../constants/config";
 import NoProduct from "../../assets/images/no-product.png";
 import ReactHtmlParser from "react-html-parser";
-import ShopListServiceItem from "./shopListServiceItem";
+import ShopListServiceItem from "./ShopListServiceItem";
 import { toAbsoluteUrl } from "../../constants/assetPath";
 import { fixedContentDomain } from "../../constants/helpers";
+import ServiceBookingButton from "./components/ServiceBookingButton";
 
 export default withLanguage(class extends React.Component {
   constructor() {
@@ -98,17 +99,17 @@ export default withLanguage(class extends React.Component {
           </div>
         </div>
         <Toolbar tabbar position="bottom">
-          <Link
-            href={
-              userInfo
-                ? `/schedule/?SelectedTitle=${data?.root.Title}&SelectedId=${data?.root.ID}`
-                : "/login/"
-            }
-            className="page-btn-order btn-submit-order text-white font-size-md fw-500"
-            style={{
-              fontSize: "16px",
-            }}
-          >{translate("Đặt lịch ngay")}</Link>
+          {data?.root && (
+            <ServiceBookingButton
+              service={data.root}
+              user={userInfo}
+              router={this.$f7router}
+              className="page-btn-order btn-submit-order text-white font-size-md fw-500"
+              style={{ fontSize: "16px" }}
+            >
+              {translate("Đặt lịch ngay")}
+            </ServiceBookingButton>
+          )}
         </Toolbar>
       </Page>
     );
