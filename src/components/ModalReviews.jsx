@@ -4,6 +4,7 @@ import React from "react";
 import IconBlackClose from "../assets/images/close-black.png";
 import { Link, Page, Sheet } from "framework7-react";
 import UserService from "../service/user.service";
+import ReviewStaffGift from "./ReviewStaffGift";
 import { getUser } from "../constants/user";
 import { checkAvt2 } from "../constants/format";
 import { toast } from "react-toastify";
@@ -79,6 +80,7 @@ class ModalReviews extends React.Component {
       arrReview: [],
       Rate: null,
       RateNote: "",
+      giftQuantity: null,
       Feedbacks: null,
       FeedbacksSelected: [],
     };
@@ -147,16 +149,17 @@ class ModalReviews extends React.Component {
   };
 
   postReviews = () => {
-    const { arrReview, Rate, RateNote, memberid, FeedbacksSelected } =
+    const { arrReview, Rate, RateNote, giftQuantity, memberid, FeedbacksSelected } =
       this.state;
     let Note = RateNote ? [RateNote] : [];
     if (FeedbacksSelected && FeedbacksSelected.length > 0) {
       Note = [...Note, ...FeedbacksSelected];
     }
-    const data = arrReview.map((x) => ({
+    const data = arrReview.map((x, index) => ({
       ID: x.os.ID,
       Rate,
       RateNote: Note.toString(),
+      ...(index === 0 && giftQuantity ? { StaffID: giftQuantity } : {}),
     }));
 
     var bodyFormData = new FormData();
@@ -195,13 +198,14 @@ class ModalReviews extends React.Component {
   };
 
   render() {
-    const { isReview, arrReview, Feedbacks, FeedbacksSelected } = this.state;
+    const { isReview, arrReview, Feedbacks, FeedbacksSelected, giftQuantity } =
+      this.state;
     return (
       <Sheet
         className="sheet-reviews-service"
         opened={isReview}
         onSheetClosed={() => {
-          this.setState({ isReview: false });
+          this.setState({ isReview: false, giftQuantity: null });
         }}
         backdrop
       >
@@ -603,6 +607,10 @@ class ModalReviews extends React.Component {
                   </div>
                 )}
 
+              <ReviewStaffGift
+                quantity={giftQuantity}
+                onChange={(quantity) => this.setState({ giftQuantity: quantity })}
+              />
               {window.GlobalConfig?.APP?.isRateNote && (
                 <div className="content-box__text">
                   <textarea

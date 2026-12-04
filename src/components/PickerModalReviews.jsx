@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import IconBlackClose from "../assets/images/close-black.png";
 import moment from "moment";
 import UserService from "../service/user.service";
+import ReviewStaffGift from "./ReviewStaffGift";
 import { getUser } from "../constants/user";
 import { toast } from "react-toastify";
 import { createPortal } from "react-dom";
@@ -75,6 +76,7 @@ let ItemsIpad = [
 function PickerModalReviews({ children, item, refetch, f7 }) {
   const [visible, setVisible] = useState(false);
   const [RateNote, setRateNote] = useState("");
+  const [giftQuantity, setGiftQuantity] = useState(null);
   const [Feedbacks, setFeedbacks] = useState(null);
   const [FeedbacksSelected, setFeedbacksSelected] = useState([]);
   const [Rate, setRate] = useState(0);
@@ -85,6 +87,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
 
   useEffect(() => {
     setRateNote("");
+    setGiftQuantity(null);
     setFeedbacks(null);
     setFeedbacksSelected([]);
     setRate(0);
@@ -141,6 +144,7 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
         ID: item.os.ID,
         Rate: Rate || 0,
         RateNote: Note.toString(),
+        ...(giftQuantity ? { StaffID: giftQuantity } : {}),
       },
     ];
 
@@ -637,6 +641,10 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                               </div>
                             )}
 
+                          <ReviewStaffGift
+                            quantity={giftQuantity}
+                            onChange={setGiftQuantity}
+                          />
                           {window.GlobalConfig?.APP?.isRateNote && (
                             <div className="content-box__text">
                               <textarea
