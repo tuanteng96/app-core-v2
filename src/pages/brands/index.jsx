@@ -536,7 +536,7 @@ class Report extends React.Component {
         QRStocks = QRValue.split("&")[1];
         QRDomain = QRValue.split("&")[2];
       }
-
+      
       axios
         .get(QRDomain + "/brand/global/Global.json")
         .then((rs) => {
@@ -558,7 +558,7 @@ class Report extends React.Component {
                       toast.error(
                         data?.Status === -1
                           ? translate("Tài khoản của bạn đã bị vô hiệu hoá.")
-                          : translate("Mã QR Code không hợp lệ hoặc đã hết hạn."),
+                          : translate("Mã QR Code không hợp lệ hoặc đã hết hạn. "),
                         {
                           position: toast.POSITION.TOP_LEFT,
                           autoClose: 3000,
