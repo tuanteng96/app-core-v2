@@ -4,7 +4,7 @@ import React from "react";
 import IconBlackClose from "../assets/images/close-black.png";
 import { Link, Page, Sheet } from "framework7-react";
 import UserService from "../service/user.service";
-import ReviewStaffGift from "./ReviewStaffGift";
+import ReviewStaffGift, { FlowerGiftForm } from "./ReviewStaffGift";
 import { getUser } from "../constants/user";
 import { checkAvt2 } from "../constants/format";
 import { toast } from "react-toastify";
@@ -148,37 +148,44 @@ class ModalReviews extends React.Component {
     });
   };
 
-  postReviews = () => {
+  postReviews = (gift) => {
     const { arrReview, Rate, RateNote, giftQuantity, memberid, FeedbacksSelected } =
       this.state;
+    const quantity = gift?.StaffID ?? giftQuantity;
     let Note = RateNote ? [RateNote] : [];
     if (FeedbacksSelected && FeedbacksSelected.length > 0) {
       Note = [...Note, ...FeedbacksSelected];
     }
     const data = arrReview.map((x, index) => ({
       ID: x.os.ID,
-      Rate,
-      RateNote: Note.toString(),
-      ...(index === 0 && giftQuantity ? { StaffID: giftQuantity } : {}),
+      Rate: gift ? 0 : Rate,
+      RateNote: gift?.RateNote ?? Note.toString(),
+      ...(index === 0 && quantity ? { StaffID: quantity } : {}),
     }));
 
     var bodyFormData = new FormData();
     bodyFormData.append("rates", JSON.stringify(data));
 
-    UserService.postReviews(memberid, bodyFormData)
+    return UserService.postReviews(memberid, bodyFormData)
       .then((response) => {
         const data = response.data;
+        if (data?.error) throw new Error(data.error);
         if (data) {
           this.setState({
             isReview: false,
           });
-          toast.success(translate("Đánh giá dịch vụ thành công !"), {
+          toast.success(gift ? translate("Gửi quà thành công!") : translate("Đánh giá dịch vụ thành công !"), {
             position: toast.POSITION.TOP_CENTER,
             autoClose: 1000,
           });
         }
       })
-      .catch((er) => console.log(er));
+      .catch(() => {
+        toast.error(translate("Xảy ra lỗi"), {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 1000,
+        });
+      });
   };
   viewRating = () => {
     this.setState({
@@ -209,6 +216,15 @@ class ModalReviews extends React.Component {
         }}
         backdrop
       >
+        {window?.GlobalConfig?.Admin?.chinhsachluongchitiet ? (
+          isReview && (
+            <FlowerGiftForm
+              service={arrReview.map((item) => item.prod.Title).join(", ")}
+              onClose={this.closeReviews}
+              onSend={this.postReviews}
+            />
+          )
+        ) : (
         <div className="sheet-reviews-service__box">
           <div className="top">
             <div className="close" onClick={() => this.closeReviews()}>
@@ -634,6 +650,7 @@ class ModalReviews extends React.Component {
             </div>
           </div>
         </div>
+        )}
       </Sheet>
     );
   }

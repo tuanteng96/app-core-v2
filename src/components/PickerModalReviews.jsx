@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import IconBlackClose from "../assets/images/close-black.png";
 import moment from "moment";
 import UserService from "../service/user.service";
-import ReviewStaffGift from "./ReviewStaffGift";
+import ReviewStaffGift, { FlowerGiftForm } from "./ReviewStaffGift";
 import { getUser } from "../constants/user";
 import { toast } from "react-toastify";
 import { createPortal } from "react-dom";
@@ -125,16 +125,17 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
     setFeedbacksSelected(updatedList);
   };
 
-  const postReviews = () => {
+  const postReviews = (gift) => {
     f7.dialog.preloader(translate("Đang thực hiện ..."));
     const member = getUser();
     const memberid = member.ID;
     let success = () =>
-      toast.success(translate("Đánh giá dịch vụ thành công !"), {
+      toast.success(gift ? translate("Gửi quà thành công!") : translate("Đánh giá dịch vụ thành công !"), {
         position: toast.POSITION.TOP_CENTER,
         autoClose: 1000,
       });
 
+    const quantity = gift?.StaffID ?? giftQuantity;
     let Note = RateNote ? [RateNote] : [];
     if (FeedbacksSelected && FeedbacksSelected.length > 0) {
       Note = [...Note, ...FeedbacksSelected];
@@ -142,16 +143,16 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
     const data = [
       {
         ID: item.os.ID,
-        Rate: Rate || 0,
-        RateNote: Note.toString(),
-        ...(giftQuantity ? { StaffID: giftQuantity } : {}),
+        Rate: gift ? 0 : Rate || 0,
+        RateNote: gift?.RateNote ?? Note.toString(),
+        ...(quantity ? { StaffID: quantity } : {}),
       },
     ];
 
     var bodyFormData = new FormData();
     bodyFormData.append("rates", JSON.stringify(data));
 
-    UserService.postReviews(memberid, bodyFormData)
+    return UserService.postReviews(memberid, bodyFormData)
       .then((response) => {
         const data = response.data;
 
@@ -169,7 +170,13 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
           f7.dialog.close();
         }
       })
-      .catch((er) => console.log(er));
+      .catch(() => {
+        toast.error(translate("Xảy ra lỗi"), {
+          position: toast.POSITION.TOP_CENTER,
+          autoClose: 1000,
+        });
+        f7.dialog.close();
+      });
   };
 
   return (
@@ -216,6 +223,13 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                     background: "#f5f6f8"
                   }}
                 >
+                  {window?.GlobalConfig?.Admin?.chinhsachluongchitiet ? (
+                    <FlowerGiftForm
+                      service={item?.prod?.Title}
+                      onClose={close}
+                      onSend={postReviews}
+                    />
+                  ) : (
                   <div className="sheet-reviews-service__box">
                     <div className="top">
                       <div className="close" onClick={close}>
@@ -663,10 +677,11 @@ function PickerModalReviews({ children, item, refetch, f7 }) {
                       <button
                         type="button"
                         className="btn-reviews"
-                        onClick={postReviews}
+                        onClick={() => postReviews()}
                       >{translate("Gửi đánh giá")}</button>
                     </div>
                   </div>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>

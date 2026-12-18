@@ -241,6 +241,7 @@
             background: $white;
             color: #334155;
             font: inherit;
+            font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             touch-action: manipulation;
@@ -266,5 +267,81 @@
                 outline-offset: 2px;
             }
         }
+    }
+}
+
+.sheet-reviews-service__box.flower-gift {
+    .top .title {
+        padding: 14px 40px;
+        line-height: 22px;
+        text-transform: none;
+    }
+
+    .close {
+        background: transparent;
+        border: 0;
+    }
+
+    .content {
+        max-height: 60vh;
+        overflow: auto;
+        overflow-wrap: anywhere;
+        font-size: 16px;
+    }
+
+    .review-staff-gift {
+        margin-top: 0;
+        padding-top: 22px;
+
+        &__options {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            @media (max-width: 360px) {
+                button {
+                    padding: 0 3px;
+                }
+            }
+
+            @media (min-width: 361px) {
+                button span {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    .flower-message {
+        background: $white;
+        margin-top: 5px;
+        padding: 12px 15px;
+
+        textarea {
+            box-sizing: border-box;
+            width: 100%;
+            height: 82px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            line-height: 22px;
+        }
+    }
+
+    .flower-notice {
+        background: $white;
+        margin-top: 5px;
+        min-height: 90px;
+        box-sizing: border-box;
+        padding: 12px;
+        color: #707070;
+        line-height: 20px;
+    }
+
+    textarea::placeholder {
+        color: #707070;
+    }
+
+    button:focus-visible, textarea:focus {
+        outline: 2px solid #334155;
+        outline-offset: -2px;
     }
 }
