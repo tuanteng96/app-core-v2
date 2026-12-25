@@ -29,7 +29,7 @@ class UserService {
         Token || getToken()
       }&deviceid=${deviceid}&v=${
         window?.GlobalConfig?.APP?.DeviceCheck ? "2" : ""
-      }${prefetch ? `&createPresent=1` : ""}`,
+      }${prefetch ? `&createPresent=1` : ""}&_=${Date.now()}`,
     );
   }
   getSubscribe(usn, isUser, token) {

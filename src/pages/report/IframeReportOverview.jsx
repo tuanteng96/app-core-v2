@@ -1,7 +1,7 @@
 import { withLanguage } from "../../i18n/react";
 import { translate } from "../../i18n";
 import React, { useEffect, useRef, useState } from "react";
-import { getStockIDStorage, getUser } from "../../constants/user";
+import { getStockIDStorage, getUser, setUserStorage } from "../../constants/user";
 import { SERVER_APP } from "../../constants/config";
 import Dom7 from "dom7";
 import UserService from "../../service/user.service";
@@ -30,6 +30,7 @@ function IframeReportOverview({ f7 }) {
             rightTree: data?.Info?.rightTree,
           };
           window.token = data?.token;
+          if (data.token) setUserStorage(data.token, data);
 
           window.hasReport = true
 

@@ -132,6 +132,7 @@ export const setUserStorage = (token, user) => {
       "rightTree",
       JSON.stringify(user?.Info?.rightTree || null)
     );
+    window.dispatchEvent(new Event("user:updated"));
   }
 };
 export const getRightTree = () => {

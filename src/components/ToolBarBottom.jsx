@@ -31,7 +31,10 @@ class ToolBarCustom extends React.Component {
       currenRouter: "",
     };
   }
+  handleUserUpdated = () => this.forceUpdate();
+
   componentDidMount() {
+    window.addEventListener("user:updated", this.handleUserUpdated);
     var $$ = this.Dom7;
     const TYPE = checkRole();
     if (TYPE && TYPE === "ADMIN") {
@@ -58,6 +61,7 @@ class ToolBarCustom extends React.Component {
   }
 
   componentWillUnmount() {
+    window.removeEventListener("user:updated", this.handleUserUpdated);
     this.unsubscribeLanguage?.();
     this.menuRequestId++;
     this.isUnmounted = true;
@@ -112,7 +116,9 @@ class ToolBarCustom extends React.Component {
   getMenuShop = () => {
     const requestId = ++this.menuRequestId;
     this.safeSetState({ isLoading: true, arrCateAdv: [] });
-    AdvDataService.getMenuShop(getLanguage() === "en" ? "APP.MUAHANG_EN" : "APP.MUAHANG")
+    AdvDataService.getMenuShop(
+      getLanguage() === "en" ? "APP.MUAHANG_EN" : "APP.MUAHANG",
+    )
       .then((response) => {
         if (requestId !== this.menuRequestId) return;
         const arrCateAdv = response.data.data;
@@ -230,6 +236,12 @@ class ToolBarCustom extends React.Component {
 
     return hasRightTool;
   };
+  
+  getHasOtp = () => {
+    
+    let Groups = getUser()?.Info?.Groups || [];
+    return Groups.some((x) => x?.Title?.toUpperCase() === "OTP KHÁCH HÀNG");
+  };
 
   checkTotal = () => {
     const TYPE = checkRole();
@@ -237,8 +249,7 @@ class ToolBarCustom extends React.Component {
     let add = 0;
 
     if (
-      this.getHasTool() &&
-      this.getHasPos() &&
+      ((this.getHasTool() && this.getHasPos()) || this.getHasOtp()) &&
       window?.GlobalConfig?.Admin?.otp_kh
     ) {
       add = add + 1;
@@ -368,8 +379,7 @@ class ToolBarCustom extends React.Component {
               roles={"all"}
               href="/employee/statistical/"
             />
-            {this.getHasTool() &&
-              this.getHasPos() &&
+            {((this.getHasTool() && this.getHasPos()) || this.getHasOtp()) &&
               window?.GlobalConfig?.Admin?.otp_kh && (
                 <PrivateNav
                   className="page-toolbar-bottom__link js-toolbar-link"
@@ -527,7 +537,9 @@ class ToolBarCustom extends React.Component {
                               d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
                             />
                           </svg>
-                          <div className="label-toolbar">{translate("Mua hàng")}</div>
+                          <div className="label-toolbar">
+                            {translate("Mua hàng")}
+                          </div>
                         </Link>
                       )}
                     </PickerMenuBase>
@@ -601,7 +613,12 @@ class ToolBarCustom extends React.Component {
                         height: "24px",
                       }}
                     ></div>
-                    <div className="label-toolbar" title={translate("Đặt lịch")}>{translate("Đặt lịch", { context: "navigation" })}</div>
+                    <div
+                      className="label-toolbar"
+                      title={translate("Đặt lịch")}
+                    >
+                      {translate("Đặt lịch", { context: "navigation" })}
+                    </div>
                   </Link>
                 ) : (
                   <>
@@ -621,7 +638,12 @@ class ToolBarCustom extends React.Component {
                             height: "24px",
                           }}
                         ></div>
-                        <div className="label-toolbar" title={translate("Đặt lịch")}>{translate("Đặt lịch", { context: "navigation" })}</div>
+                        <div
+                          className="label-toolbar"
+                          title={translate("Đặt lịch")}
+                        >
+                          {translate("Đặt lịch", { context: "navigation" })}
+                        </div>
                       </Link>
                     ) : (
                       <>
@@ -659,7 +681,9 @@ class ToolBarCustom extends React.Component {
                                   color: "#000",
                                   fontSize: "15px",
                                 }}
-                              >{translate("Đặt lịch dịch vụ")}</Link>
+                              >
+                                {translate("Đặt lịch dịch vụ")}
+                              </Link>
                             )}
 
                             <Link
@@ -671,7 +695,9 @@ class ToolBarCustom extends React.Component {
                                 color: "#000",
                                 fontSize: "15px",
                               }}
-                            >{translate("Đặt lịch theo lớp")}</Link>
+                            >
+                              {translate("Đặt lịch theo lớp")}
+                            </Link>
 
                             {window?.GlobalConfig?.Admin
                               ?.lop_hoc_pt_only_checkin && (
@@ -769,7 +795,10 @@ class ToolBarCustom extends React.Component {
                       />
                     </svg>
 
-                    <div className="label-toolbar" title={translate("Thẻ liệu trình")}>
+                    <div
+                      className="label-toolbar"
+                      title={translate("Thẻ liệu trình")}
+                    >
                       {translate("Thẻ liệu trình", { context: "navigation" })}
                     </div>
                   </Link>
@@ -882,7 +911,9 @@ class ToolBarCustom extends React.Component {
                               d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
                             />
                           </svg>
-                          <div className="label-toolbar">{translate("Mua hàng")}</div>
+                          <div className="label-toolbar">
+                            {translate("Mua hàng")}
+                          </div>
                         </Link>
                       )}
                     </PickerMenuBase>
@@ -955,7 +986,12 @@ class ToolBarCustom extends React.Component {
                         height: "24px",
                       }}
                     ></div>
-                    <div className="label-toolbar" title={translate("Đặt lịch")}>{translate("Đặt lịch", { context: "navigation" })}</div>
+                    <div
+                      className="label-toolbar"
+                      title={translate("Đặt lịch")}
+                    >
+                      {translate("Đặt lịch", { context: "navigation" })}
+                    </div>
                   </Link>
                 ) : (
                   <>
@@ -975,7 +1011,12 @@ class ToolBarCustom extends React.Component {
                             height: "24px",
                           }}
                         ></div>
-                        <div className="label-toolbar" title={translate("Đặt lịch")}>{translate("Đặt lịch", { context: "navigation" })}</div>
+                        <div
+                          className="label-toolbar"
+                          title={translate("Đặt lịch")}
+                        >
+                          {translate("Đặt lịch", { context: "navigation" })}
+                        </div>
                       </Link>
                     ) : (
                       <>
@@ -993,7 +1034,12 @@ class ToolBarCustom extends React.Component {
                               height: "24px",
                             }}
                           ></div>
-                          <div className="label-toolbar" title={translate("Đặt lịch")}>{translate("Đặt lịch", { context: "navigation" })}</div>
+                          <div
+                            className="label-toolbar"
+                            title={translate("Đặt lịch")}
+                          >
+                            {translate("Đặt lịch", { context: "navigation" })}
+                          </div>
                         </Link>
                         <Popover
                           className="popover-book"
@@ -1020,7 +1066,9 @@ class ToolBarCustom extends React.Component {
                                   color: "#000",
                                   fontSize: "15px",
                                 }}
-                              >{translate("Đặt lịch dịch vụ")}</Link>
+                              >
+                                {translate("Đặt lịch dịch vụ")}
+                              </Link>
                             )}
                             <Link
                               noLinkClass
@@ -1031,7 +1079,9 @@ class ToolBarCustom extends React.Component {
                                 color: "#000",
                                 fontSize: "15px",
                               }}
-                            >{translate("Đặt lịch theo lớp")}</Link>
+                            >
+                              {translate("Đặt lịch theo lớp")}
+                            </Link>
                             {window?.GlobalConfig?.Admin
                               ?.lop_hoc_pt_only_checkin && (
                               <Link

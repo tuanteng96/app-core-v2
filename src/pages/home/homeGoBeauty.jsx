@@ -80,6 +80,7 @@ export default withLanguage(class extends React.Component {
       this.setState({
         User: data,
       });
+      if (data?.token) setUserStorage(data.token, data);
     });
   };
 
