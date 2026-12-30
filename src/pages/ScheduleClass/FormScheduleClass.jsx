@@ -29,17 +29,23 @@ const dateConfig = {
   //   step: 1,
   // },
   date: {
-    get caption() { return translate("Ngày"); },
+    get caption() {
+      return translate("Ngày");
+    },
     format: "D",
     step: 1,
   },
   month: {
-    get caption() { return translate("Tháng"); },
+    get caption() {
+      return translate("Tháng");
+    },
     format: "M",
     step: 1,
   },
   year: {
-    get caption() { return translate("Năm"); },
+    get caption() {
+      return translate("Năm");
+    },
     format: "YYYY",
     step: 1,
   },
@@ -494,15 +500,19 @@ function FormScheduleClass(props) {
           if (index > -1) {
             f7.dialog.close();
             f7.dialog.alert(
-              translate("Bạn không thể chọn huấn luyện viên {{value0}} lúc {{value1}} vì lý do huấn luyện viên không trống lịch khung giờ này. Vui lòng thay đổi khung giờ hoặc huấn luyện viên.", { value0: UserRequest?.label, value1: moment(Books?.DateFrom)
-                .set({
-                  hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
-                  minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
-                  second: moment(Books?.TimeFrom, "HH:mm").get("second"),
-                })
-                .format(
-                  "HH:mm DD-MM-YYYY",
-                ) }),
+              translate(
+                "Bạn không thể chọn huấn luyện viên {{value0}} lúc {{value1}} vì lý do huấn luyện viên không trống lịch khung giờ này. Vui lòng thay đổi khung giờ hoặc huấn luyện viên.",
+                {
+                  value0: UserRequest?.label,
+                  value1: moment(Books?.DateFrom)
+                    .set({
+                      hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
+                      minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
+                      second: moment(Books?.TimeFrom, "HH:mm").get("second"),
+                    })
+                    .format("HH:mm DD-MM-YYYY"),
+                },
+              ),
             );
             return;
           }
@@ -548,7 +558,7 @@ function FormScheduleClass(props) {
             moment(x.TimeBegin).format("DD-MM-YYYY HH:mm")
         );
       });
-      
+
       if (index === -1) {
         if (
           isDisabled({
@@ -557,15 +567,19 @@ function FormScheduleClass(props) {
           })
         ) {
           toast.error(
-            translate("Bạn không thể đặt lịch cho lớp {{value0}} lúc {{value1}} vì đã quá thời gian đăng ký.", { value0: Books?.Class?.Title, value1: moment(
-              Books?.DateFrom,
-            )
-              .set({
-                hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
-                minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
-                second: moment(Books?.TimeFrom, "HH:mm").get("second"),
-              })
-              .format("DD-MM-YYYY HH:mm") }),
+            translate(
+              "Bạn không thể đặt lịch cho lớp {{value0}} lúc {{value1}} vì đã quá thời gian đăng ký.",
+              {
+                value0: Books?.Class?.Title,
+                value1: moment(Books?.DateFrom)
+                  .set({
+                    hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
+                    minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
+                    second: moment(Books?.TimeFrom, "HH:mm").get("second"),
+                  })
+                  .format("DD-MM-YYYY HH:mm"),
+              },
+            ),
           );
           f7.dialog.close();
           return;
@@ -643,7 +657,11 @@ function FormScheduleClass(props) {
               Content: `${member.FullName} / ${
                 member.MobilePhone
               }  đăng ký học lớp${Books.Class.Title} ${
-                UserRequest ? translate(" với huấn luyện viên {{value0}}", { value0: UserRequest?.label }) : ""
+                UserRequest
+                  ? translate(" với huấn luyện viên {{value0}}", {
+                      value0: UserRequest?.label,
+                    })
+                  : ""
               } tại cơ sở ${StockID.label} ngày ${moment(Books.DateFrom).format(
                 "DD-MM-YYYY",
               )} lúc ${Books.TimeFrom} - Dịch vụ thẻ ${
@@ -701,15 +719,25 @@ function FormScheduleClass(props) {
           f7.dialog
             .create({
               title: translate("Đặt lịch thành công"),
-              text: translate("Bạn đã đặt lịch tại lớp {{value0}} lúc {{value1}} thành công.{{value2}} Bạn có muốn đặt lịch tiếp không ?", { value0: Books?.Class?.Title, value1: moment(Books?.DateFrom)
-                .set({
-                  hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
-                  minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
-                  second: moment(Books?.TimeFrom, "HH:mm").get("second"),
-                })
-                .format("HH:mm DD-MM-YYYY"), value2: UserRequest
-                  ? translate(" Yêu cầu chọn HLV {{trainer}} của bạn chúng tôi sẽ xác nhận trong 24h. ", { trainer: UserRequest?.label })
-                  : "" }),
+              text: translate(
+                "Bạn đã đặt lịch tại lớp {{value0}} lúc {{value1}} thành công.{{value2}} Bạn có muốn đặt lịch tiếp không ?",
+                {
+                  value0: Books?.Class?.Title,
+                  value1: moment(Books?.DateFrom)
+                    .set({
+                      hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
+                      minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
+                      second: moment(Books?.TimeFrom, "HH:mm").get("second"),
+                    })
+                    .format("HH:mm DD-MM-YYYY"),
+                  value2: UserRequest
+                    ? translate(
+                        " Yêu cầu chọn HLV {{trainer}} của bạn chúng tôi sẽ xác nhận trong 24h. ",
+                        { trainer: UserRequest?.label },
+                      )
+                    : "",
+                },
+              ),
               buttons: [
                 {
                   text: translate("Không"),
@@ -757,11 +785,13 @@ function FormScheduleClass(props) {
           newLists.length >= ClassInfo.Class.MemberTotal
         ) {
           toast.error(
-            translate("Lớp {{value0}} lúc {{value1}} đã đầy học viên. Vui lòng chọn khoảng thời gian khác.", { value0: ClassInfo?.Class?.Title, value1: moment(
-              ClassInfo.TimeBegin,
-            ).format(
-              "HH:mm DD-MM-YYYY",
-            ) }),
+            translate(
+              "Lớp {{value0}} lúc {{value1}} đã đầy học viên. Vui lòng chọn khoảng thời gian khác.",
+              {
+                value0: ClassInfo?.Class?.Title,
+                value1: moment(ClassInfo.TimeBegin).format("HH:mm DD-MM-YYYY"),
+              },
+            ),
           );
           return;
         }
@@ -843,15 +873,19 @@ function FormScheduleClass(props) {
           f7.dialog
             .create({
               title: translate("Đặt lịch thành công"),
-              text: translate("Bạn đã đặt lịch tại lớp {{value0}} lúc {{value1}} thành công. Bạn có muốn đặt lịch tiếp không ?", { value0: Books?.Class?.Title, value1: moment(Books?.DateFrom)
-                .set({
-                  hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
-                  minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
-                  second: moment(Books?.TimeFrom, "HH:mm").get("second"),
-                })
-                .format(
-                  "HH:mm DD-MM-YYYY",
-                ) }),
+              text: translate(
+                "Bạn đã đặt lịch tại lớp {{value0}} lúc {{value1}} thành công. Bạn có muốn đặt lịch tiếp không ?",
+                {
+                  value0: Books?.Class?.Title,
+                  value1: moment(Books?.DateFrom)
+                    .set({
+                      hour: moment(Books?.TimeFrom, "HH:mm").get("hour"),
+                      minute: moment(Books?.TimeFrom, "HH:mm").get("minute"),
+                      second: moment(Books?.TimeFrom, "HH:mm").get("second"),
+                    })
+                    .format("HH:mm DD-MM-YYYY"),
+                },
+              ),
               buttons: [
                 {
                   text: translate("Không"),
@@ -930,7 +964,7 @@ function FormScheduleClass(props) {
     // overlap : chỉ cần thời gian có phần nào trùng với khung giờ bị cấm thì sẽ bị chặn
     // inside: chỉ khi thời gian hoàn toàn nằm trong khung giờ bị cấm thì mới bị chặn
     // start_in_range: chỉ chặn khi giờ bắt đầu nằm trong khung bị cấm
-
+    
     const hasNoMember =
       !item?.ClassInfo || item?.ClassInfo?.Member?.Lists?.length === 0;
 
@@ -940,7 +974,7 @@ function FormScheduleClass(props) {
     const block = BanBlock?.data?.find((x) => Number(x.StockID) === stockId);
 
     if (!block) return false;
-
+    
     const banTimes = block?.BanClasses || [];
     const itemDate = moment(item?.DateFrom).format("YYYY-MM-DD");
 
@@ -982,10 +1016,10 @@ function FormScheduleClass(props) {
         ban?.Classes?.some((x) => x.ID === "-1");
 
       if (!isMatchClass) continue;
-
+      
       // Không có Dates => chặn toàn bộ
       if (!ban?.Dates?.length) return true;
-
+      
       for (const date of ban.Dates) {
         const isAllDate = !date?.date;
         const isCurrentDate = date?.date === itemDate;
@@ -1039,11 +1073,15 @@ function FormScheduleClass(props) {
                       margin: 0,
                       textTransform: "uppercase",
                     }}
-                  >{translate("1. Chọn cơ sở đặt lịch")}</h5>
+                  >
+                    {translate("1. Chọn cơ sở đặt lịch")}
+                  </h5>
                   <div className="mt-15px">
                     <div>
                       {values.StockID ? (
-                        <div>{translate("Bạn đang đặt lịch tại")}<span className="pl-6px text-app2 fw-600">
+                        <div>
+                          {translate("Bạn đang đặt lịch tại")}
+                          <span className="pl-6px text-app2 fw-600">
                             {values.StockID?.label}
                           </span>
                         </div>
@@ -1055,7 +1093,9 @@ function FormScheduleClass(props) {
                         className="text-primary mt-2px text-underline"
                         onClick={() => setVisible(true)}
                       >
-                        {values?.StockID ? translate("Thay đổi cơ sở ?") : translate("Chọn cơ sở ?")}
+                        {values?.StockID
+                          ? translate("Thay đổi cơ sở ?")
+                          : translate("Chọn cơ sở ?")}
                       </div>
                     </div>
                     <StocksProvincesFilter
@@ -1090,13 +1130,20 @@ function FormScheduleClass(props) {
                       margin: 0,
                       textTransform: "uppercase",
                     }}
-                  >{translate("2. Chọn thẻ liệu trình")}</h5>
+                  >
+                    {translate("2. Chọn thẻ liệu trình")}
+                  </h5>
                   <div className="mt-15px">
                     <div>
                       {values.ProdIDs ? (
-                        <div>{translate("Bạn đang chọn thẻ")}<span className="pl-6px text-app2 fw-600">
-                            {values.ProdIDs?.label}{translate(" (Còn")}{" "}
-                            {values?.ProdIDs?.OSList?.length || 0}{translate(" buổi)")}</span>
+                        <div>
+                          {translate("Bạn đang chọn thẻ")}
+                          <span className="pl-6px text-app2 fw-600">
+                            {values.ProdIDs?.label}
+                            {translate(" (Còn")}{" "}
+                            {values?.ProdIDs?.OSList?.length || 0}
+                            {translate(" buổi)")}
+                          </span>
                         </div>
                       ) : (
                         translate("Bạn chưa chọn thẻ liệu trình.")
@@ -1106,7 +1153,9 @@ function FormScheduleClass(props) {
                         className="text-primary mt-2px text-underline"
                         onClick={() => {
                           if (!values.StockID) {
-                            toast.error(translate("Vui lòng chọn cơ sở trước."));
+                            toast.error(
+                              translate("Vui lòng chọn cơ sở trước."),
+                            );
                           } else {
                             setVisibleCard(true);
                           }
@@ -1153,7 +1202,9 @@ function FormScheduleClass(props) {
                       margin: 0,
                       textTransform: "uppercase",
                     }}
-                  >{translate("3. Chọn thời gian")}</h5>
+                  >
+                    {translate("3. Chọn thời gian")}
+                  </h5>
                   <div className="mt-15px">
                     <div
                       style={{
@@ -1200,7 +1251,9 @@ function FormScheduleClass(props) {
                           setFieldValue("Key", "");
                           setFieldValue("UserRequest", null);
                         }}
-                      >{translate("Hôm nay ")}{moment().format("DD-MM")}
+                      >
+                        {translate("Hôm nay ")}
+                        {moment().format("DD-MM")}
                       </div>
                       <div
                         className="fw-500"
@@ -1275,7 +1328,9 @@ function FormScheduleClass(props) {
                           setFieldValue("Key", null);
                           setFieldValue("UserRequest", null);
                         }}
-                      >{translate("Ngày mai ")}{moment().add(1, "days").format("DD-MM")}
+                      >
+                        {translate("Ngày mai ")}
+                        {moment().add(1, "days").format("DD-MM")}
                       </div>
                       <div
                         className="fw-500"
@@ -1368,7 +1423,9 @@ function FormScheduleClass(props) {
                       margin: 0,
                       textTransform: "uppercase",
                     }}
-                  >{translate("4. Chọn lớp học")}</h5>
+                  >
+                    {translate("4. Chọn lớp học")}
+                  </h5>
                   <div className="mt-15px">
                     {values.Date && values.StockID && values.ProdIDs && (
                       <div className="mb-15px position-relative">
@@ -1567,14 +1624,18 @@ function FormScheduleClass(props) {
 
                                       if (isDisabled(sub)) {
                                         toast.error(
-                                          translate("Đã sát giờ học hoặc quá giờ học, vui lòng liên hệ cơ sở để được hỗ trợ."),
+                                          translate(
+                                            "Đã sát giờ học hoặc quá giờ học, vui lòng liên hệ cơ sở để được hỗ trợ.",
+                                          ),
                                         );
                                         return;
                                       }
 
                                       if (isBan(sub, values)) {
                                         toast.error(
-                                          translate("Lớp học đã đóng lịch trong khung giờ này. Vui lòng liên hệ cơ sở để được hỗ trợ."),
+                                          translate(
+                                            "Lớp học đã đóng lịch trong khung giờ này. Vui lòng liên hệ cơ sở để được hỗ trợ.",
+                                          ),
                                         );
                                         return;
                                       }
@@ -1640,7 +1701,9 @@ function FormScheduleClass(props) {
                             {values?.Class?.Class?.ID === item.Class?.ID &&
                               item.Class?.MemberTotal === 1 && (
                                 <div className="px-12px pb-12px">
-                                  <div className="mb-5px">{translate("Huấn luyện viên")}</div>
+                                  <div className="mb-5px">
+                                    {translate("Huấn luyện viên")}
+                                  </div>
                                   <CoachSelect
                                     StockID={values?.StockID?.value || ""}
                                     onChange={(val) => {
@@ -1655,7 +1718,11 @@ function FormScheduleClass(props) {
                       </>
                     )}
                     {(!values.Events || values.Events.length === 0) && (
-                      <div>{translate("Chưa tìm thấy lớp học phù hợp. Vui lòng thay đổi từ khoá, ngày hoặc thẻ liệu trình.")}</div>
+                      <div>
+                        {translate(
+                          "Chưa tìm thấy lớp học phù hợp. Vui lòng thay đổi từ khoá, ngày hoặc thẻ liệu trình.",
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>
